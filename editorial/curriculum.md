@@ -40,16 +40,16 @@
 ## 3부. machine learning의 기본 틀과 평가
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |
 |---|---|---|---|---|---|---|
-| 3.1 | 학습이란: 모델·loss·optimization | L2 | 1.3, 2.2 | 모델이 "배운다"는 것은 무엇을 바꾸는 것인가? 파라미터와 하이퍼파라미터는 어떻게 다른가? | `book/part03-ml-basics/03-01-model-loss-optimization.md` | 계획 |
-| 3.2 | 직접 만들기: NumPy로 linear regression과 gradient descent | L2 | 2.5, 3.1 | 손실을 정의하고 기울기를 구해 가중치를 고치는 과정을 NumPy로 처음부터 짜면 어떤 모양인가? 학습률과 반복 횟수를 바꾸면 무엇이 달라지나? | `book/part03-ml-basics/03-02-build-linear-regression.md` | 계획 |
-| 3.3 | 학습 신호: supervised·unsupervised·self-supervised·reinforcement learning | L2 | 3.1 | 정답은 어디서 오나? 라벨이 없어도 학습할 수 있나? | `book/part03-ml-basics/03-03-learning-signals.md` | 계획 |
-| 3.4 | 데이터 나누기: train·dev·test | L2 | 3.1 | 데이터를 왜 셋으로 나누나? validation과 dev는 같은 말인가? 데이터 누수란 무엇인가? | `book/part03-ml-basics/03-04-data-splits.md` | 계획 |
-| 3.5 | overfitting과 generalization | L2 | 3.4 | 학습 점수는 오르는데 평가 점수가 떨어지는 까닭은? 편향과 분산은 무엇인가? | `book/part03-ml-basics/03-05-overfitting-generalization.md` | 계획 |
-| 3.6 | 평가 설계의 기본 | L2 | 3.4 | 무엇을 기준(정답)으로 점수를 내나? 기준 라벨을 사람이 아니라 다른 모델이 만들었다면 점수의 뜻은 어떻게 달라지나? 회귀 문제는 무엇으로 평가하나(MSE·MAE)? | `book/part03-ml-basics/03-06-evaluation-design.md` | 계획 |
-| 3.7 | confusion matrix·precision·recall·F1 | L2 | 3.6 | 정밀도와 재현율은 왜 서로 당기나? F1은 공식 용어인가? 클래스별 F1을 평균하는 방법(macro·micro)은? | `book/part03-ml-basics/03-07-precision-recall-f1.md` | 계획 |
-| 3.8 | threshold와 곡선: PR·ROC·AUC | L2 | 3.7 | 점수 문턱을 바꾸면 지표는 어떻게 변하나? PR 곡선과 ROC 곡선은 언제 쓰나? | `book/part03-ml-basics/03-08-thresholds-curves.md` | 계획 |
-| 3.9 | 고전 machine learning 모델 | L2 | 3.5, 3.7 | 선형·로지스틱 회귀, 결정 트리, 앙상블은 어떻게 동작하나? 딥러닝이 필요한 경우와 아닌 경우는? | `book/part03-ml-basics/03-09-classical-ml.md` | 계획 |
-| 3.10 | 그 밖의 학습 방법: semi-supervised·multi-task·continual·federated·active learning | L2 | 3.3 | 라벨이 일부만 있을 때, 여러 과제를 한 모델로 배울 때, 데이터가 계속 들어오거나 여러 곳에 흩어져 있을 때, 라벨 붙일 데이터를 골라야 할 때는 각각 어떻게 배우나? 각 방법은 어떤 문제를 풀려고 나왔나? | `book/part03-ml-basics/03-10-other-learning-paradigms.md` | 계획 |
+| 3.1 | 학습이란: 모델·loss·optimization | L2 | 1.3, 2.2 | 모델이 "배운다"는 것은 무엇을 바꾸는 것인가? 파라미터와 하이퍼파라미터는 어떻게 다른가? | `book/part03-ml-basics/03-01-model-loss-optimization.md` | 초고 · Claude |
+| 3.2 | 직접 만들기: NumPy로 linear regression과 gradient descent | L2 | 2.5, 3.1 | 손실을 정의하고 기울기를 구해 가중치를 고치는 과정을 NumPy로 처음부터 짜면 어떤 모양인가? 학습률과 반복 횟수를 바꾸면 무엇이 달라지나? | `book/part03-ml-basics/03-02-build-linear-regression.md` | 초고 · Claude |
+| 3.3 | 학습 신호: supervised·unsupervised·self-supervised·reinforcement learning | L2 | 3.1 | 정답은 어디서 오나? 라벨이 없어도 학습할 수 있나? | `book/part03-ml-basics/03-03-learning-signals.md` | 초고 · Claude |
+| 3.4 | 데이터 나누기: train·dev·test | L2 | 3.1 | 데이터를 왜 셋으로 나누나? validation과 dev는 같은 말인가? 데이터 누수란 무엇인가? | `book/part03-ml-basics/03-04-data-splits.md` | 초고 · Claude |
+| 3.5 | overfitting과 generalization | L2 | 3.4 | 학습 점수는 오르는데 평가 점수가 떨어지는 까닭은? 편향과 분산은 무엇인가? | `book/part03-ml-basics/03-05-overfitting-generalization.md` | 초고 · Claude |
+| 3.6 | 평가 설계의 기본 | L2 | 3.4 | 무엇을 기준(정답)으로 점수를 내나? 기준 라벨을 사람이 아니라 다른 모델이 만들었다면 점수의 뜻은 어떻게 달라지나? 회귀 문제는 무엇으로 평가하나(MSE·MAE)? | `book/part03-ml-basics/03-06-evaluation-design.md` | 초고 · Claude |
+| 3.7 | confusion matrix·precision·recall·F1 | L2 | 3.6 | 정밀도와 재현율은 왜 서로 당기나? F1은 공식 용어인가? 클래스별 F1을 평균하는 방법(macro·micro)은? | `book/part03-ml-basics/03-07-precision-recall-f1.md` | 초고 · Claude |
+| 3.8 | threshold와 곡선: PR·ROC·AUC | L2 | 3.7 | 점수 문턱을 바꾸면 지표는 어떻게 변하나? PR 곡선과 ROC 곡선은 언제 쓰나? | `book/part03-ml-basics/03-08-thresholds-curves.md` | 초고 · Claude |
+| 3.9 | 고전 machine learning 모델 | L2 | 3.5, 3.7 | 선형·로지스틱 회귀, 결정 트리, 앙상블은 어떻게 동작하나? 딥러닝이 필요한 경우와 아닌 경우는? | `book/part03-ml-basics/03-09-classical-ml.md` | 초고 · Claude |
+| 3.10 | 그 밖의 학습 방법: semi-supervised·multi-task·continual·federated·active learning | L2 | 3.3 | 라벨이 일부만 있을 때, 여러 과제를 한 모델로 배울 때, 데이터가 계속 들어오거나 여러 곳에 흩어져 있을 때, 라벨 붙일 데이터를 골라야 할 때는 각각 어떻게 배우나? 각 방법은 어떤 문제를 풀려고 나왔나? | `book/part03-ml-basics/03-10-other-learning-paradigms.md` | 초고 · Claude |
 
 ## 4부. neural network 학습의 기초
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |

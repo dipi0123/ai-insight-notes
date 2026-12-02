@@ -77,16 +77,16 @@
 
 ### 3부. machine learning의 기본 틀과 평가
 
-- 3.1 학습이란: 모델·loss·optimization · L2
-- 3.2 직접 만들기: NumPy로 linear regression과 gradient descent · L2
-- 3.3 학습 신호: supervised·unsupervised·self-supervised·reinforcement learning · L2
-- 3.4 데이터 나누기: train·dev·test · L2
-- 3.5 overfitting과 generalization · L2
-- 3.6 평가 설계의 기본 · L2
-- 3.7 confusion matrix·precision·recall·F1 · L2
-- 3.8 threshold와 곡선: PR·ROC·AUC · L2
-- 3.9 고전 machine learning 모델 · L2
-- 3.10 그 밖의 학습 방법: semi-supervised·multi-task·continual·federated·active learning · L2
+- [3.1 학습이란: 모델·loss·optimization](part03-ml-basics/03-01-model-loss-optimization.md) · L2
+- [3.2 직접 만들기: NumPy로 linear regression과 gradient descent](part03-ml-basics/03-02-build-linear-regression.md) · L2
+- [3.3 학습 신호: supervised·unsupervised·self-supervised·reinforcement learning](part03-ml-basics/03-03-learning-signals.md) · L2
+- [3.4 데이터 나누기: train·dev·test](part03-ml-basics/03-04-data-splits.md) · L2
+- [3.5 overfitting과 generalization](part03-ml-basics/03-05-overfitting-generalization.md) · L2
+- [3.6 평가 설계의 기본](part03-ml-basics/03-06-evaluation-design.md) · L2
+- [3.7 confusion matrix·precision·recall·F1](part03-ml-basics/03-07-precision-recall-f1.md) · L2
+- [3.8 threshold와 곡선: PR·ROC·AUC](part03-ml-basics/03-08-thresholds-curves.md) · L2
+- [3.9 고전 machine learning 모델](part03-ml-basics/03-09-classical-ml.md) · L2
+- [3.10 그 밖의 학습 방법: semi-supervised·multi-task·continual·federated·active learning](part03-ml-basics/03-10-other-learning-paradigms.md) · L2
 
 ### 4부. neural network 학습의 기초
 

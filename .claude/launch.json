@@ -4,8 +4,8 @@
     {
       "name": "book-site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8766", "--directory", "build/site", "--bind", "127.0.0.1"],
-      "port": 8766
+      "runtimeArgs": ["-m", "http.server", "8768", "--directory", "build/site", "--bind", "127.0.0.1"],
+      "port": 8768
     }
   ]
 }

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">다섯 방법이 풀려는 상황</title>
+  <desc id="d">다섯 줄로 된 그림이다. 각 줄의 왼쪽은 상황을 나타낸 작은 그림, 오른쪽은 방법의 이름과 모자란 것이다. semi-supervised learning: 색이 칠해진 점 네 개(label 있는 예제)와 회색 점 여럿(label 없는 예제). label이 일부에만 있어 label 없는 데이터도 쓴다. multi-task learning: 공유 layer 상자 하나에서 head A와 head B 두 상자로 화살표가 갈라진다. task가 여럿이라 layer를 함께 쓴다. continual learning: task A, B, C 상자가 시간 화살표를 따라 차례로 놓인다. 데이터가 차례로 오니 앞의 것을 지켜야 한다. federated learning: 위의 server 상자와 아래의 기기 세 개가 선으로 이어진다. 데이터를 한곳에 모을 수 없어 weight만 오간다. active learning: 회색 점 여럿 가운데 테두리를 친 점 하나에서 물음표로 화살표가 나간다. label 예산이 적어 label을 붙일 예제를 고른다.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="360" height="540" fill="#ffffff"/>
+  <text x="180" y="26" font-size="15" fill="#1f2937" text-anchor="middle">다섯 방법이 풀려는 상황</text>
+
+  <!-- 1. semi-supervised -->
+  <g transform="translate(0,44)">
+    <rect x="8" y="0" width="344" height="90" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+    <circle cx="30" cy="22" r="6" fill="#1d4ed8"/>
+    <circle cx="44" cy="62" r="6" fill="#1d4ed8"/>
+    <rect x="110" y="18" width="11" height="11" fill="#b45309"/>
+    <rect x="124" y="58" width="11" height="11" fill="#b45309"/>
+    <g fill="#9ca3af">
+      <circle cx="22" cy="44" r="4.5"/><circle cx="50" cy="38" r="4.5"/><circle cx="62" cy="20" r="4.5"/>
+      <circle cx="28" cy="74" r="4.5"/><circle cx="64" cy="66" r="4.5"/><circle cx="58" cy="52" r="4.5"/>
+      <circle cx="96" cy="40" r="4.5"/><circle cx="104" cy="70" r="4.5"/><circle cx="132" cy="40" r="4.5"/>
+      <circle cx="118" cy="46" r="4.5"/><circle cx="96" cy="16" r="4.5"/><circle cx="136" cy="78" r="4.5"/>
+    </g>
+    <text x="158" y="28" font-size="15" fill="#1f2937">semi-supervised</text>
+    <text x="158" y="52" font-size="14" fill="#374151">label이 일부에만 있다</text>
+    <text x="158" y="73" font-size="14" fill="#374151">label 없는 데이터도 쓴다</text>
+  </g>
+
+  <!-- 2. multi-task -->
+  <g transform="translate(0,142)">
+    <rect x="8" y="0" width="344" height="90" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+    <rect x="14" y="20" width="62" height="50" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="45" y="41" font-size="14" fill="#1f2937" text-anchor="middle">공유</text>
+    <text x="45" y="59" font-size="14" fill="#1f2937" text-anchor="middle">layer</text>
+    <rect x="96" y="10" width="54" height="28" rx="4" fill="#fde3c4" stroke="#b45309"/>
+    <text x="123" y="29" font-size="14" fill="#1f2937" text-anchor="middle">head A</text>
+    <rect x="96" y="52" width="54" height="28" rx="4" fill="#fde3c4" stroke="#b45309"/>
+    <text x="123" y="71" font-size="14" fill="#1f2937" text-anchor="middle">head B</text>
+    <line x1="76" y1="38" x2="94" y2="26" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="76" y1="52" x2="94" y2="64" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="158" y="28" font-size="15" fill="#1f2937">multi-task</text>
+    <text x="158" y="52" font-size="14" fill="#374151">task가 여럿이다</text>
+    <text x="158" y="73" font-size="14" fill="#374151">layer를 함께 쓴다</text>
+  </g>
+
+  <!-- 3. continual -->
+  <g transform="translate(0,240)">
+    <rect x="8" y="0" width="344" height="90" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+    <rect x="16" y="14" width="34" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="33" y="36" font-size="14" fill="#1f2937" text-anchor="middle">A</text>
+    <rect x="62" y="14" width="34" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="79" y="36" font-size="14" fill="#1f2937" text-anchor="middle">B</text>
+    <rect x="108" y="14" width="34" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="125" y="36" font-size="14" fill="#1f2937" text-anchor="middle">C</text>
+    <line x1="18" y1="62" x2="140" y2="62" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="79" y="82" font-size="14" fill="#374151" text-anchor="middle">시간</text>
+    <text x="158" y="28" font-size="15" fill="#1f2937">continual</text>
+    <text x="158" y="52" font-size="14" fill="#374151">데이터가 차례로 온다</text>
+    <text x="158" y="73" font-size="14" fill="#374151">앞의 것을 지켜야 한다</text>
+  </g>
+
+  <!-- 4. federated -->
+  <g transform="translate(0,338)">
+    <rect x="8" y="0" width="344" height="90" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+    <rect x="48" y="8" width="62" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="79" y="26" font-size="14" fill="#1f2937" text-anchor="middle">server</text>
+    <g fill="#fde3c4" stroke="#b45309">
+      <rect x="22" y="56" width="20" height="28" rx="3"/>
+      <rect x="69" y="56" width="20" height="28" rx="3"/>
+      <rect x="116" y="56" width="20" height="28" rx="3"/>
+    </g>
+    <g stroke="#374151" stroke-width="1.5">
+      <line x1="34" y1="54" x2="64" y2="36"/>
+      <line x1="79" y1="54" x2="79" y2="36"/>
+      <line x1="124" y1="54" x2="94" y2="36"/>
+    </g>
+    <text x="158" y="28" font-size="15" fill="#1f2937">federated</text>
+    <text x="158" y="52" font-size="14" fill="#374151">데이터를 모을 수 없다</text>
+    <text x="158" y="73" font-size="14" fill="#374151">weight만 오간다</text>
+  </g>
+
+  <!-- 5. active -->
+  <g transform="translate(0,436)">
+    <rect x="8" y="0" width="344" height="90" rx="8" fill="#f9fafb" stroke="#e5e7eb"/>
+    <g fill="#9ca3af">
+      <circle cx="22" cy="20" r="4.5"/><circle cx="40" cy="44" r="4.5"/><circle cx="26" cy="70" r="4.5"/>
+      <circle cx="56" cy="22" r="4.5"/><circle cx="58" cy="72" r="4.5"/><circle cx="74" cy="34" r="4.5"/>
+      <circle cx="80" cy="64" r="4.5"/><circle cx="44" cy="80" r="4.5"/>
+    </g>
+    <circle cx="62" cy="50" r="6" fill="#9ca3af" stroke="#1f2937" stroke-width="2"/>
+    <line x1="70" y1="50" x2="110" y2="50" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="126" y="57" font-size="20" fill="#1f2937" text-anchor="middle">?</text>
+    <text x="158" y="28" font-size="15" fill="#1f2937">active</text>
+    <text x="158" y="52" font-size="14" fill="#374151">label 예산이 적다</text>
+    <text x="158" y="73" font-size="14" fill="#374151">붙일 예제를 고른다</text>
+  </g>
+</svg>

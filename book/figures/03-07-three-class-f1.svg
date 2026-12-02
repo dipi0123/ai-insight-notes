@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 446" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">class 셋의 confusion matrix와 class별 F1, 세 가지 평균</title>
+  <desc id="d">정상 80개, 긁힘 15개, 찍힘 5개의 confusion matrix. 행은 정답, 열은 예측이다. class별 F1은 정상 0.938, 긁힘 0.774, 찍힘 0.286. macro 평균 0.666, weighted 평균 0.881, micro 평균 0.890이고 micro 평균은 accuracy와 같다.</desc>
+  <rect width="360" height="446" fill="#ffffff"/>
+  <text x="180.0" y="26" font-size="17" font-weight="600" fill="#1f2937" text-anchor="middle">class 셋의 F1과 세 평균</text>
+  <text x="143.0" y="56" font-size="14" fill="#4b5563" text-anchor="middle">예측</text>
+  <text x="228" y="80" font-size="14" fill="#4b5563">class별 F1</text>
+  <text x="8" y="80" font-size="14" fill="#4b5563">정답</text>
+  <text x="97.0" y="80" font-size="14" fill="#4b5563" text-anchor="middle">정상</text>
+  <text x="143.0" y="80" font-size="14" fill="#4b5563" text-anchor="middle">긁힘</text>
+  <text x="189.0" y="80" font-size="14" fill="#4b5563" text-anchor="middle">찍힘</text>
+  <text x="8" y="112" font-size="15" fill="#1f2937">정상</text>
+  <text x="8" y="130" font-size="14" fill="#6b7280">80개</text>
+  <rect x="75" y="93" width="44" height="44" fill="#dbeafe"/>
+  <text x="97.0" y="121" font-size="16" fill="#1f2937" text-anchor="middle">76</text>
+  <rect x="121" y="93" width="44" height="44" fill="#fee2e2"/>
+  <text x="143.0" y="121" font-size="16" fill="#1f2937" text-anchor="middle">3</text>
+  <rect x="167" y="93" width="44" height="44" fill="#fee2e2"/>
+  <text x="189.0" y="121" font-size="16" fill="#1f2937" text-anchor="middle">1</text>
+  <rect x="228" y="106" width="75" height="18" fill="#2563eb"/>
+  <text x="309" y="121" font-size="15" fill="#1f2937">0.938</text>
+  <text x="8" y="158" font-size="15" fill="#1f2937">긁힘</text>
+  <text x="8" y="176" font-size="14" fill="#6b7280">15개</text>
+  <rect x="75" y="139" width="44" height="44" fill="#fee2e2"/>
+  <text x="97.0" y="167" font-size="16" fill="#1f2937" text-anchor="middle">3</text>
+  <rect x="121" y="139" width="44" height="44" fill="#dbeafe"/>
+  <text x="143.0" y="167" font-size="16" fill="#1f2937" text-anchor="middle">12</text>
+  <rect x="167" y="139" width="44" height="44" fill="#f9fafb"/>
+  <text x="189.0" y="167" font-size="16" fill="#1f2937" text-anchor="middle">0</text>
+  <rect x="228" y="152" width="62" height="18" fill="#2563eb"/>
+  <text x="296" y="167" font-size="15" fill="#1f2937">0.774</text>
+  <text x="8" y="204" font-size="15" fill="#1f2937">찍힘</text>
+  <text x="8" y="222" font-size="14" fill="#6b7280">5개</text>
+  <rect x="75" y="185" width="44" height="44" fill="#fee2e2"/>
+  <text x="97.0" y="213" font-size="16" fill="#1f2937" text-anchor="middle">3</text>
+  <rect x="121" y="185" width="44" height="44" fill="#fee2e2"/>
+  <text x="143.0" y="213" font-size="16" fill="#1f2937" text-anchor="middle">1</text>
+  <rect x="167" y="185" width="44" height="44" fill="#dbeafe"/>
+  <text x="189.0" y="213" font-size="16" fill="#1f2937" text-anchor="middle">1</text>
+  <rect x="228" y="198" width="23" height="18" fill="#2563eb"/>
+  <text x="257" y="213" font-size="15" fill="#1f2937">0.286</text>
+  <line x1="8" y1="252" x2="352" y2="252" stroke="#9ca3af"/>
+  <text x="8" y="290" font-size="15" font-weight="600" fill="#1f2937">macro</text>
+  <rect x="104" y="276" width="131" height="18" fill="#b45309"/>
+  <text x="241" y="291" font-size="15" fill="#1f2937">0.666</text>
+  <text x="8" y="314" font-size="14" fill="#4b5563">class별 F1의 평균</text>
+  <text x="8" y="348" font-size="15" font-weight="600" fill="#1f2937">weighted</text>
+  <rect x="104" y="334" width="173" height="18" fill="#047857"/>
+  <text x="283" y="349" font-size="15" fill="#1f2937">0.881</text>
+  <text x="8" y="372" font-size="14" fill="#4b5563">support로 가중한 평균</text>
+  <text x="8" y="406" font-size="15" font-weight="600" fill="#1f2937">micro</text>
+  <rect x="104" y="392" width="174" height="18" fill="#7c3aed"/>
+  <text x="284" y="407" font-size="15" fill="#1f2937">0.890</text>
+  <text x="8" y="430" font-size="14" fill="#4b5563">칸을 모두 더해 계산 = accuracy</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 394" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">기준 모델 R의 label로 후보 B를 채점할 때 네 경우</title>
+  <desc id="d">예제 10000개를 R과 B가 각각 맞혔는지로 네 경우로 나눈다. 둘 다 맞음 8588개, R만 맞음 414개, B만 맞음 955개, 둘 다 틀림 43개. R이 틀리고 B가 맞힌 예제는 R 기준으로 틀림으로 세고, 둘 다 틀린 예제는 R 기준으로 맞음으로 센다. 그래서 B의 점수는 참 label 기준 0.954, R 기준 0.863이다.</desc>
+  <rect width="360" height="394" fill="#ffffff"/>
+  <text x="180.0" y="28" font-size="17" font-weight="600" fill="#1f2937" text-anchor="middle">B를 R의 label로 채점하면</text>
+  <text x="12" y="74" font-size="14" fill="#4b5563">경우</text>
+  <text x="96" y="74" font-size="14" fill="#4b5563">예제 수</text>
+  <text x="262" y="66" font-size="14" fill="#4b5563" text-anchor="middle">참 label</text>
+  <text x="262" y="84" font-size="14" fill="#4b5563" text-anchor="middle">기준</text>
+  <text x="322" y="66" font-size="14" fill="#4b5563" text-anchor="middle">R</text>
+  <text x="322" y="84" font-size="14" fill="#4b5563" text-anchor="middle">기준</text>
+  <text x="12" y="115" font-size="15" fill="#1f2937">R 맞음</text>
+  <text x="12" y="135" font-size="15" fill="#1f2937">B 맞음</text>
+  <text x="96" y="115" font-size="15" fill="#1f2937">8,588</text>
+  <rect x="96" y="124" width="120" height="13" fill="#2563eb"/>
+  <text x="262" y="125" font-size="15" font-weight="600" fill="#047857" text-anchor="middle">맞음</text>
+  <text x="322" y="125" font-size="15" font-weight="600" fill="#047857" text-anchor="middle">맞음</text>
+  <text x="12" y="173" font-size="15" fill="#1f2937">R 맞음</text>
+  <text x="12" y="193" font-size="15" fill="#1f2937">B 틀림</text>
+  <text x="96" y="173" font-size="15" fill="#1f2937">414</text>
+  <rect x="96" y="182" width="6" height="13" fill="#2563eb"/>
+  <text x="262" y="183" font-size="15" font-weight="600" fill="#b91c1c" text-anchor="middle">틀림</text>
+  <text x="322" y="183" font-size="15" font-weight="600" fill="#b91c1c" text-anchor="middle">틀림</text>
+  <rect x="6" y="208" width="348" height="54" rx="5" fill="#fef2f2"/>
+  <text x="12" y="231" font-size="15" fill="#1f2937">R 틀림</text>
+  <text x="12" y="251" font-size="15" fill="#1f2937">B 맞음</text>
+  <text x="96" y="231" font-size="15" fill="#1f2937">955</text>
+  <rect x="96" y="240" width="13" height="13" fill="#2563eb"/>
+  <text x="262" y="241" font-size="15" font-weight="600" fill="#047857" text-anchor="middle">맞음</text>
+  <text x="322" y="241" font-size="15" font-weight="600" fill="#b91c1c" text-anchor="middle">틀림</text>
+  <rect x="6" y="266" width="348" height="54" rx="5" fill="#fffbeb"/>
+  <text x="12" y="289" font-size="15" fill="#1f2937">R 틀림</text>
+  <text x="12" y="309" font-size="15" fill="#1f2937">B 틀림</text>
+  <text x="96" y="289" font-size="15" fill="#1f2937">43</text>
+  <rect x="96" y="298" width="2" height="13" fill="#2563eb"/>
+  <text x="262" y="299" font-size="15" font-weight="600" fill="#b91c1c" text-anchor="middle">틀림</text>
+  <text x="322" y="299" font-size="15" font-weight="600" fill="#047857" text-anchor="middle">맞음</text>
+  <line x1="6" y1="330" x2="354" y2="330" stroke="#9ca3af"/>
+  <text x="12" y="356" font-size="15" font-weight="600" fill="#1f2937">B의 accuracy</text>
+  <text x="262" y="356" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">0.954</text>
+  <text x="322" y="356" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">0.863</text>
+  <text x="12" y="382" font-size="14" fill="#4b5563">예제 10,000개, seed 0, R은 0.9, B는 0.95</text>
+</svg>

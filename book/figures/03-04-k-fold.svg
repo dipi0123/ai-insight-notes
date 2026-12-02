@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">5-fold cross-validation</title>
+  <desc id="d">test set을 먼저 따로 떼어 두고, 남은 데이터를 겹치지 않는 fold 다섯 개로 나눈다. 1회차부터 5회차까지 회차마다 fold 하나를 평가에, 나머지 넷을 학습에 쓴다. 회차 i에서는 i번째 fold가 평가 fold다. 그래서 학습을 다섯 번 하고, 모든 예제가 정확히 한 번 평가에 쓰이며, 점수 다섯 개의 평균과 standard deviation을 적는다. test set은 고르기를 마친 뒤 마지막에 한 번 쓴다.</desc>
+  <rect width="360" height="440" fill="#ffffff"/>
+  <text x="180.0" y="26" font-size="17" font-weight="600" fill="#1f2937" text-anchor="middle">5-fold cross-validation</text>
+  <text x="88" y="46" font-size="14" fill="#374151" text-anchor="middle">fold 1</text>
+  <text x="144" y="46" font-size="14" fill="#374151" text-anchor="middle">fold 2</text>
+  <text x="200" y="46" font-size="14" fill="#374151" text-anchor="middle">fold 3</text>
+  <text x="256" y="46" font-size="14" fill="#374151" text-anchor="middle">fold 4</text>
+  <text x="312" y="46" font-size="14" fill="#374151" text-anchor="middle">fold 5</text>
+  <text x="50" y="86" font-size="15" fill="#1f2937" text-anchor="end">1회</text>
+  <rect x="62" y="60" width="52" height="40" rx="3" fill="#d97706"/>
+  <text x="88" y="85" font-size="14" fill="#ffffff" text-anchor="middle">평가</text>
+  <rect x="118" y="60" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="144" y="85" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="174" y="60" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="200" y="85" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="230" y="60" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="256" y="85" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="286" y="60" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="312" y="85" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <text x="50" y="136" font-size="15" fill="#1f2937" text-anchor="end">2회</text>
+  <rect x="62" y="110" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="88" y="135" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="118" y="110" width="52" height="40" rx="3" fill="#d97706"/>
+  <text x="144" y="135" font-size="14" fill="#ffffff" text-anchor="middle">평가</text>
+  <rect x="174" y="110" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="200" y="135" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="230" y="110" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="256" y="135" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="286" y="110" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="312" y="135" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <text x="50" y="186" font-size="15" fill="#1f2937" text-anchor="end">3회</text>
+  <rect x="62" y="160" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="88" y="185" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="118" y="160" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="144" y="185" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="174" y="160" width="52" height="40" rx="3" fill="#d97706"/>
+  <text x="200" y="185" font-size="14" fill="#ffffff" text-anchor="middle">평가</text>
+  <rect x="230" y="160" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="256" y="185" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="286" y="160" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="312" y="185" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <text x="50" y="236" font-size="15" fill="#1f2937" text-anchor="end">4회</text>
+  <rect x="62" y="210" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="88" y="235" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="118" y="210" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="144" y="235" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="174" y="210" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="200" y="235" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="230" y="210" width="52" height="40" rx="3" fill="#d97706"/>
+  <text x="256" y="235" font-size="14" fill="#ffffff" text-anchor="middle">평가</text>
+  <rect x="286" y="210" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="312" y="235" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <text x="50" y="286" font-size="15" fill="#1f2937" text-anchor="end">5회</text>
+  <rect x="62" y="260" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="88" y="285" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="118" y="260" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="144" y="285" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="174" y="260" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="200" y="285" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="230" y="260" width="52" height="40" rx="3" fill="#2563eb"/>
+  <text x="256" y="285" font-size="14" fill="#ffffff" text-anchor="middle">학습</text>
+  <rect x="286" y="260" width="52" height="40" rx="3" fill="#d97706"/>
+  <text x="312" y="285" font-size="14" fill="#ffffff" text-anchor="middle">평가</text>
+  <text x="12" y="330" font-size="15" fill="#1f2937">학습 5번, 평가 점수 5개</text>
+  <text x="12" y="352" font-size="15" fill="#1f2937">→ 평균과 standard deviation을 적는다</text>
+  <rect x="12" y="368" width="336" height="56" rx="6" fill="#ecfdf5" stroke="#059669"/>
+  <text x="26" y="392" font-size="16" font-weight="600" fill="#065f46">test set: 먼저 따로 떼어 둔다</text>
+  <text x="26" y="413" font-size="15" fill="#1f2937">고르기를 마친 뒤 마지막에 한 번 쓴다</text>
+</svg>

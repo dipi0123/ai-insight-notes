@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">예제 10개의 ROC 곡선과 PR 곡선</title>
+  <desc id="d">예제 10개(흠집 4, 정상 6)의 threshold를 점수마다 두고 훑은 결과다. 왼쪽은 ROC 곡선으로, 가로축 FPR, 세로축 TPR(recall)이다. 점 (0,0)에서 시작해 positive를 만나면 위로 0.25, negative를 만나면 오른쪽으로 1/6씩 가는 계단이고, 아래 넓이(파란 칠) AUC는 0.75다. 회색 점선 대각선은 무작위 분류기다. 오른쪽은 PR 곡선으로, 가로축 recall, 세로축 precision이다. 주황 점은 threshold마다의 (recall, precision)이고, recall이 0.25씩 늘 때마다 그 점의 precision을 높이로 하는 직사각형 넷(주황 칠)을 더한 넓이가 AP 0.692다. 회색 점선 수평선은 positive 비율 0.4다.</desc>
+  <rect width="420" height="300" fill="#ffffff"/>
+  <text x="125.0" y="28" font-size="17" fill="#1f2937" text-anchor="middle">ROC</text>
+  <line x1="125.0" y1="40" x2="125.0" y2="190" stroke="#e5e7eb"/>
+  <line x1="50" y1="115.0" x2="200" y2="115.0" stroke="#e5e7eb"/>
+  <rect x="50" y="40" width="150" height="150" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="50.0" y="210" font-size="15" fill="#374151" text-anchor="middle">0</text>
+  <text x="44" y="195.0" font-size="15" fill="#374151" text-anchor="end">0</text>
+  <text x="125.0" y="210" font-size="15" fill="#374151" text-anchor="middle">0.5</text>
+  <text x="44" y="120.0" font-size="15" fill="#374151" text-anchor="end">0.5</text>
+  <text x="200.0" y="210" font-size="15" fill="#374151" text-anchor="middle">1</text>
+  <text x="44" y="45.0" font-size="15" fill="#374151" text-anchor="end">1</text>
+  <text x="125.0" y="232" font-size="16" fill="#1f2937" text-anchor="middle">FPR</text>
+  <text x="16" y="115.0" font-size="16" fill="#1f2937" text-anchor="middle" transform="rotate(-90 16 115.0)">TPR</text>
+  <path d="M 50.0 190.0 L 50.0 152.5 L 75.0 152.5 L 100.0 152.5 L 100.0 115.0 L 100.0 77.5 L 100.0 40.0 L 125.0 40.0 L 150.0 40.0 L 175.0 40.0 L 200.0 40.0 L 200.0 190.0 L 50.0 190.0 Z" fill="#2563eb" fill-opacity="0.15" stroke="none"/>
+  <line x1="50" y1="190" x2="200" y2="40" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <path d="M 50.0 190.0 L 50.0 152.5 L 75.0 152.5 L 100.0 152.5 L 100.0 115.0 L 100.0 77.5 L 100.0 40.0 L 125.0 40.0 L 150.0 40.0 L 175.0 40.0 L 200.0 40.0" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <circle cx="50.0" cy="190.0" r="3.6" fill="#2563eb"/>
+  <circle cx="50.0" cy="152.5" r="3.6" fill="#2563eb"/>
+  <circle cx="75.0" cy="152.5" r="3.6" fill="#2563eb"/>
+  <circle cx="100.0" cy="152.5" r="3.6" fill="#2563eb"/>
+  <circle cx="100.0" cy="115.0" r="3.6" fill="#2563eb"/>
+  <circle cx="100.0" cy="77.5" r="3.6" fill="#2563eb"/>
+  <circle cx="100.0" cy="40.0" r="3.6" fill="#2563eb"/>
+  <circle cx="125.0" cy="40.0" r="3.6" fill="#2563eb"/>
+  <circle cx="150.0" cy="40.0" r="3.6" fill="#2563eb"/>
+  <circle cx="175.0" cy="40.0" r="3.6" fill="#2563eb"/>
+  <circle cx="200.0" cy="40.0" r="3.6" fill="#2563eb"/>
+  <text x="152.0" y="172.0" font-size="16" fill="#1f2937" text-anchor="middle">AUC 0.75</text>
+  <text x="325.0" y="28" font-size="17" fill="#1f2937" text-anchor="middle">PR</text>
+  <line x1="325.0" y1="40" x2="325.0" y2="190" stroke="#e5e7eb"/>
+  <line x1="250" y1="115.0" x2="400" y2="115.0" stroke="#e5e7eb"/>
+  <rect x="250" y="40" width="150" height="150" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="250.0" y="210" font-size="15" fill="#374151" text-anchor="middle">0</text>
+  <text x="244" y="195.0" font-size="15" fill="#374151" text-anchor="end">0</text>
+  <text x="325.0" y="210" font-size="15" fill="#374151" text-anchor="middle">0.5</text>
+  <text x="244" y="120.0" font-size="15" fill="#374151" text-anchor="end">0.5</text>
+  <text x="400.0" y="210" font-size="15" fill="#374151" text-anchor="middle">1</text>
+  <text x="244" y="45.0" font-size="15" fill="#374151" text-anchor="end">1</text>
+  <text x="325.0" y="232" font-size="16" fill="#1f2937" text-anchor="middle">recall</text>
+  <text x="216" y="115.0" font-size="16" fill="#1f2937" text-anchor="middle" transform="rotate(-90 216 115.0)">precision</text>
+  <rect x="250.0" y="40.0" width="37.5" height="150.0" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1"/>
+  <rect x="287.5" y="115.0" width="37.5" height="75.0" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1"/>
+  <rect x="325.0" y="100.0" width="37.5" height="90.0" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1"/>
+  <rect x="362.5" y="90.0" width="37.5" height="100.0" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1"/>
+  <line x1="250" y1="130.0" x2="400" y2="130.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="287.5" cy="40.0" r="4" fill="#d97706" stroke="#1f2937" stroke-width="0.6"/>
+  <circle cx="287.5" cy="115.0" r="4" fill="#d97706" stroke="#1f2937" stroke-width="0.6"/>
+  <circle cx="287.5" cy="140.0" r="4" fill="#d97706" stroke="#1f2937" stroke-width="0.6"/>
+  <circle cx="325.0" cy="115.0" r="4" fill="#d97706" stroke="#1f2937" stroke-width="0.6"/>
+  <circle cx="362.5" cy="100.0" r="4" fill="#d97706" stroke="#1f2937" stroke-width="0.6"/>
+  <circle cx="400.0" cy="90.0" r="4" fill="#d97706" stroke="#1f2937" stroke-width="0.6"/>
+  <circle cx="400.0" cy="104.3" r="4" fill="#d97706" stroke="#1f2937" stroke-width="0.6"/>
+  <circle cx="400.0" cy="115.0" r="4" fill="#d97706" stroke="#1f2937" stroke-width="0.6"/>
+  <circle cx="400.0" cy="123.3" r="4" fill="#d97706" stroke="#1f2937" stroke-width="0.6"/>
+  <circle cx="400.0" cy="130.0" r="4" fill="#d97706" stroke="#1f2937" stroke-width="0.6"/>
+  <text x="325.0" y="170.5" font-size="16" fill="#1f2937" text-anchor="middle">AP 0.692</text>
+</svg>

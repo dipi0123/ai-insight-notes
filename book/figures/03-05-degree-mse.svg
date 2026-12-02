@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">차수에 따른 train MSE와 test MSE</title>
+  <desc id="d">가로축은 polynomial 차수(0~9), 세로축은 MSE(0~0.7). 값은 seed 0~4의 평균이다. 파란 선(train MSE)은 차수가 커질수록 줄어 차수 9에서 0이 된다. 주황 선(test MSE)은 차수 3에서 0.128로 가장 낮고, 차수 9에서 0.479로 다시 커진다.</desc>
+  <rect width="420" height="380" fill="#ffffff"/>
+  <line x1="62" y1="290" x2="400" y2="290" stroke="#6b7280" stroke-width="1.2"/>
+  <line x1="62" y1="290" x2="62" y2="24" stroke="#6b7280" stroke-width="1.2"/>
+  <line x1="62.0" y1="290" x2="62.0" y2="296" stroke="#6b7280"/>
+  <text x="62.0" y="316" font-size="17" fill="#374151" text-anchor="middle">0</text>
+  <line x1="174.7" y1="290" x2="174.7" y2="296" stroke="#6b7280"/>
+  <text x="174.7" y="316" font-size="17" fill="#374151" text-anchor="middle">3</text>
+  <line x1="287.3" y1="290" x2="287.3" y2="296" stroke="#6b7280"/>
+  <text x="287.3" y="316" font-size="17" fill="#374151" text-anchor="middle">6</text>
+  <line x1="400.0" y1="290" x2="400.0" y2="296" stroke="#6b7280"/>
+  <text x="400.0" y="316" font-size="17" fill="#374151" text-anchor="middle">9</text>
+  <text x="400" y="340" font-size="17" fill="#1f2937" text-anchor="end">차수</text>
+  <line x1="56" y1="290.0" x2="62" y2="290.0" stroke="#6b7280"/>
+  <text x="52" y="296.0" font-size="17" fill="#374151" text-anchor="end">0</text>
+  <line x1="56" y1="214.0" x2="62" y2="214.0" stroke="#6b7280"/>
+  <text x="52" y="220.0" font-size="17" fill="#374151" text-anchor="end">0.2</text>
+  <line x1="56" y1="138.0" x2="62" y2="138.0" stroke="#6b7280"/>
+  <text x="52" y="144.0" font-size="17" fill="#374151" text-anchor="end">0.4</text>
+  <line x1="56" y1="62.0" x2="62" y2="62.0" stroke="#6b7280"/>
+  <text x="52" y="68.0" font-size="17" fill="#374151" text-anchor="end">0.6</text>
+  <text x="72" y="28" font-size="17" fill="#1f2937">MSE</text>
+  <path d="M 62.0 85.6 L 99.6 156.0 L 137.1 163.9 L 174.7 262.9 L 212.2 269.0 L 249.8 272.1 L 287.3 279.7 L 324.9 280.1 L 362.4 287.9 L 400.0 290.0" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <circle cx="62.0" cy="85.6" r="4.5" fill="#2563eb"/>
+  <circle cx="99.6" cy="156.0" r="4.5" fill="#2563eb"/>
+  <circle cx="137.1" cy="163.9" r="4.5" fill="#2563eb"/>
+  <circle cx="174.7" cy="262.9" r="4.5" fill="#2563eb"/>
+  <circle cx="212.2" cy="269.0" r="4.5" fill="#2563eb"/>
+  <circle cx="249.8" cy="272.1" r="4.5" fill="#2563eb"/>
+  <circle cx="287.3" cy="279.7" r="4.5" fill="#2563eb"/>
+  <circle cx="324.9" cy="280.1" r="4.5" fill="#2563eb"/>
+  <circle cx="362.4" cy="287.9" r="4.5" fill="#2563eb"/>
+  <circle cx="400.0" cy="290.0" r="4.5" fill="#2563eb"/>
+  <path d="M 62.0 67.6 L 99.6 172.1 L 137.1 165.9 L 174.7 241.4 L 212.2 240.5 L 249.8 239.7 L 287.3 230.8 L 324.9 230.0 L 362.4 190.5 L 400.0 108.0" fill="none" stroke="#d97706" stroke-width="3"/>
+  <circle cx="62.0" cy="67.6" r="4.5" fill="#d97706"/>
+  <circle cx="99.6" cy="172.1" r="4.5" fill="#d97706"/>
+  <circle cx="137.1" cy="165.9" r="4.5" fill="#d97706"/>
+  <circle cx="174.7" cy="241.4" r="4.5" fill="#d97706"/>
+  <circle cx="212.2" cy="240.5" r="4.5" fill="#d97706"/>
+  <circle cx="249.8" cy="239.7" r="4.5" fill="#d97706"/>
+  <circle cx="287.3" cy="230.8" r="4.5" fill="#d97706"/>
+  <circle cx="324.9" cy="230.0" r="4.5" fill="#d97706"/>
+  <circle cx="362.4" cy="190.5" r="4.5" fill="#d97706"/>
+  <circle cx="400.0" cy="108.0" r="4.5" fill="#d97706"/>
+  <line x1="62" y1="360" x2="92" y2="360" stroke="#2563eb" stroke-width="3"/>
+  <text x="100" y="366" font-size="16" fill="#374151">train MSE</text>
+  <line x1="212" y1="360" x2="242" y2="360" stroke="#d97706" stroke-width="3"/>
+  <text x="250" y="366" font-size="16" fill="#374151">test MSE</text>
+</svg>

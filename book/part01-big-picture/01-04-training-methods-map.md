@@ -21,10 +21,10 @@
 
 | 이름 | 신호의 형태 | 자세히 |
 |---|---|---|
-| supervised learning(지도 학습) | 입력마다 정답인 label(라벨)이 붙어 있다. 예: 사진과 「고양이」 | 3.3 |
-| unsupervised learning(비지도 학습) | 정답 없이 데이터 안의 cluster(군집)나 distribution(분포)을 찾는다. 예: 비슷한 고객끼리 묶기 | 3.3 |
-| self-supervised learning(자기지도 학습) | label 없는 데이터에서 정답 노릇을 할 것을 만들어 supervised learning처럼 배운다. 예: 문장의 다음 단어 맞히기, 가린 부분 맞히기 | 3.3, 8부 |
-| semi-supervised learning(준지도 학습) | 일부 데이터만 label이 있고, 나머지는 label 없이 함께 쓴다 | 3.10, 9.6 |
+| supervised learning(지도 학습) | 입력마다 정답인 label(라벨)이 붙어 있다. 예: 사진과 「고양이」 | [3.3](../part03-ml-basics/03-03-learning-signals.md#2-supervised-learning-사람이-붙인-label) |
+| unsupervised learning(비지도 학습) | 정답 없이 데이터 안의 cluster(군집)나 distribution(분포)을 찾는다. 예: 비슷한 고객끼리 묶기 | [3.3](../part03-ml-basics/03-03-learning-signals.md#3-unsupervised-learning-비교할-정답이-없다) |
+| self-supervised learning(자기지도 학습) | label 없는 데이터에서 정답 노릇을 할 것을 만들어 supervised learning처럼 배운다. 예: 문장의 다음 단어 맞히기, 가린 부분 맞히기 | [3.3](../part03-ml-basics/03-03-learning-signals.md#4-self-supervised-learning-데이터에서-정답을-만든다), 8부 |
+| semi-supervised learning(준지도 학습) | 일부 데이터만 label이 있고, 나머지는 label 없이 함께 쓴다 | [3.10 §2](../part03-ml-basics/03-10-other-learning-paradigms.md#2-semi-supervised-learning), 9.6 |
 | reinforcement learning(RL, 강화 학습) | 정답을 보여 주지 않는다. 모델이 action(행동), 곧 답을 내면 그 결과에 점수인 reward만 준다 | 10부 |
 | preference learning(선호 학습) | 두 결과 중 어느 쪽이 나은지 비교한 데이터로 배운다 | 10.4, 10.5 |
 
@@ -68,11 +68,11 @@ environment는 reinforcement learning에서 모델이 action을 하는 바깥 �
 |---|---|---|
 | offline learning(오프라인 학습) | 미리 모아 둔 데이터로 학습한다 | — |
 | online learning(온라인 학습) | offline learning과 대비되는 이름이다. 학습 데이터가 다 모이기 전에 모델을 쓰기 시작하고, 쓰는 동안 새로 들어오는 데이터로 모델을 자주 또는 계속 고친다. language model의 post-training에서는 학습 중인 모델이 방금 만든 답에 피드백을 받으며 배우는 방식을 online이라고 부른다. 예: RLHF의 reinforcement learning 단계 | 10부(RLHF의 online 뜻) |
-| continual learning(연속 학습) | task나 데이터가 바뀌어 가는 동안 이어서 배운다. 앞서 배운 것을 잊는 문제가 따라온다 | 3.10, 9.5 |
-| federated learning(연합 학습) | 데이터를 한곳에 모으지 않고 여러 기기에서 학습한 결과만 모은다 | 3.10 |
-| active learning(능동 학습) | 모델이 label이 가장 도움이 될 데이터를 골라 label을 요청한다 | 3.10 |
+| continual learning(연속 학습) | task나 데이터가 바뀌어 가는 동안 이어서 배운다. 앞서 배운 것을 잊는 문제가 따라온다 | [3.10 §4](../part03-ml-basics/03-10-other-learning-paradigms.md#4-continual-learning), 9.5 |
+| federated learning(연합 학습) | 데이터를 한곳에 모으지 않고 여러 기기에서 학습한 결과만 모은다 | [3.10 §5](../part03-ml-basics/03-10-other-learning-paradigms.md#5-federated-learning) |
+| active learning(능동 학습) | 모델이 label이 가장 도움이 될 데이터를 골라 label을 요청한다 | [3.10 §6](../part03-ml-basics/03-10-other-learning-paradigms.md#6-active-learning) |
 
-이 밖에도 이름이 더 있다. multi-task learning(다중 과제 학습)은 여러 task를 한 모델로 함께 배우고(3.10), curriculum learning(커리큘럼 학습)은 쉬운 데이터부터 어려운 데이터 순으로 배운다. 이것들은 학습을 어떻게 짜느냐에 붙은 이름이고, 위 축들과 함께 쓰인다.
+이 밖에도 이름이 더 있다. multi-task learning(다중 과제 학습)은 여러 task를 한 모델로 함께 배우고([3.10장 §3](../part03-ml-basics/03-10-other-learning-paradigms.md#3-multi-task-learning)), curriculum learning(커리큘럼 학습)은 쉬운 데이터부터 어려운 데이터 순으로 배운다. 이것들은 학습을 어떻게 짜느냐에 붙은 이름이고, 위 축들과 함께 쓰인다.
 
 ## 3. 학습 한 번에 붙는 여러 이름
 

@@ -445,7 +445,7 @@ tensor(30.)
 
 `backward()`를 두 번 부르자 `w.grad`는 30이 아니라 60이 됐다. `w.grad = None`으로 비운 뒤에는 다시 30이다. 반복마다 forward를 다시 계산한 것은, 기본값에서는 gradient 계산에 쓴 graph가 `backward()` 뒤에 해제되기 때문이다 [@PyTorch2026]. 같은 graph에서 `backward()`를 두 번 부르면 §6의 오류가 난다.
 
-학습 코드에서는 `.grad`를 비우는 일을 optimizer(옵티마이저)가 맡는다. optimizer는 `backward()`가 구한 gradient로 parameter를 고치는(update) 객체이고, 고칠 parameter의 gradient를 비우는 `zero_grad()`도 가진다 [@PyTorch2026]. `zero_grad()`는 기본값에서 gradient를 0 대신 None으로 둔다 [@PyTorch2026]. optimizer는 4.5장에서, 학습 루프는 3.1장·3.2장·4.11장에서 본다. 이 누적을 일부러 이용하는 기법이 4.8장의 gradient accumulation이다.
+학습 코드에서는 `.grad`를 비우는 일을 optimizer(옵티마이저)가 맡는다. optimizer는 `backward()`가 구한 gradient로 parameter를 고치는(update) 객체이고, 고칠 parameter의 gradient를 비우는 `zero_grad()`도 가진다 [@PyTorch2026]. `zero_grad()`는 기본값에서 gradient를 0 대신 None으로 둔다 [@PyTorch2026]. optimizer는 4.5장에서, 학습 루프는 [3.1장 §2.1](../part03-ml-basics/03-01-model-loss-optimization.md#21-알고리즘은-부품의-조합이다)·[3.2장 §5](../part03-ml-basics/03-02-build-linear-regression.md#5-학습-루프)·4.11장에서 본다. 이 누적을 일부러 이용하는 기법이 4.8장의 gradient accumulation이다.
 
 ### 4.5 gradient가 필요 없을 때: no_grad와 detach
 

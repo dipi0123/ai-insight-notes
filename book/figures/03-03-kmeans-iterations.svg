@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">2차원 점 60개에 k-means를 돌린 첫 반복과 수렴 결과</title>
+  <desc id="d">두 그림 모두 label 없는 2차원 점 60개다. 점의 색은 배정된 cluster이고 X 표시는 중심이다. 위 그림은 첫 반복이다. 흰 원은 데이터 점에서 뽑은 초기 중심이고, 점은 가장 가까운 초기 중심에 배정됐다(크기 [8, 23, 29]). 화살표는 각 중심이 배정된 점의 평균으로 옮겨 간 것이다. 이때 J는 332.023다. 아래 그림은 4번째 반복에서 배정이 더 바뀌지 않아 멈춘 결과로, 세 cluster가 20개씩이고 J는 50.709다.</desc>
+  <rect width="360" height="760" fill="#ffffff"/>
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker></defs>
+  <text x="180.0" y="26" font-size="18" font-weight="600" fill="#1f2937" text-anchor="middle">반복 1: 배정하고 평균으로 옮긴다</text>
+  <text x="180.0" y="52" font-size="16" fill="#374151" text-anchor="middle">흰 원 = 초기 중심, J = 332.023</text>
+  <rect x="30" y="70" width="310" height="260" fill="none" stroke="#d1d5db"/>
+  <circle cx="110.9" cy="259.1" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="124.9" cy="253.0" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="93.0" cy="246.3" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="142.9" cy="231.1" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="88.4" cy="288.6" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="90.6" cy="254.6" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="44.4" cy="261.4" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="73.7" cy="274.8" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="92.7" cy="263.9" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="118.7" cy="228.6" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="104.0" cy="220.2" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="89.5" cy="246.6" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="132.0" cy="253.3" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="87.3" cy="279.7" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="95.1" cy="250.0" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="80.1" cy="261.2" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="103.2" cy="241.7" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="113.3" cy="246.5" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="89.8" cy="259.1" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="128.8" cy="216.9" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="228.3" cy="216.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="299.0" cy="235.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="269.7" cy="263.9" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="302.0" cy="204.7" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="311.4" cy="221.5" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="272.2" cy="287.1" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="262.4" cy="238.6" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="227.6" cy="245.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="274.2" cy="237.6" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="230.4" cy="272.9" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="250.7" cy="286.1" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="309.7" cy="268.6" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="271.4" cy="262.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="305.5" cy="221.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="279.7" cy="313.0" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="263.9" cy="237.9" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="289.7" cy="271.8" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="311.9" cy="290.0" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="244.6" cy="231.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="263.8" cy="203.7" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="190.1" cy="160.7" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="174.8" cy="172.7" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="150.3" cy="127.9" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="200.8" cy="110.6" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="164.5" cy="100.4" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="177.2" cy="103.4" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="173.3" cy="163.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="191.8" cy="117.5" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="189.4" cy="159.5" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="148.6" cy="180.7" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="198.6" cy="118.6" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="180.5" cy="172.2" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="208.7" cy="177.6" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="165.7" cy="128.1" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="124.0" cy="134.2" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="169.2" cy="141.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="182.9" cy="139.0" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="203.8" cy="164.0" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="223.5" cy="125.4" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="207.9" cy="114.0" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="198.6" cy="118.6" r="9" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+  <line x1="198.6" y1="118.6" x2="208.3" y2="124.3" stroke="#111827" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M199.3,115.3 L217.3,133.3 M199.3,133.3 L217.3,115.3" stroke="#111827" stroke-width="4"/>
+  <circle cx="92.7" cy="263.9" r="9" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>
+  <line x1="92.7" y1="263.9" x2="120.2" y2="256.9" stroke="#111827" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M111.2,247.9 L129.2,265.9 M111.2,265.9 L129.2,247.9" stroke="#111827" stroke-width="4"/>
+  <circle cx="182.9" cy="139.0" r="9" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+  <line x1="182.9" y1="139.0" x2="229.9" y2="205.3" stroke="#111827" stroke-width="2" marker-end="url(#m)"/>
+  <path d="M220.9,196.3 L238.9,214.3 M220.9,214.3 L238.9,196.3" stroke="#111827" stroke-width="4"/>
+  <text x="180.0" y="406" font-size="18" font-weight="600" fill="#1f2937" text-anchor="middle">반복 4: 배정이 더 바뀌지 않는다</text>
+  <text x="180.0" y="432" font-size="16" fill="#374151" text-anchor="middle">cluster마다 20개, J = 50.709</text>
+  <rect x="30" y="450" width="310" height="260" fill="none" stroke="#d1d5db"/>
+  <circle cx="110.9" cy="639.1" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="124.9" cy="633.0" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="93.0" cy="626.3" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="142.9" cy="611.1" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="88.4" cy="668.6" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="90.6" cy="634.6" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="44.4" cy="641.4" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="73.7" cy="654.8" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="92.7" cy="643.9" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="118.7" cy="608.6" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="104.0" cy="600.2" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="89.5" cy="626.6" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="132.0" cy="633.3" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="87.3" cy="659.7" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="95.1" cy="630.0" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="80.1" cy="641.2" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="103.2" cy="621.7" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="113.3" cy="626.5" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="89.8" cy="639.1" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="128.8" cy="596.9" r="5" fill="#dc2626" fill-opacity="0.75"/>
+  <circle cx="228.3" cy="596.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="299.0" cy="615.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="269.7" cy="643.9" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="302.0" cy="584.7" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="311.4" cy="601.5" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="272.2" cy="667.1" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="262.4" cy="618.6" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="227.6" cy="625.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="274.2" cy="617.6" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="230.4" cy="652.9" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="250.7" cy="666.1" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="309.7" cy="648.6" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="271.4" cy="642.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="305.5" cy="601.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="279.7" cy="693.0" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="263.9" cy="617.9" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="289.7" cy="651.8" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="311.9" cy="670.0" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="244.6" cy="611.4" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="263.8" cy="583.7" r="5" fill="#059669" fill-opacity="0.75"/>
+  <circle cx="190.1" cy="540.7" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="174.8" cy="552.7" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="150.3" cy="507.9" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="200.8" cy="490.6" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="164.5" cy="480.4" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="177.2" cy="483.4" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="173.3" cy="543.4" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="191.8" cy="497.5" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="189.4" cy="539.5" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="148.6" cy="560.7" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="198.6" cy="498.6" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="180.5" cy="552.2" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="208.7" cy="557.6" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="165.7" cy="508.1" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="124.0" cy="514.2" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="169.2" cy="521.4" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="182.9" cy="519.0" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="203.8" cy="544.0" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="223.5" cy="505.4" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <circle cx="207.9" cy="494.0" r="5" fill="#2563eb" fill-opacity="0.75"/>
+  <path d="M172.3,511.6 L190.3,529.6 M172.3,529.6 L190.3,511.6" stroke="#111827" stroke-width="4"/>
+  <path d="M91.2,622.8 L109.2,640.8 M91.2,640.8 L109.2,622.8" stroke="#111827" stroke-width="4"/>
+  <path d="M264.4,621.5 L282.4,639.5 M264.4,639.5 L282.4,621.5" stroke="#111827" stroke-width="4"/>
+</svg>

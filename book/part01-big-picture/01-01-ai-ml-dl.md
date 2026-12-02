@@ -175,7 +175,7 @@ Goodfellow 등에 따르면 더 큰 neural network는 더 복잡한 task에서 �
 | 헷갈리는 개념 | 차이 |
 |---|---|
 | AI와 machine learning | AI가 더 넓다. 규칙과 수 읽기로 동작하는 프로그램도 AI다. machine learning은 그중 데이터에서 배우는 방법이다 |
-| machine learning과 deep learning | deep learning은 machine learning의 한 분야다. deep learning이 아닌 machine learning 방법(3.9)도 여전히 쓰인다 |
+| machine learning과 deep learning | deep learning은 machine learning의 한 분야다. deep learning이 아닌 machine learning 방법([3.9장 §1](../part03-ml-basics/03-09-classical-ml.md#1-왜-고전-모델을-보나))도 여전히 쓰인다 |
 | 모델과 프로그램 | 모델도 프로그램 안에서 돌아가는 함수다. 다른 점은 동작을 좌우하는 숫자(weight)를 사람이 아니라 학습이 정한다는 것이다 |
 | neural network와 뇌 | 이름은 뇌의 신경세포에서 따왔지만, 뇌를 그대로 흉내 내려는 모형이 아니다. 선형대수·확률·최적화 같은 수학에 기대어 만든 계산이다 |
 

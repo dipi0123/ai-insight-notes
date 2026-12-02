@@ -114,7 +114,7 @@ gradient의 반대 방향에서 가장 큰 음수가 나왔다. loss가 가장 �
 
 그림: $L(w_1, w_2) = w_1^2 + 3w_2^2$의 값이 1, 4, 9인 점을 이은 등고선과, 점 $(1, 1)$의 gradient(빨강)와 그 반대 방향(파랑). 파란 화살표 쪽으로 조금 가면 loss가 더 작은 등고선 안쪽으로 들어간다.
 
-이 장은 gradient가 방향을 알려 준다는 데서 멈춘다. 음의 gradient 방향으로 움직여 함수를 줄이는 방법을 steepest descent 또는 gradient descent(경사 하강법)라 하고, 한 번에 얼마나 움직일지를 정하는 양수를 learning rate(학습률)라 한다 [@Goodfellow2016]. gradient descent의 절차는 3.1장에서, learning rate와 반복 횟수에 따라 무엇이 달라지는지는 3.2장과 4.5장에서 본다.
+이 장은 gradient가 방향을 알려 준다는 데서 멈춘다. 음의 gradient 방향으로 움직여 함수를 줄이는 방법을 steepest descent 또는 gradient descent(경사 하강법)라 하고, 한 번에 얼마나 움직일지를 정하는 양수를 learning rate(학습률)라 한다 [@Goodfellow2016]. gradient descent의 절차는 [3.1장 §3](../part03-ml-basics/03-01-model-loss-optimization.md#3-gradient-descent-내려가는-절차)에서, learning rate와 반복 횟수에 따라 무엇이 달라지는지는 [3.2장](../part03-ml-basics/03-02-build-linear-regression.md#바꿔-보기)과 4.5장에서 본다.
 
 > **핵심** gradient는 parameter와 같은 shape의 vector이고, 원소마다 그 parameter를 조금 늘릴 때 loss가 얼마나 변하는지 담는다. 전체로는 loss가 가장 빨리 커지는 방향을 가리키므로, loss를 줄이려면 그 반대로 움직인다.
 
@@ -126,7 +126,7 @@ $$\nabla_{\mathbf{w}} s = \mathbf{x}, \qquad \frac{\partial s}{\partial b} = 1$$
 
 $s = \mathbf{w}^\top\mathbf{x} + b$를 $\mathbf{w}$로 미분한 결과를 Deisenroth 등은 row vector $\mathbf{x}^\top$로 적는다 [@Deisenroth2020]. 이 책은 parameter와 같은 shape의 $\mathbf{x}$로 적는다.
 
-'무료'가 있고 링크가 3개인 메일 $\mathbf{x} = [1, 3]$이라면 gradient는 $[1, 3]$이다. $w_2$를 조금 늘리면 $w_1$을 같은 만큼 늘릴 때보다 점수가 세 배 빨리 오른다. 이 메일의 링크 수가 3이기 때문이다. gradient $\nabla_{\mathbf{w}} s$는 $\mathbf{w}$와 같은 shape `(2,)`다. 이 결과는 3.2장에서 이 스팸 점수처럼 입력에 weight를 곱해 더하는 linear model(선형 모델)을 직접 학습할 때 다시 쓴다.
+'무료'가 있고 링크가 3개인 메일 $\mathbf{x} = [1, 3]$이라면 gradient는 $[1, 3]$이다. $w_2$를 조금 늘리면 $w_1$을 같은 만큼 늘릴 때보다 점수가 세 배 빨리 오른다. 이 메일의 링크 수가 3이기 때문이다. gradient $\nabla_{\mathbf{w}} s$는 $\mathbf{w}$와 같은 shape `(2,)`다. 이 결과는 [3.2장 §4.1](../part03-ml-basics/03-02-build-linear-regression.md#41-chain-rule로-유도하기)에서 이 스팸 점수처럼 입력에 weight를 곱해 더하는 linear model(선형 모델)을 직접 학습할 때 다시 쓴다.
 
 ## 4. chain rule과 computational graph
 
@@ -317,10 +317,10 @@ backpropagation은 graph의 operation마다 이런 Jacobian과 gradient의 곱�
 |---|---|
 | derivative와 gradient | derivative는 입력이 하나인 함수에서 출력이 변하는 배율로 숫자 하나다. gradient는 입력이 여럿일 때 partial derivative를 모은 vector이고, parameter와 shape가 같다 |
 | 한국어 「기울기」의 두 뜻 | 용어집에서 기울기는 gradient의 번역어다. §2에서 secant line·tangent line이나 그래프의 기울기라 쓴 것은 선이 기울어진 정도로, 숫자 하나이고 입력이 하나인 함수에서는 derivative와 같다. gradient는 partial derivative를 모은 vector다. 그래서 이 책은 gradient를 영어로 쓴다 |
-| gradient와 gradient descent | gradient는 loss가 가장 빨리 커지는 방향을 담은 vector다. gradient descent는 그 반대 방향으로 weight를 거듭 옮겨 loss를 줄이는 방법이다(절차는 3.1장, learning rate와 반복 횟수에 따른 차이는 3.2장과 4.5장) |
+| gradient와 gradient descent | gradient는 loss가 가장 빨리 커지는 방향을 담은 vector다. gradient descent는 그 반대 방향으로 weight를 거듭 옮겨 loss를 줄이는 방법이다(절차는 [3.1장 §3](../part03-ml-basics/03-01-model-loss-optimization.md#3-gradient-descent-내려가는-절차), learning rate와 반복 횟수에 따른 차이는 [3.2장](../part03-ml-basics/03-02-build-linear-regression.md#바꿔-보기)과 4.5장) |
 | gradient의 크기와 loss의 크기 | gradient는 loss가 얼마나 빨리 변하는지를 잰다. $L = w^2 + 100$은 $w = 0$에서 loss가 100이지만 derivative는 0이다. loss가 크다고 gradient가 크지는 않다 |
 | finite difference와 automatic differentiation | finite difference는 입력을 조금 바꿔 본 차이로 어림한 근사이고, parameter마다 따로 계산한다. automatic differentiation은 chain rule로 정확한 값을 계산한다([2.5장 §4](02-05-pytorch-basics.md#4-autograd)) |
-| backpropagation과 학습 | backpropagation은 gradient를 계산하는 방법까지다. 그 gradient로 weight를 고치는 것은 다른 알고리즘이 한다(3.1장, 4.5장) |
+| backpropagation과 학습 | backpropagation은 gradient를 계산하는 방법까지다. 그 gradient로 weight를 고치는 것은 다른 알고리즘이 한다([3.1장 §3](../part03-ml-basics/03-01-model-loss-optimization.md#3-gradient-descent-내려가는-절차), 4.5장) |
 
 ## 정리
 

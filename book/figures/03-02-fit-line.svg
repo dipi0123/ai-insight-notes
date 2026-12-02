@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 450" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">합성 데이터와 학습한 직선</title>
+  <desc id="d">가로축은 feature x(0~2), 세로축은 정답 y. 점 100개는 seed 0으로 만든 합성 데이터다. 파란 실선은 gradient descent(learning rate 0.1, 1000번)로 학습한 직선 y = 2.9673x + 1.9963, 회색 점선은 참 관계 y = 3x + 2다. 두 선은 거의 겹친다.</desc>
+  <rect width="420" height="450" fill="#ffffff"/>
+  <line x1="64" y1="330" x2="400" y2="330" stroke="#6b7280" stroke-width="1.2"/>
+  <line x1="64" y1="330" x2="64" y2="24" stroke="#6b7280" stroke-width="1.2"/>
+  <line x1="64.0" y1="330" x2="64.0" y2="336" stroke="#6b7280"/>
+  <text x="64.0" y="356" font-size="17" fill="#374151" text-anchor="middle">0</text>
+  <line x1="232.0" y1="330" x2="232.0" y2="336" stroke="#6b7280"/>
+  <text x="232.0" y="356" font-size="17" fill="#374151" text-anchor="middle">1</text>
+  <line x1="400.0" y1="330" x2="400.0" y2="336" stroke="#6b7280"/>
+  <text x="400.0" y="356" font-size="17" fill="#374151" text-anchor="middle">2</text>
+  <text x="400" y="380" font-size="18" font-style="italic" fill="#1f2937" text-anchor="end">x</text>
+  <line x1="58" y1="330.0" x2="64" y2="330.0" stroke="#6b7280"/>
+  <text x="54" y="336.0" font-size="17" fill="#374151" text-anchor="end">0</text>
+  <line x1="58" y1="177.0" x2="64" y2="177.0" stroke="#6b7280"/>
+  <text x="54" y="183.0" font-size="17" fill="#374151" text-anchor="end">5</text>
+  <line x1="58" y1="24.0" x2="64" y2="24.0" stroke="#6b7280"/>
+  <text x="54" y="30.0" font-size="17" fill="#374151" text-anchor="end">10</text>
+  <text x="74" y="38" font-size="18" font-style="italic" fill="#1f2937">y</text>
+  <circle cx="278.0" cy="172.4" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="154.6" cy="240.7" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="77.8" cy="253.6" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="69.6" cy="250.6" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="337.3" cy="122.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="370.7" cy="117.7" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="267.8" cy="144.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="309.1" cy="154.5" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="246.7" cy="179.9" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="378.2" cy="87.6" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="338.1" cy="153.4" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="64.9" cy="262.4" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="352.1" cy="120.3" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="75.3" cy="261.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="309.2" cy="136.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="123.0" cy="233.5" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="354.0" cy="99.7" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="245.9" cy="181.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="164.7" cy="192.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="206.0" cy="180.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="73.5" cy="250.7" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="105.8" cy="228.2" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="289.3" cy="133.6" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="281.5" cy="137.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="270.8" cy="154.7" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="192.9" cy="220.2" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="399.1" cy="87.8" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="393.6" cy="100.5" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="294.3" cy="164.7" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="282.6" cy="145.4" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="295.3" cy="151.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="194.7" cy="213.2" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="109.4" cy="260.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="306.4" cy="132.2" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="240.5" cy="166.9" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="168.2" cy="191.6" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="227.2" cy="179.8" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="362.9" cy="89.5" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="377.8" cy="75.9" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="184.2" cy="185.5" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="256.0" cy="200.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="172.1" cy="190.9" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="263.7" cy="154.5" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="177.5" cy="200.3" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="195.6" cy="191.2" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="363.1" cy="99.5" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="140.3" cy="222.2" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="273.4" cy="159.9" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="92.2" cy="282.5" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="343.8" cy="117.6" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="328.5" cy="136.6" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="144.4" cy="208.3" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="358.5" cy="112.3" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="83.7" cy="256.8" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="176.9" cy="220.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="114.5" cy="249.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="215.3" cy="186.3" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="331.6" cy="145.3" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="141.5" cy="221.9" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="81.5" cy="260.9" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="199.9" cy="212.7" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="130.7" cy="269.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="94.5" cy="244.3" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="259.0" cy="166.8" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="164.4" cy="222.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="289.8" cy="149.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="131.0" cy="204.4" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="380.6" cy="96.6" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="186.7" cy="200.4" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="99.4" cy="272.2" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="275.4" cy="128.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="375.5" cy="84.5" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="212.0" cy="171.6" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="384.7" cy="92.8" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="232.0" cy="163.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="206.9" cy="185.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="272.4" cy="145.5" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="398.4" cy="88.4" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="382.8" cy="117.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="218.6" cy="168.6" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="318.6" cy="159.3" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="231.1" cy="181.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="241.8" cy="174.7" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="328.0" cy="140.5" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="203.3" cy="183.3" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="310.8" cy="137.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="302.9" cy="144.9" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="377.2" cy="89.7" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="102.6" cy="255.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="308.9" cy="113.7" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="375.6" cy="93.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="389.2" cy="98.3" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="68.9" cy="295.8" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="354.2" cy="130.2" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="393.7" cy="72.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="385.6" cy="93.8" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="114.0" cy="245.8" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="390.8" cy="65.1" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="363.0" cy="125.0" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <circle cx="340.3" cy="126.8" r="4" fill="#9ca3af" fill-opacity="0.8"/>
+  <line x1="64.0" y1="268.8" x2="400.0" y2="85.2" stroke="#4b5563" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <line x1="64.0" y1="268.9" x2="400.0" y2="87.3" stroke="#2563eb" stroke-width="3"/>
+  <line x1="64" y1="400" x2="98" y2="400" stroke="#2563eb" stroke-width="3"/>
+  <text x="108" y="406" font-size="17" fill="#374151">학습한 직선(gradient descent)</text>
+  <line x1="64" y1="428" x2="98" y2="428" stroke="#4b5563" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <text x="108" y="434" font-size="17" fill="#374151">참 관계 y = 3x + 2</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">training set, validation set, test set과 각 집합이 정하는 것</title>
+  <desc id="d">위쪽 막대는 데이터 전체를 training set 64%, validation set 16%, test set 20%로 나눈 예다. 아래 세 칸은 각 집합이 정하는 것과 보는 횟수다. training set은 parameter를 학습하고 학습 내내 본다. validation set은 hyperparameter, 모델, checkpoint를 고르고 여러 번 본다. test set은 고르기를 모두 마친 뒤 마지막 점수를 보고하는 데 한 번 쓴다.</desc>
+  <rect width="360" height="400" fill="#ffffff"/>
+  <text x="180" y="26" font-size="17" font-weight="600" fill="#1f2937" text-anchor="middle">데이터 전체를 겹치지 않게 셋으로</text>
+  <rect x="12" y="44" width="215" height="44" fill="#2563eb"/>
+  <rect x="227" y="44" width="54" height="44" fill="#d97706"/>
+  <rect x="281" y="44" width="67" height="44" fill="#059669"/>
+  <text x="119" y="72" font-size="16" fill="#ffffff" text-anchor="middle">train 64%</text>
+  <text x="254" y="72" font-size="15" fill="#ffffff" text-anchor="middle">val</text>
+  <text x="314" y="72" font-size="15" fill="#ffffff" text-anchor="middle">test</text>
+  <text x="254" y="110" font-size="14" fill="#374151" text-anchor="middle">16%</text>
+  <text x="314" y="110" font-size="14" fill="#374151" text-anchor="middle">20%</text>
+  <rect x="12" y="128" width="336" height="78" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="26" y="154" font-size="17" font-weight="600" fill="#1e40af">training set</text>
+  <text x="26" y="178" font-size="15" fill="#1f2937">parameter(weight·bias)를 학습한다</text>
+  <text x="26" y="198" font-size="15" fill="#4b5563">학습 내내 본다</text>
+  <rect x="12" y="218" width="336" height="78" rx="6" fill="#fffbeb" stroke="#d97706"/>
+  <text x="26" y="244" font-size="17" font-weight="600" fill="#92400e">validation set (dev set)</text>
+  <text x="26" y="268" font-size="15" fill="#1f2937">hyperparameter·모델·checkpoint를 고른다</text>
+  <text x="26" y="288" font-size="15" fill="#4b5563">여러 번 본다</text>
+  <rect x="12" y="308" width="336" height="78" rx="6" fill="#ecfdf5" stroke="#059669"/>
+  <text x="26" y="334" font-size="17" font-weight="600" fill="#065f46">test set</text>
+  <text x="26" y="358" font-size="15" fill="#1f2937">고르기를 마친 뒤 점수를 보고한다</text>
+  <text x="26" y="378" font-size="15" fill="#4b5563">마지막에 한 번 본다</text>
+</svg>
