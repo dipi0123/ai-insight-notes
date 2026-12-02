@@ -99,7 +99,7 @@ TP·FP·FN은 §1.2의 세 칸이다. 두 비율의 분자는 같은 TP이고 �
 
 [1.3장 §2.1](../part01-big-picture/01-03-model-lifecycle.md#21-문제-정의-무엇을-입력받아-무엇을-내놓나)에서 성공 기준을 정할 때 두 실수 가운데 어느 쪽이 비싼지를 물었다. 흠집을 놓치면(FN) 불량품이 밖으로 나가고, 멀쩡한 제품을 흠집으로 잡으면(FP) 검사원이 다시 본다. FN이 FP보다 비싸면 recall을, positive 예측이 정확한 것이 매우 중요하면 precision을 본다 [@Google2026d].
 
-class imbalance(클래스 불균형)가 심하면 accuracy와 recall이 크게 다를 수 있다. Google의 용어집은 class-imbalanced 데이터에서 recall이 accuracy보다 훨씬 쓸모 있다고 적는다 [@Google2026]. 같은 용어집의 예는 예측 500만 개가 TP 30, FN 20, FP 950, TN 4,999,000으로 나뉜 경우다 [@Google2026]. 실제 positive 50개 가운데 30개를 찾았으니 recall은 $30/50 = 0.6$인데, accuracy는 $(30 + 4{,}999{,}000)/5{,}000{,}000 \approx 0.9998$, 곧 99.98%다 [@Google2026]. 같은 예에서 precision은 $30/980 \approx 0.031$이다.
+class imbalance(클래스 불균형, [3.6장 §6.3](03-06-evaluation-design.md#63-class-imbalance-언제나-정상이면-099))가 심하면 accuracy와 recall이 크게 다를 수 있다. Google의 용어집은 class-imbalanced 데이터에서 recall이 accuracy보다 훨씬 쓸모 있다고 적는다 [@Google2026]. 같은 용어집의 예는 예측 500만 개가 TP 30, FN 20, FP 950, TN 4,999,000으로 나뉜 경우다 [@Google2026]. 실제 positive 50개 가운데 30개를 찾았으니 recall은 $30/50 = 0.6$인데, accuracy는 $(30 + 4{,}999{,}000)/5{,}000{,}000 \approx 0.9998$, 곧 99.98%다 [@Google2026]. 같은 예에서 precision은 $30/980 \approx 0.031$이다.
 
 ### 2.3 같은 비율의 다른 이름
 
@@ -114,7 +114,7 @@ class imbalance(클래스 불균형)가 심하면 accuracy와 recall이 크게 �
 
 recall은 sensitivity나 true positive rate라고도 부른다 [@ScikitLearn2026b]. recall, sensitivity, TPR, hit rate는 같은 metric의 다른 이름이다 [@MaierHein2024]. Google의 자료는 recall의 다른 이름으로 probability of detection을 든다 [@Google2026d]. precision은 positive predictive value라고도 한다 [@Opitz2019]. 통계 분야는 precision보다 PPV라는 말을 즐겨 쓰는데, precision이 반복 측정이 얼마나 일정한지를 뜻하는 수학적 precision과 헷갈릴 수 있기 때문이다 [@MaierHein2024].
 
-negative 쪽에도 같은 꼴의 비율이 있다. specificity는 true negative rate라고도 하며 $TN/(TN + FP)$로 구한다 [@ScikitLearn2026b]. 실제 negative 가운데 negative로 맞힌 비율이다. false positive rate는 fall-out이라고도 하며 $FP/(FP + TN)$이다 [@ScikitLearn2026b]. 실제 negative 가운데 positive로 잘못 분류한 비율이고, probability of false alarm이라고도 한다 [@Google2026d]. 흠집 검사에서 specificity는 $930/950 \approx 0.979$, FPR은 $20/950 \approx 0.021$이다. 두 값은 분모가 같은 정답 정상 행이라 더하면 1이다. FPR은 [3.8장 §4.1](03-08-thresholds-curves.md#41-roc-curve)의 ROC 곡선에서 다시 쓴다.
+negative 쪽에도 같은 꼴의 비율이 있다. specificity는 true negative rate라고도 하며 $TN/(TN + FP)$로 구한다 [@ScikitLearn2026b]. 실제 negative 가운데 negative로 맞힌 비율이다. false positive rate는 fall-out이라고도 하며 $FP/(FP + TN)$이다 [@ScikitLearn2026b]. 실제 negative 가운데 positive로 잘못 분류한 비율이고, probability of false alarm이라고도 한다 [@Google2026d]. 흠집 검사에서 specificity는 $930/950 \approx 0.979$, FPR은 $20/950 \approx 0.021$이다. 두 값은 분모가 같은 정답 정상 행이라 더하면 1이다. FPR은 [3.8장 §4.1](03-08-thresholds-curves.md#41-roc-curve)의 receiver operating characteristic curve(ROC curve, ROC 곡선)에서 다시 쓴다.
 
 > **핵심** precision은 예측 positive 열에서, recall은 정답 positive 행에서 TP가 차지하는 비율이다. 분자는 같고 분모가 다르다. precision은 FP를, recall은 FN을 벌한다.
 
@@ -168,7 +168,7 @@ precision은 분자와 분모가 모두 그대로이거나 준다. threshold를 
 
 > **표준과 관례** 모델이 positive를 하나도 예측하지 않으면 precision의 분모 $TP + FP$가 0이라 값이 정해지지 않는다. 문헌과 도구마다 이 경우를 다르게 다룬다. Goodfellow 등은 아무도 병이 없다고 답하는 모델의 precision을 완벽하다고, recall을 0이라고 적는다 [@Goodfellow2016]. Google의 자료는 이때 precision이 NaN이 되며, 그 NaN은 완벽한 성능을 뜻할 수도 쓸모없는 모델에서 나올 수도 있다고 적는다 [@Google2026d]. scikit-learn에서 0으로 나누는 경우는 precision에서는 positive 예측이 없을 때, recall에서는 positive label(라벨)이 없을 때다 [@ScikitLearn2026c]. 그 값은 `zero_division` 인자로 정하고, 설정 `"warn"`은 0처럼 계산하면서 경고를 낸다 [@ScikitLearn2026c]. 보고할 때는 이런 경우가 있었는지와 어떻게 채웠는지를 함께 적는다.
 
-threshold를 촘촘히 바꿔 가며 precision과 recall을 곡선으로 그리고, 그 곡선으로 threshold를 고르는 법은 [3.8장 §3](03-08-thresholds-curves.md#3-pr-curve와-average-precision)에서 본다. 0.5는 직관적인 threshold 같지만, 한 종류의 실수가 더 비싸거나 class가 불균형하면 좋은 선택이 아니다 [@Google2026d].
+threshold를 촘촘히 바꿔 가며 precision과 recall을 곡선으로 그리고, 그 곡선으로 threshold를 고르는 법은 [3.8장 §3](03-08-thresholds-curves.md#3-pr-curve와-average-precision)과 [§6](03-08-thresholds-curves.md#6-threshold-고르기)에서 본다. 0.5는 직관적인 threshold 같지만, 한 종류의 실수가 더 비싸거나 class가 불균형하면 좋은 선택이 아니다 [@Google2026d].
 
 > **핵심** threshold를 올리면 recall은 그대로이거나 줄고, precision은 대개 오르지만 내려갈 수도 있다. threshold 하나가 FP와 FN을 함께 정하기 때문이다.
 

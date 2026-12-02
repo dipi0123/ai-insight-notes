@@ -8,7 +8,7 @@
 - 손으로 유도한 gradient를 centered difference(중심 차분)와 PyTorch의 autograd로 검산한다. 이 장의 실행에서 최대 차이는 각각 $2.5 \times 10^{-9}$와 $8.9 \times 10^{-16}$이었다.
 - gradient descent(경사 하강법)를 learning rate(학습률) 0.1로 1000번 돌리면 $w = 2.9673$, $b = 1.9963$이 나오고, normal equations(정규 방정식)로 바로 푼 closed-form solution(닫힌 형태의 해)과 $10^{-14}$ 안에서 같다. 참값 $w = 3$, $b = 2$와 다른 까닭은 학습 데이터의 noise(잡음)다. loss는 반복 100 근처에서 더 줄지 않았지만 $w$는 1000번까지 움직였으므로, 이 장은 convergence(수렴)를 loss가 아니라 $w$·$b$로 판정한다.
 - learning rate가 작으면 1000번으로는 closed-form 해에 이르지 못하고, $2/\lambda_{\max}$를 넘으면 loss가 커져 발산한다. $\lambda_{\max}$는 loss의 curvature(곡률)를 담은 matrix(행렬)의 가장 큰 eigenvalue(고윳값)다. 다섯 seed(시드)에서 판정이 모두 같았다.
-- feature(특징)를 1000배 하면 발산 경계가 60만 분의 1 안팎으로 줄어 learning rate 0.1이 첫 반복에 발산하고, 경계 아래의 learning rate로는 $b$가 거의 움직이지 않는다. standardization(표준화)하면 경계가 1이 되어, 격자의 0.5와 경계의 0.9배(0.9)에서도 학습이 수렴한다.
+- feature(특징)를 1000배 하면 발산 경계가 60만 분의 1 안팎으로 줄어 learning rate 0.1이 첫 반복에 발산하고, 경계 아래의 learning rate로는 $b$가 거의 움직이지 않는다. standardization(표준화)하면 경계가 1이 되어, learning rate 0.5와 경계의 0.9배(0.9)에서도 학습이 수렴한다.
 
 ## 만들 것
 
@@ -89,7 +89,7 @@ $$\hat{\mathbf{y}} = \mathbf{X}\mathbf{w} + b$$
 
 코드로는 `X @ w + b` 한 줄이다. shape는 `(m, D) @ (D,)`가 `(m,)`이 되고([2.1장 §4.5](../part02-math-and-tools/02-01-vectors-matrices-tensors.md#45-matrix-multiplication과-shape-규칙)), scalar(스칼라) `b`는 [broadcasting(브로드캐스팅)](../part02-math-and-tools/02-01-vectors-matrices-tensors.md#53-broadcasting)으로 `m`개 예측 모두에 더해진다. 예제마다 도는 반복문이 없다. [2.5장 §2.1](../part02-math-and-tools/02-05-pytorch-basics.md#21-반복문-대신-배열-연산)의 vectorization(벡터화)이다.
 
-이 모델에서 학습이 정하는 parameter는 $\mathbf{w}$와 $b$다. $b$를 bias parameter라 부르지만, estimator(추정량)의 expectation(기댓값)이 참값과 다르다는 통계의 bias와는 다른 개념이다 [@Goodfellow2016]. 통계의 bias는 [3.5장 §4.1](03-05-overfitting-generalization.md#41-estimator의-bias와-variance)에서 본다.
+이 모델에서 학습이 정하는 parameter는 $\mathbf{w}$와 $b$다. $b$를 bias parameter라 부르지만 통계의 bias와는 다른 개념이다 [@Goodfellow2016]. 둘의 차이는 [3.5장 「헷갈리기 쉬운 점」](03-05-overfitting-generalization.md#헷갈리기-쉬운-점)에서 정리한다.
 
 ## 3. loss: MSE
 
@@ -243,7 +243,7 @@ for it in range(1001):
 
 loss가 멈춘 뒤에도 parameter는 움직였다. 반복 100에서 $w = 2.9607$이던 것이 1000에서 2.9673이 됐다. loss 바닥 근처에서는 parameter를 조금 옮겨도 loss가 거의 변하지 않기 때문이다. Google의 용어집은 반복마다 loss가 거의 또는 전혀 바뀌지 않는 상태를 convergence라 부른다 [@Google2026]. 이 실행처럼 loss만 보면 parameter가 아직 움직이는 중에도 수렴했다고 읽을 수 있다. 그래서 이 장은 수렴을 loss가 아니라 parameter로 판정한다(「실행 결과」).
 
-이 루프의 한 반복은 데이터 100개를 모두 써서 gradient 하나를 만든다. 학습 데이터 전체를 한 번 도는 것을 epoch라 하고, 반복 한 번에 함께 쓰는 예제 묶음을 batch(배치)라 하면 한 epoch은 (데이터 수 / batch 크기)번의 반복이다 [@Google2026]. batch가 데이터 전체이니 이 장에서는 한 반복이 곧 한 epoch다. 데이터를 나눠 반복하는 경우는 4.1장에서 본다.
+이 루프의 한 반복은 데이터 100개를 모두 써서 gradient 하나를 만든다. 학습 데이터 전체를 한 번 도는 것을 epoch이라 하고, 반복 한 번에 함께 쓰는 예제 묶음을 batch(배치)라 하면 한 epoch은 (데이터 수 / batch 크기)번의 반복이다 [@Google2026]. batch가 데이터 전체이니 이 장에서는 한 반복이 곧 한 epoch이다. 데이터를 나눠 반복하는 경우는 4.1장에서 본다.
 
 스크립트의 `train` 함수는 이 루프에 발산 판정을 더했다. 판정은 「실행 결과」에서 본다.
 
@@ -261,7 +261,7 @@ $\mathbf{A}^{-1}$은 정방 matrix $\mathbf{A}$의 inverse matrix(역행렬)로,
 
 식에는 inverse matrix가 있지만 코드에서는 inverse matrix를 직접 구하지 않는다. 수치 정밀도 때문에 연립방정식을 풀 때 inverse matrix를 직접 계산하는 것은 일반적으로 권하지 않는다 [@Deisenroth2020]. normal equations를 그대로 풀면 $\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}}$가 inverse matrix가 없는 matrix에 가까울 때, 곧 열들이 거의 같은 방향일 때 수치 문제가 생길 수 있다 [@Bishop2006]. NumPy 문서도 `np.linalg.inv`는 조건이 나쁜 matrix에서 오류 없이 부정확한 결과를 낼 수 있다고 적는다 [@NumPy2026]. 조건이 나쁘다는 것을 재는 condition number(조건수)는 「바꿔 보기」 3에서 본다.
 
-대신 `np.linalg.lstsq(a, b)`를 쓴다. 이 함수는 matrix `a`와 vector `b`에 대해 `a @ x = b`의 least squares 해, 곧 `a @ x`와 `b`의 차이가 가장 작은 `x`를 돌려준다 [@NumPy2026]. `a`에 $\tilde{\mathbf{X}}$, `b`에 $\mathbf{y}$를 넣으면 `x` 자리에 $\lVert\mathbf{y} - \tilde{\mathbf{X}}\boldsymbol{\theta}\rVert$를 가장 작게 하는 $\boldsymbol{\theta}$가 나온다. 해 말고도 residual 제곱합과 `a`의 rank 등을 함께 돌려준다 [@NumPy2026]. NumPy 문서의 예제도 1로 된 열을 붙인 matrix로 직선의 기울기와 절편을 맞춘다 [@NumPy2026].
+대신 `np.linalg.lstsq(a, b)`를 쓴다. 이 함수는 matrix `a`와 vector `b`에 대해 `a @ x = b`의 least squares 해, 곧 `a @ x`와 `b`의 차이가 가장 작은 `x`를 돌려준다 [@NumPy2026]. `a`에 $\tilde{\mathbf{X}}$, `b`에 $\mathbf{y}$를 넣으면 `x` 자리에 $\lVert\mathbf{y} - \tilde{\mathbf{X}}\boldsymbol{\theta}\rVert$를 가장 작게 하는 $\boldsymbol{\theta}$가 나온다. 해 말고도 residual 제곱합과 `a`의 rank 등을 함께 돌려준다 [@NumPy2026]. NumPy 문서의 예제도 1로 된 열을 붙인 matrix로 직선의 $w$와 $b$에 해당하는 두 값을 맞춘다 [@NumPy2026].
 
 ```python
 import numpy as np
@@ -293,7 +293,7 @@ gradient descent, closed-form, 참값을 나란히 놓으면 다음과 같다(`l
 | closed-form(`lstsq`) | 2.9673 | 1.9963 | 0.2350 |
 | 참값 | 3.0000 | 2.0000 | 0.2370 |
 
-gradient descent와 closed-form의 차이는 $8.7 \times 10^{-15}$였다. 두 방법이 같은 바닥에 닿았다. 반면 둘 다 참값과는 다르다. $w$는 0.033, $b$는 0.004만큼 떨어져 있다. closed-form 해는 학습 데이터의 MSE를 가장 작게 하는 해이지 참 관계가 아니다. 이 100개에 섞인 noise까지 조금 맞추느라 참값과 어긋났고, 그래서 학습 데이터에서는 참값보다 MSE가 작다(0.2350 대 0.2370). 데이터를 새로 뽑으면 noise가 달라 closed-form 해도 달라진다. 그 흔들림은 3.5장에서 잰다.
+gradient descent와 closed-form의 차이는 $8.7 \times 10^{-15}$였다. 두 방법이 같은 바닥에 닿았다. 반면 둘 다 참값과는 다르다. $w$는 0.033, $b$는 0.004만큼 떨어져 있다. closed-form 해는 학습 데이터의 MSE를 가장 작게 하는 해이지 참 관계가 아니다. 이 100개에 섞인 noise까지 조금 맞추느라 참값과 어긋났고, 그래서 학습 데이터에서는 참값보다 MSE가 작다(0.2350 대 0.2370). 데이터를 새로 뽑으면 noise가 달라 closed-form 해도 달라진다. [3.5장 §4.1](03-05-overfitting-generalization.md#41-estimator의-bias와-variance)은 이 흔들림의 크기를 variance(분산)라 부르고, [§4.3](03-05-overfitting-generalization.md#43-training-set-200개로-재기)은 다른 모델에서 학습 데이터를 200번 새로 뽑아 예측의 variance를 잰다.
 
 > **핵심** 손으로 유도한 gradient는 숫자로 검산하고, gradient descent의 결과는 closed-form 해와 비교한다. 이 장의 두 검산은 각각 $2.5 \times 10^{-9}$와 $8.7 \times 10^{-15}$의 차이로 맞았다.
 
@@ -430,8 +430,8 @@ standardization하면 반대가 된다. 두 eigenvalue가 모두 2가 되어 con
 | 평균 MSE와 제곱합 | 같은 parameter에서 가장 작다. gradient의 크기는 $m$배 다르고 $\frac{1}{2}$을 붙이면 또 2배 달라, 같은 learning rate가 다른 걸음이 된다 |
 | gradient descent 해와 closed-form 해 | 수렴하면 같은 해다(이 장에서 $10^{-14}$ 안). closed-form은 linear regression처럼 식으로 풀리는 모델에만 있고, neural network(신경망)에는 없어 반복법을 쓴다([3.1장 §3.4](03-01-model-loss-optimization.md#34-왜-한-번에-풀지-않고-반복하나)) |
 | closed-form 해와 참값 | closed-form 해는 학습 데이터의 MSE를 가장 작게 하는 해다. noise 때문에 참값과 다르고, 학습 데이터에서는 참값보다 MSE가 작다 |
-| 학습 loss가 0이 되지 않는 것 | 모델이 예측할 수 없는 noise가 $y$에 섞여 있어서다. noise의 variance(분산)가 $0.5^2 = 0.25$이고, 바닥 0.2350은 그 근처다. 참값으로 재도 0.2370이다 |
-| bias parameter와 통계의 bias | $b$는 학습하는 parameter다. 추정량의 expectation이 참값과 다르다는 통계의 bias는 다른 개념이다([3.5장 §4.1](03-05-overfitting-generalization.md#41-estimator의-bias와-variance)) |
+| 학습 loss가 0이 되지 않는 것 | 모델이 예측할 수 없는 noise가 $y$에 섞여 있어서다. noise의 variance가 $0.5^2 = 0.25$이고, 바닥 0.2350은 그 근처다. 참값으로 재도 0.2370이다 |
+| bias parameter와 통계의 bias | $b$는 학습하는 parameter다. 통계의 bias는 데이터를 바꿔 가며 구한 어림값(예: §6의 closed-form 해 $w$)의 평균이 참값에서 벗어난 정도로, $b$와는 다른 개념이다([3.5장 §4.1](03-05-overfitting-generalization.md#41-estimator의-bias와-variance)) |
 
 ## 정리
 
@@ -456,7 +456,7 @@ standardization하면 반대가 된다. 두 eigenvalue가 모두 2가 되어 con
 
 1. 예측은 $(2 + 1,\ 1 + 1) = (3, 2)$이고 residual은 $(0, -3)$이다. MSE는 $(0 + 9)/2 = 4.5$다. $\frac{\partial J}{\partial w} = \frac{2}{2}(2 \cdot 0 + 1 \cdot (-3)) = -3$, $\frac{\partial J}{\partial b} = \frac{2}{2}(0 - 3) = -3$이다. 둘 다 음수이니 $w$와 $b$를 늘려야 loss가 준다.
 2. 먼저 loss 기록을 거슬러 올라가 loss가 커지다가 `inf`를 거쳐 `nan`이 됐는지 본다. 그렇다면 learning rate가 발산 경계를 넘은 것이다. 표 2의 0.5처럼 경계를 조금 넘어도 수십 번 안에 발산한다. 그다음 feature의 크기를 본다. 큰 feature는 경계를 크게 줄여, 표 3의 1000배 feature에서는 0.1이 첫 반복에 발산했다.
-3. Hessian $\frac{2}{m}\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}}$의 $x$끼리 곱한 원소가 $10^6$배가 되어 $\lambda_{\max}$가 커지고, 경계 $2/\lambda_{\max}$가 이 장의 데이터에서 60만~65만 분의 1로 준다. 줄여도 다 풀리지는 않는다. Hessian의 $(b, b)$ 원소(2)는 그대로라 가장 작은 eigenvalue가 0.47 정도로 남고, 그 eigenvector는 거의 $b$ 방향이다. learning rate가 경계에 묶여 $10^{-7}$ 언저리이니 그 방향은 거의 움직이지 않아, $0.9\,\eta_{\max}$로 1000번 돌려도 $b$가 closed-form에서 약 2 떨어져 있었다. condition number가 커진 것이 문제이고, standardization으로 고친다.
+3. Hessian $\frac{2}{m}\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}}$의 $x$끼리 곱한 원소가 $10^6$배가 되어 $\lambda_{\max}$가 커지고, 경계 $2/\lambda_{\max}$가 이 장의 데이터에서 60만~65만 분의 1로 준다. 줄여도 다 풀리지는 않는다. Hessian의 $(b, b)$ 원소(2)는 1000배 해도 커지지 않아, 가장 작은 eigenvalue도 원래 feature와 같은 크기 정도(seed 0에서 0.4681)로 남는다. 그 eigenvector는 거의 $b$ 방향이다. learning rate가 경계에 묶여 $10^{-7}$ 언저리이니 그 방향은 거의 움직이지 않아, $0.9\,\eta_{\max}$로 1000번 돌려도 $b$가 closed-form에서 약 2 떨어져 있었다. condition number가 커진 것이 문제이고, standardization으로 고친다.
 4. $y$에 standard deviation 0.5인 noise를 섞었기 때문이다. noise는 $x$로 예측할 수 없으므로 어떤 직선도 그 몫을 없애지 못한다. noise의 variance는 $0.5^2 = 0.25$이고, 참값으로 잰 loss도 0.2370으로 0이 아니다. closed-form 해의 0.2350이 이 데이터에서 linear regression 모델이 낼 수 있는 가장 작은 학습 loss다.
 5. 0.2다. $\frac{1}{2}$·MSE의 gradient는 MSE gradient의 절반이므로, 걸음 $\eta \cdot$ gradient가 같으려면 learning rate가 두 배여야 한다.
 

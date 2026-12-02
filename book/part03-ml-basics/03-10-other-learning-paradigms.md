@@ -1,6 +1,6 @@
 # 3.10 그 밖의 학습 방법: semi-supervised·multi-task·continual·federated·active learning
 
-> **수준** L2 · **선수** [3.3 학습 신호: supervised·unsupervised·self-supervised·reinforcement learning](03-03-learning-signals.md) · **이 장의 질문** 라벨이 일부만 있을 때, 여러 과제를 한 모델로 배울 때, 데이터가 계속 들어오거나 여러 곳에 흩어져 있을 때, 라벨 붙일 데이터를 골라야 할 때는 각각 어떻게 배우나? 각 방법은 어떤 문제를 풀려고 나왔나?
+> **수준** L2 · **선수** [3.3 학습 신호: supervised·unsupervised·self-supervised·reinforcement learning](03-03-learning-signals.md), [3.9 고전 machine learning 모델](03-09-classical-ml.md) · **이 장의 질문** 라벨이 일부만 있을 때, 여러 과제를 한 모델로 배울 때, 데이터가 계속 들어오거나 여러 곳에 흩어져 있을 때, 라벨 붙일 데이터를 골라야 할 때는 각각 어떻게 배우나? 각 방법은 어떤 문제를 풀려고 나왔나?
 
 ## 한눈에
 
@@ -12,21 +12,21 @@
 
 ## 1. 다섯 상황 한눈에
 
-[1.4장 §2.5](../part01-big-picture/01-04-training-methods-map.md#25-데이터가-들어오는-방식)에서 다섯 방법의 이름과 한 줄 정의를 보았다. 이 장은 같은 틀로 하나씩 본다. 무엇이 모자라서 나왔나, 아이디어는 무엇인가, 어느 weight를 바꾸고 무엇을 공유하거나 그대로 두나, 가장 단순한 알고리즘은 무엇인가, 작은 시연에서 어떻게 되나, 어디서 틀리나.
+[1.4장 §2.1](../part01-big-picture/01-04-training-methods-map.md#21-학습-신호-정답이-어떤-형태로-오나)과 [§2.5](../part01-big-picture/01-04-training-methods-map.md#25-데이터가-들어오는-방식)에서 다섯 방법의 이름과 한 줄 정의를 보았다. 이 장은 같은 틀로 하나씩 본다. 무엇이 모자라서 나왔나, 아이디어는 무엇인가, 어느 weight를 바꾸고 무엇을 공유하거나 그대로 두나, 가장 단순한 알고리즘은 무엇인가, 작은 시연에서 어떻게 되나, 어디서 틀리나.
 
 | 방법 | 모자란 것 | 어느 weight를 바꾸고 무엇을 공유·고정하나 | 이 장 | 뒤에서 |
 |---|---|---|---|---|
 | semi-supervised learning | label이 일부 예제에만 있다 | supervised learning과 같다. 바뀌는 것은 학습 데이터다(label 없는 예제에 모델이 붙인 label) | §2 | 9.6 |
 | multi-task learning | task마다 따로 배우면 다른 task의 학습 신호를 쓰지 못한다 | 공유 layer(층)는 모든 task의 loss(손실)로, task별 head는 자기 task의 loss로만 바뀐다 | §3 | 6.4, 6.5 |
 | continual learning | 옛 데이터를 다시 모두 쓸 수 없다 | 하나의 weight를 새 task의 loss가 덮어쓴다 | §4 | 9.5, 13.6 |
-| federated learning | 데이터를 한곳에 모을 수 없다 | 기기마다 같은 weight의 사본을 고치고, server가 그것들을 평균한다 | §5 | 12.7 |
+| federated learning | 데이터를 한곳에 모을 수 없다 | 기기마다 같은 weight의 사본을 고치고, server가 그것들을 평균한다 | §5 | distributed training(분산 학습)과의 차이는 12.7 |
 | active learning | label을 붙일 예산이 적다 | supervised learning과 같다. 바뀌는 것은 label을 붙일 예제의 선택이다 | §6 | 14.4 |
 
 ![다섯 방법이 풀려는 상황](../figures/03-10-five-situations.svg)
 
 그림: 다섯 방법이 풀려는 상황. 색이 칠해진 점은 label이 있는 예제, 회색 점은 label이 없는 예제다. multi-task learning은 공유 layer에서 task마다 head가 갈라지고, continual learning은 task가 시간 순서로 오며, federated learning은 server와 기기 사이에 데이터가 아니라 weight가 오가고, active learning은 label을 물어볼 예제를 고른다.
 
-다섯은 서로 배타적이지 않다. 한 시스템이 둘 이상을 함께 쓰기도 한다(§7). 세 시연(§2.3·§4.3·§6.3)은 모두 [3.9장 §2](03-09-classical-ml.md#2-linear-regression에서-logistic-regression으로)의 logistic regression을 쓰고, 데이터는 코드 안에서 seed(시드)로 만드는 2차원 synthetic data(합성 데이터)다. neural network(신경망)가 아니라 linear model 하나로 원리만 본다. 출력은 Python 3.14.6, NumPy 2.5.5, Apple M5 Pro CPU에서 돌린 결과다. 20줄이 넘는 코드는 [`book/code/part03/03-10-other-learning-paradigms/`](../code/part03/03-10-other-learning-paradigms/README.md)에 있다.
+다섯은 서로 배타적이지 않다. 한 시스템이 둘 이상을 함께 쓰기도 한다(§7). 세 시연(§2.3·§4.3·§6.3)은 모두 [3.9장 §2](03-09-classical-ml.md#2-linear-regression에서-logistic-regression으로)의 logistic regression을 쓰고, 데이터는 코드 안에서 seed(시드)로 만드는 2차원 synthetic data(합성 데이터)다. neural network(신경망)가 아니라 linear model(선형 모델) 하나로 원리만 본다. 출력은 Python 3.14.6, NumPy 2.5.5, Apple M5 Pro CPU에서 돌린 결과다. 20줄이 넘는 코드는 [`book/code/part03/03-10-other-learning-paradigms/`](../code/part03/03-10-other-learning-paradigms/README.md)에 있다.
 
 ## 2. semi-supervised learning
 
@@ -50,7 +50,7 @@ smoothness assumption은 label 없는 점을 거쳐 이어서 쓸 수 있다 [@V
 
 ### 2.2 self-training
 
-가장 단순한 방법은 모델이 스스로 label을 붙이게 하는 것이다. self-training(self-learning이라고도 한다)은 pseudo-labelling 방법 가운데 가장 기본적인 것으로, supervised classifier 하나를 label 데이터와 앞 반복에서 pseudo-label을 붙인 데이터로 반복해 학습한다 [@VanEngelen2020]. pseudo-label은 사람이 아니라 모델이 예측해 붙인 label이다([1.4장 §2.4](../part01-big-picture/01-04-training-methods-map.md#24-신호를-만드는-쪽-누가-가르치나)). 절차는 다음과 같다 [@VanEngelen2020].
+가장 단순한 방법은 모델이 스스로 label을 붙이게 하는 것이다. self-training(self-learning이라고도 한다)은 pseudo-labeling 방법 가운데 가장 기본적인 것으로, supervised classifier 하나를 label 데이터와 앞 반복에서 pseudo-label을 붙인 데이터로 반복해 학습한다 [@VanEngelen2020]. pseudo-label은 사람이 아니라 모델이 예측해 붙인 label이다([1.4장 §2.4](../part01-big-picture/01-04-training-methods-map.md#24-신호를-만드는-쪽-누가-가르치나)). 절차는 다음과 같다 [@VanEngelen2020].
 
 1. label 데이터만으로 classifier를 학습한다.
 2. label 없는 데이터를 예측하고, 가장 확신하는 예측을 label 데이터에 더한다.
@@ -123,7 +123,7 @@ label 없는 4개 가운데 3개가 threshold를 넘어 pseudo-label을 받았�
 
 ### 2.4 함정: confirmation bias
 
-network가 예측한 틀린 pseudo-label에 overfitting(과적합)하는 것을 confirmation bias(확증 편향)라 한다 [@Arazo2019]. 틀린 예측을 label 없는 sample의 label로 쓰면 그 틀림이 강화된다 [@Arazo2019]. Arazo 등은 deep learning(딥러닝)의 image classification(이미지 분류)에서 단순한 pseudo-labeling이 confirmation bias 때문에 틀린 pseudo-label에 overfitting함을 보였다 [@Arazo2019]. data augmentation(데이터 증강)은 입력을 조금 바꾼 사본을 학습 데이터에 더하는 기법이다. mini-batch는 한 번의 update에 쓰는 학습 데이터의 일부 묶음이다(4.1장). 이를 줄이는 regularization(규제)으로는 두 sample과 그 label을 일정 비율로 섞어 학습하는 mixup이라는 data augmentation과, mini-batch마다 최소 개수의 label sample을 두는 것이 효과가 있었다 [@Arazo2019]. label sample이 label 없는 sample보다 훨씬 적으면 pseudo-label에 맞추는 항이 loss를 지배하기 때문이다 [@Arazo2019].
+network가 예측한 틀린 pseudo-label에 overfitting(과적합)하는 것을 confirmation bias(확증 편향)라 한다 [@Arazo2019]. 틀린 예측을 label 없는 sample의 label로 쓰면 그 틀림이 강화된다 [@Arazo2019]. Arazo 등은 deep learning(딥러닝)의 image classification(이미지 분류)에서 단순한 pseudo-labeling이 confirmation bias 때문에 틀린 pseudo-label에 overfitting함을 보였다 [@Arazo2019]. data augmentation(데이터 증강)은 입력을 조금 바꾼 사본을 학습 데이터에 더하는 기법이다. mini-batch는 한 번의 update에 쓰는 학습 데이터의 일부 묶음이다(4.1장). confirmation bias를 줄이는 regularization(규제)으로는 두 sample과 그 label을 일정 비율로 섞어 학습하는 mixup이라는 data augmentation과, mini-batch마다 최소 개수의 label sample을 두는 것이 효과가 있었다 [@Arazo2019]. label sample이 label 없는 sample보다 훨씬 적으면 pseudo-label에 맞추는 항이 loss를 지배하기 때문이다 [@Arazo2019].
 
 설정 1의 seed 3에서 그 과정을 볼 수 있다. 두 무리는 평균이 $x_1$ 방향으로 같고 퍼진 모양도 같으므로 가장 잘 가르는 경계는 가로선 $x_2 = 0$, 곧 slope가 0인 직선이다. slope는 직선이 $x_1$ 방향으로 1만큼 갈 때 $x_2$가 바뀌는 양 $dx_2/dx_1$이다. label 4개로 학습한 경계는 slope가 $+0.358$이었고 test accuracy는 0.960이었다. round 1과 2의 경계는 slope가 0.565, 0.687로 커졌고 test accuracy는 0.893, 0.848로 내려갔다. 이 두 모델이 학습한 pseudo-label 40개는 모두 맞았다. 모델이 확신하는 예제는 자기 경계에서 먼 예제다. 경계가 오른쪽으로 갈수록 올라가게 기울어 있으면, 경계에서 먼 class 1 점은 왼쪽 위에, class 0 점은 오른쪽 아래에 몰린다. round 0에서 더한 pseudo-label의 $x_1$ 평균은 class 1이 $-2.79$, class 0이 $+3.66$이었고, label 없는 예제 200개 전체에서는 두 class 모두 0 근처($+0.01$, $+0.05$)였다. label은 맞아도 학습 데이터에 실제로는 없는 「$x_1$이 작을수록 class 1」이라는 관계가 생겨, 경계가 더 기운다. round 3에서는 slope가 0.750, test accuracy가 0.831이 되었다. 경계가 기울어 있는 동안 round 2부터 틀린 pseudo-label이 섞여 들어왔고, 끝까지 18개가 쌓였다. survey가 확신도 추정의 품질, 곧 예측 확률의 순위가 실제 확신 순위를 반영하는지가 self-training의 성능을 크게 좌우한다고 쓴 것이 이 지점이다 [@VanEngelen2020].
 
@@ -137,7 +137,7 @@ FixMatch는 약하게 증강한 label 없는 이미지에 대한 모델 예측�
 
 pseudo-label을 남길 확신도 threshold $\tau$는 scalar(스칼라) hyperparameter(하이퍼파라미터)다 [@Sohn2020]. ImageNet을 뺀 실험에서 FixMatch는 label 수와 dataset(데이터셋)에 관계없이 같은 hyperparameter를 썼고, threshold는 $\tau = 0.95$였다 [@Sohn2020]. 학습 초기에는 최대 예측 확률이 보통 $\tau$보다 낮고, 학습이 진행되어 예측이 더 확신에 차면 $\tau$를 넘는 경우가 잦아진다 [@Sohn2020]. 그래서 threshold를 고정해 두어도 학습이 진행될수록 pseudo-label을 받는 예제가 늘어난다.
 
-FixMatch는 CIFAR-10에서 label 250개로 accuracy 94.93%, class마다 4개인 label 40개로 88.61%를 냈다 [@Sohn2020]. 논문 시점의 benchmark 결과이고, image classification용 neural network와 강한 augmentation을 쓴 조건의 값이다. §2.3의 linear model 시연과 나란히 비교할 수 없다.
+FixMatch는 CIFAR-10에서 label 250개로 accuracy 94.93%, class마다 4개인 label 40개로 88.61%를 냈다 [@Sohn2020]. 논문 시점의 benchmark(벤치마크) 결과이고, image classification용 neural network와 strong augmentation을 쓴 조건의 값이다. §2.3의 linear model 시연과 나란히 비교할 수 없다.
 
 큰 모델이 작은 모델에게 pseudo-label을 붙여 주는 학습은 9.6장에서 본다.
 
@@ -269,7 +269,7 @@ De Lange 등은 continual learning 방법을 task별 정보를 어떻게 저장�
 | regularization 기반 | 원래 입력을 저장하지 않고, loss function에 regularization 항을 더해 새 데이터를 배울 때 옛 지식을 굳힌다 [@DeLange2021] | 옛 데이터를 보지 않고 weight만으로 옛 task를 지켜야 한다 |
 | parameter isolation | task마다 다른 parameter를 배정한다. 새 task에 가지를 키우고 이전 task의 parameter를 고정하거나, 고정된 구조 안에서 task마다 쓸 부분을 나눈다 [@DeLange2021] | 예측할 때 어느 task인지 알려 주는 정보가 보통 필요해, task마다 head를 따로 두는 설정에 묶인다 [@DeLange2021] |
 
-replay는 §4.3의 셋째 줄이다. 저장한 sample 일부로 다시 학습하는 방법의 성능은 이전 task와 현재 task를 함께 학습한 joint training이 상한이다 [@DeLange2021]. 시연에서도 replay의 A는 joint를 넘지 못했다.
+replay는 §4.3에서 시험한 A → B + replay다. 저장한 sample 일부로 다시 학습하는 방법의 성능은 이전 task와 현재 task를 함께 학습한 joint training이 상한이다 [@DeLange2021]. 시연에서도 replay의 A는 joint를 넘지 못했다.
 
 regularization 기반의 대표가 elastic weight consolidation(EWC)이다. EWC는 옛 task에 중요한 weight의 학습을 선택적으로 늦춰 옛 task를 기억한다 [@Kirkpatrick2017]. task B를 배울 때 줄이는 objective는 다음과 같다 [@Kirkpatrick2017].
 
@@ -289,7 +289,7 @@ pre-trained model(사전학습 모델)을 새 분야의 데이터로 더 배우�
 
 지금까지의 학습은 데이터를 한곳에 모아 두고 했다. 휴대폰 키보드의 다음 단어 예측을 생각해 보자. language model(언어 모델)은 터치스크린 키보드의 다음 단어 예측을 개선해 텍스트 입력을 좋게 할 수 있는데, 그 학습 데이터는 사용자가 입력한 모든 것이라 비밀번호·URL·메시지까지 들어 있어 privacy에 민감하다 [@McMahan2017]. 한편 입력한 텍스트는 그 자체로 language model 학습의 label이 되므로 label을 따로 붙일 필요가 없다 [@McMahan2017]. 학습할 데이터가 기기마다 이미 있는데, 그것을 server로 올리기 어렵다.
 
-federated learning은 학습 데이터를 모바일 기기에 둔 채, 기기에서 계산한 update를 모아 공유 모델을 학습하는 방식이다 [@McMahan2017]. 이름은 중앙 server가 조율하는, 느슨하게 연합한 참여 기기, 곧 client들이 학습 문제를 푼다는 데서 왔다 [@McMahan2017]. client마다 server에 올리지 않는 자기 몫의 학습 데이터가 있고, client는 server가 가진 현재 global model에 대한 update만 계산해 보낸다 [@McMahan2017]. Kairouz 등의 survey는 원 데이터를 local에 두고 교환·전송하지 않으며, 바로 모을 좁은 update만 쓴다는 점을 정의에 넣는다 [@Kairouz2019]. 이 정의는 중앙 server 없이 기기끼리 주고받는 peer-to-peer 학습과 federated learning을 구분한다 [@Kairouz2019]. federated learning이라는 말은 2016년 McMahan 등이 처음 썼다 [@Kairouz2019]. 같은 survey의 2021년 버전은 Google이 Gboard 모바일 키보드에 federated learning을 널리 쓴다고 적는다 [@Kairouz2019].
+federated learning은 학습 데이터를 모바일 기기에 둔 채, 기기에서 계산한 update를 모아 공유 모델을 학습하는 방식이다 [@McMahan2017]. 이름은 중앙 server가 조율하는, 느슨하게 연합한 참여 기기, 곧 client들이 학습 문제를 푼다는 데서 왔다 [@McMahan2017]. client마다 server에 올리지 않는 자기 몫의 학습 데이터가 있고, client는 server가 가진 현재 global model에 대한 update만 계산해 보낸다 [@McMahan2017]. Kairouz 등의 survey는 원 데이터를 local에 두고 교환·전송하지 않으며, 학습 task에 필요한 최소한의 정보만 담은 update를 보내 바로 집계한다는 점을 정의에 넣는다 [@Kairouz2019]. 이 정의는 중앙 server 없이 기기끼리 주고받는 peer-to-peer 학습과 federated learning을 구분한다 [@Kairouz2019]. federated learning이라는 말은 2016년 McMahan 등이 처음 썼다 [@Kairouz2019]. 같은 survey의 2021년 버전은 Google이 Gboard 모바일 키보드에 federated learning을 널리 쓴다고 적는다 [@Kairouz2019].
 
 ### 5.2 federated averaging
 
@@ -356,7 +356,7 @@ $$0.25 \times (1.234, -0.512) + 0.75 \times (1.3, -0.661) \approx (1.283, -0.624
 
 round마다 server의 weight가 참 weight $(2, -1)$에 다가간다. 두 client의 데이터가 같은 distribution에서 나왔으므로 local weight도 서로 비슷하다. update는 [3.2장 §5](03-02-build-linear-regression.md#5-학습-루프)의 학습 루프와 같은 MSE gradient descent다.
 
-평균이 잘 작동하려면 같은 출발점이 중요하다. McMahan 등은 서로 다른 seed로 초기화해 따로 학습한 두 MNIST 모델의 parameter를 평균하면 loss가 나빠졌지만, 같은 초기값에서 시작한 두 모델을 평균하면 전체 학습 데이터의 loss가 어느 부모 모델보다도 크게 줄었다고 보고했다 [@McMahan2017]. FedAvg는 round마다 그 round에 고른 client를 모두 같은 global weight에서 출발시킨다. McMahan 등의 실험(모델 구조 5개, dataset 4개)에서 FedAvg는 동기식 stochastic gradient descent보다 필요한 통신 round 수를 10~100배 줄였다 [@McMahan2017].
+평균이 잘 작동하려면 같은 출발점이 중요하다. McMahan 등은 서로 다른 seed로 초기화해 따로 학습한 두 MNIST 모델의 parameter를 평균하면 loss가 나빠졌지만, 같은 초기값에서 시작한 두 모델을 평균하면 전체 학습 데이터의 loss가 어느 부모 모델보다도 크게 줄었다고 보고했다 [@McMahan2017]. FedAvg는 round마다 그 round에 고른 client를 모두 같은 global weight에서 출발시킨다. McMahan 등의 실험(모델 구조 5개, dataset 4개)에서 FedAvg는 동기식 stochastic gradient descent(SGD, 확률적 경사 하강법)보다 필요한 통신 round 수를 10~100배 줄였다 [@McMahan2017]. SGD는 데이터 일부로 구한 gradient로 parameter를 고치는 gradient descent이고, 4.5장에서 자세히 본다. 비교 기준인 동기식 SGD를 논문은 FederatedSGD(FedSGD)라 부르고, FedAvg에서 client마다 자기 데이터 전체로 한 걸음만 가는 경우가 정확히 FedSGD다 [@McMahan2017]. 앞에서 본, client마다 한 걸음 간 뒤 server가 평균하는 방식이다.
 
 ### 5.3 non-IID와 통신
 
@@ -394,7 +394,11 @@ Lewis와 Gale은 통계적 classifier를 학습하는 동안 예제를 차례로
 
 ### 6.2 무엇을 고르나: 불확실성 척도
 
-binary classification에서 가장 불확실한 예제는 class 1일 확률 $q$가 0.5에 가까운 예제다. Lewis와 Gale의 binary classification 실험에서 uncertainty sampling은 확률이 0.5에 가까운 예제를 골랐다 [@Lewis1994]. class가 여럿이면 척도가 여럿이다. margin sampling의 margin은 sample의 가장 높은 예측 확률과 두 번째로 높은 예측 확률의 차이이고, margin이 작을수록 불확실하므로 margin이 가장 작은 sample부터 한 번에 label을 물을 개수만큼 고른다 [@Ren2020]. entropy(엔트로피)를 척도로 쓸 때는 class 확률로 $H(\mathbf{x}) = -\sum_i P(y_i \mid \mathbf{x}) \log P(y_i \mid \mathbf{x})$를 계산해 entropy가 가장 큰 sample부터 같은 개수만큼 고른다 [@Ren2020]. $y_i$는 $i$번째 class, $P(y_i \mid \mathbf{x})$는 모델이 $\mathbf{x}$에 대해 낸 그 class의 확률이다. entropy는 [2.4장 §2](../part02-math-and-tools/02-04-information-theory.md#2-entropy)에서 본, distribution이 고르게 퍼질수록 커지는 값이다.
+binary classification에서 가장 불확실한 예제는 class 1일 확률 $q$가 0.5에 가까운 예제다. Lewis와 Gale의 binary classification 실험에서 uncertainty sampling은 확률이 0.5에 가까운 예제를 골랐다 [@Lewis1994]. class가 여럿이면 척도가 여럿이다. margin sampling의 margin은 sample의 가장 높은 예측 확률과 두 번째로 높은 예측 확률의 차이이고, margin이 작을수록 불확실하므로 margin이 가장 작은 sample부터 한 번에 label을 물을 개수만큼 고른다 [@Ren2020]. entropy(엔트로피)를 척도로 쓸 때는 class 확률로 다음 값을 계산해 entropy가 가장 큰 sample부터 같은 개수만큼 고른다 [@Ren2020].
+
+$$H(\mathbf{x}) = -\sum_i P(y_i \mid \mathbf{x}) \log P(y_i \mid \mathbf{x})$$
+
+$y_i$는 $i$번째 class, $P(y_i \mid \mathbf{x})$는 모델이 $\mathbf{x}$에 대해 낸 그 class의 확률이다. entropy는 [2.4장 §2](../part02-math-and-tools/02-04-information-theory.md#2-entropy)에서 본, distribution이 고르게 퍼질수록 커지는 값이다.
 
 binary classification에서는 두 척도가 같은 예제를 고른다. 두 확률이 $q$와 $1 - q$이므로 margin은 $|q - (1 - q)| = 2|q - 0.5|$이고, entropy도 $q$가 0.5에서 멀어질수록 작아진다.
 
@@ -450,7 +454,7 @@ active learning으로 고른 데이터를 test set으로 쓰면 안 된다. 고�
 | label이 적고 label 없는 데이터는 많다 | self-training 같은 semi-supervised learning. 틀린 pseudo-label의 비율을 따로 확인한다(§2.4) |
 | label을 더 붙일 수 있지만 예산이 적다 | active learning. 찾으려는 class가 드물면 random sampling으로는 그 class를 모으기 어렵다(§6.3) |
 | 관련된 task가 여럿이고 입력이 같다 | 공유 layer와 task별 head. 한 task가 나빠지면 negative transfer를 의심한다(§3.3) |
-| task나 데이터가 차례로 오고 옛 데이터를 다 둘 수 없다 | joint training을 상한, 이어서 학습하기를 하한으로 두고 replay부터 시험한다(§4.5) |
+| task나 데이터가 차례로 오고 옛 데이터를 다 둘 수 없다 | joint training을 상한, fine-tuning(§4.3의 A → B)을 하한으로 두고 replay부터 시험한다(§4.5) |
 | 데이터를 한곳에 모을 수 없다 | FedAvg. client의 데이터가 non-IID인지, 통신 round가 얼마나 드는지 본다(§5.3) |
 
 > **현업 사례** 제품 사진에서 흠집을 찾는 검사 모델을 만든다고 하자. 사진은 매일 수만 장 쌓이지만 검사원이 label을 붙일 수 있는 양은 적고, 흠집은 드물다. 무작위로 고른 사진에 label을 붙이면 대부분 정상 사진이라 흠집 예제가 거의 모이지 않는다. 먼저 알려진 흠집 사진 몇 장으로 첫 모델을 만들고, 그 모델이 망설이는 사진을 검사원에게 보내는 active learning이 출발점이다. 모델이 매우 확신하는 정상 사진에는 pseudo-label을 붙여 쓸 수 있지만, 틀린 pseudo-label의 비율을 따로 재 본다. 평가용 사진은 고르기와 상관없이 무작위로 떼어 두고 검사원이 모두 label을 붙인다.
@@ -459,7 +463,7 @@ active learning으로 고른 데이터를 test set으로 쓰면 안 된다. 고�
 
 | 헷갈리는 개념 | 차이 |
 |---|---|
-| semi-supervised learning과 weak supervision | semi-supervised learning은 정답이 일부 예제에만 있고 나머지에는 없는 설정이다. weak supervision(약한 지도)은 정답을 싸지만 잡음이 많은 출처에서 얻는다. 자세한 비교는 [3.3장 「헷갈리기 쉬운 점」](03-03-learning-signals.md#헷갈리기-쉬운-점)에 있다 |
+| semi-supervised learning과 weak supervision | semi-supervised learning은 정답이 일부 예제에만 있고 나머지에는 없는 설정이다. weak supervision(약한 지도)은 정답을 싸지만 잡음이 많은 출처에서 얻는다. 앞은 label이 일부 예제에만 있다는 축이고, 뒤는 label의 질이 낮다는 축이다. pseudo-label은 사람이 아니라 모델의 예측에서 얻어 틀릴 수 있는 정답이라 [3.3장 §6.1](03-03-learning-signals.md#61-덜-깨끗하지만-훨씬-많은-정답) 표에서는 weak supervision의 한 출처로 나온다. self-training은 정답 없는 예제를 그 pseudo-label로 채워 함께 쓰므로 semi-supervised learning이다. 한 방법이 두 축에 함께 걸칠 수 있다. 자세한 비교는 [3.3장 「헷갈리기 쉬운 점」](03-03-learning-signals.md#헷갈리기-쉬운-점)에 있다 |
 | self-training과 self-supervised learning | self-training의 정답은 모델 자신의 예측(pseudo-label)이고, 모델이 틀리면 정답도 틀린다. self-supervised learning(자기지도 학습)의 정답은 데이터에서 규칙으로 떼어 낸 것이라 모델의 예측과 상관없다([3.3장 §4](03-03-learning-signals.md#4-self-supervised-learning-데이터에서-정답을-만든다)) |
 | continual learning과 online learning | online learning은 쓰는 동안 새 데이터로 모델을 계속 고치는 방식이다. continual learning은 앞서 배운 것을 잊지 않으면서 이어서 배우는 것을 문제로 삼는다. task 단위로 데이터를 받아 여러 번 반복해 학습하는 설정이 흔하다(§4.1) |
 | multi-task learning과 여러 loss의 합 | 이 책의 multi-task learning은 공유 parameter로 여러 task를 함께 배우는 것이다. 한 task 안에서 여러 loss를 더하는 경우(예: 검출의 위치 loss와 class loss)는 4.4장과 6.5장에서 본다. Ruder처럼 둘을 같은 이름으로 넓게 부르는 문헌도 있다(「표준과 관례」) |

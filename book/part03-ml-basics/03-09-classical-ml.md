@@ -1,6 +1,6 @@
 # 3.9 고전 machine learning 모델
 
-> **수준** L2 · **선수** [3.5 overfitting과 generalization](03-05-overfitting-generalization.md), [3.7 confusion matrix·precision·recall·F1](03-07-precision-recall-f1.md) · **이 장의 질문** 선형·로지스틱 회귀, 결정 트리, 앙상블은 어떻게 동작하나? 딥러닝이 필요한 경우와 아닌 경우는?
+> **수준** L2 · **선수** [3.2 직접 만들기: NumPy로 linear regression과 gradient descent](03-02-build-linear-regression.md), [3.5 overfitting과 generalization](03-05-overfitting-generalization.md), [3.7 confusion matrix·precision·recall·F1](03-07-precision-recall-f1.md) · **이 장의 질문** 선형·로지스틱 회귀, 결정 트리, 앙상블은 어떻게 동작하나? 딥러닝이 필요한 경우와 아닌 경우는?
 
 ## 한눈에
 
@@ -56,7 +56,7 @@ $\mathbf{X}$는 입력을 행으로 쌓은 shape `(m, D)` matrix(행렬), $\math
 
 ### 2.3 decision boundary
 
-확률을 class로 바꾸려면 threshold(임곗값)가 필요하다. 이 장은 0.5를 쓴다. sigmoid는 단조 증가이고 $\sigma(0) = 0.5$이므로, $q > 0.5$는 $z > 0$과 같다. 그래서 두 class를 가르는 경계는 점수가 0인 점들이다.
+확률을 class로 바꾸려면 threshold(임곗값)가 필요하다. 이 장은 0.5를 쓴다. 0.5는 관례이고, 언제 맞는지와 어떻게 고르는지는 3.8장의 [§1.1](03-08-thresholds-curves.md#11-05는-관례다)과 [§6](03-08-thresholds-curves.md#6-threshold-고르기)에서 보았다. 3.8장 §1.1에서 본 대로 $\sigma(0) = 0.5$라서 $q > 0.5$는 $z > 0$과 같다. 그래서 두 class를 가르는 경계는 점수가 0인 점들이다.
 
 $$\mathbf{w}^\top\mathbf{x} + b = 0$$
 
@@ -105,7 +105,7 @@ class가 $K$개면 class마다 linear function $a_k = \mathbf{w}_k^\top\mathbf{x
 
 ## 3. 선이 못 가르는 데이터와 feature engineering
 
-decision boundary가 직선이면 직선으로 가를 수 없는 데이터를 모두 맞힐 수는 없다. 가장 작은 예가 XOR이다. XOR 함수는 두 binary 값 가운데 정확히 하나가 1일 때 1을, 아니면 0을 낸다 [@Goodfellow2016]. 네 점 $(0, 0)$과 $(1, 1)$은 class 0, $(0, 1)$과 $(1, 0)$은 class 1이라 같은 class가 대각선으로 마주 보고, 어떤 직선을 그어도 한쪽에 두 class가 섞인다. Goodfellow 등은 이 네 점에 linear model을 MSE로 맞추면 모든 점에서 0.5를 내는 해가 나오며, linear model은 XOR 함수를 표현하지 못한다고 보인다 [@Goodfellow2016].
+decision boundary가 직선이면 직선으로 가를 수 없는 데이터를 모두 맞힐 수는 없다. 가장 작은 예가 XOR이다. XOR 함수는 두 binary 값 가운데 정확히 하나가 1일 때 1을, 아니면 0을 낸다 [@Goodfellow2016]. 네 점 $(0, 0)$과 $(1, 1)$은 class 0, $(0, 1)$과 $(1, 0)$은 class 1이라 같은 class가 대각선으로 마주 보고, 어떤 직선을 그어도 한쪽에 두 class가 섞인다. Goodfellow 등은 이 네 점에 linear model(선형 모델)을 MSE로 맞추면 모든 점에서 0.5를 내는 해가 나오며, linear model은 XOR 함수를 표현하지 못한다고 보인다 [@Goodfellow2016].
 
 연속값으로 같은 문제를 만든다. 정사각형 $[-1, 1]^2$에서 점을 고르게 뽑고, 두 좌표 가운데 정확히 하나가 양수이면 class 1로 둔다. 곧 $x_1x_2 < 0$이면 class 1이다. 앞 200개로 학습하고 뒤 1000개로 잰다. 같은 logistic regression을 원래 feature $(x_1, x_2)$와, 곱 $x_1x_2$를 셋째 feature로 더한 $(x_1, x_2, x_1x_2)$에 각각 돌린다.
 
@@ -347,31 +347,31 @@ flowchart TD
 
 gradient boosting(그레이디언트 부스팅)은 「앞 모델이 틀린 것」을 loss의 gradient로 정한다. scikit-learn 문서는 gradient tree boosting을 boosting을 미분 가능한 임의의 loss function으로 넓힌 것으로 소개하며 Friedman(2001)을 든다 [@ScikitLearn2026d]. 같은 문서는 이것을 regression과 classification 모두, 특히 tabular 데이터에 뛰어난 모델로 소개한다 [@ScikitLearn2026d].
 
-예측은 weak learner $h_m$들의 합이다 [@ScikitLearn2026d].
+예측은 weak learner $h_t$들의 합이다 [@ScikitLearn2026d].
 
-$$F_M(\mathbf{x}) = F_0 + \sum_{m=1}^{M} h_m(\mathbf{x})$$
+$$F_T(\mathbf{x}) = F_0 + \sum_{t=1}^{T} h_t(\mathbf{x})$$
 
-$F_0$은 처음 예측, $M$은 weak learner의 수다. weak learner로는 크기를 정해 둔 작은 regression tree를 쓴다 [@ScikitLearn2026d]. tree를 $F_m = F_{m-1} + h_m$처럼 하나씩 greedy하게 더하고, 새 tree는 앞 ensemble에 더했을 때 loss의 합이 가장 작아지도록 맞춘다 [@ScikitLearn2026d]. 처음 모델 $F_0$은 loss를 가장 작게 하는 상수이고, least-squares loss에서는 target 값의 평균이다 [@ScikitLearn2026d].
+$F_0$은 처음 예측, $t$는 단계 순번, $T$는 weak learner의 수다. weak learner로는 크기를 정해 둔 작은 regression tree를 쓴다 [@ScikitLearn2026d]. tree를 $F_t = F_{t-1} + h_t$처럼 하나씩 greedy하게 더하고, 새 tree는 앞 ensemble에 더했을 때 loss의 합이 가장 작아지도록 맞춘다 [@ScikitLearn2026d]. 처음 모델 $F_0$은 loss를 가장 작게 하는 상수이고, least-squares loss에서는 target 값의 평균이다 [@ScikitLearn2026d].
 
 새 tree를 어떻게 맞출까. 예측 $F$를 작은 $h$만큼 바꾸면 예제 하나의 loss $L$은 [2.2장 §2.1](../part02-math-and-tools/02-02-derivatives-gradients.md#21-정의와-직관)의 $f(x + \epsilon) \approx f(x) + \epsilon f'(x)$처럼 대략 $\frac{\partial L}{\partial F}h$만큼 변하므로, $h$를 음의 gradient 쪽으로 두면 loss가 준다. 이런 근사를 1차 Taylor 근사라 한다. 그래서 새 tree는 예제마다 loss의 $F$에 대한 음의 gradient를 예측하도록 맞추면 된다 [@ScikitLearn2026d]. 이 과정은 함수 공간에서 하는 일종의 gradient descent로 볼 수 있다 [@ScikitLearn2026d]. [3.1장 §3](03-01-model-loss-optimization.md#3-gradient-descent-내려가는-절차)의 gradient descent는 parameter를 음의 gradient 쪽으로 옮겼고, gradient boosting은 예측 $F$를 음의 gradient 쪽으로 옮기는 tree를 더한다.
 
-squared loss로 계산해 본다. 예제 하나의 loss를 $L = \frac{1}{2}(y - F)^2$으로 두면 [2.2장 §2.3](../part02-math-and-tools/02-02-derivatives-gradients.md#23-자주-쓰는-규칙)의 규칙과 chain rule로 $\partial L/\partial F = -(y - F)$다. 음의 gradient는 $y - F$, 곧 정답에서 지금 예측을 뺀 residual이다. 그래서 squared loss의 gradient boosting은 매번 지금까지 남은 residual에 새 tree를 맞춘다. 앞 모델들이 틀린 만큼을 다음 tree가 맞추는 것이다.
+squared loss로 계산해 본다. 예제 하나의 loss를 $L = \frac{1}{2}(y - F)^2$으로 두면 [2.2장 §2.3](../part02-math-and-tools/02-02-derivatives-gradients.md#23-자주-쓰는-규칙)의 규칙과 chain rule로 $\partial L/\partial F = -(y - F)$다. 음의 gradient $y - F$는 [3.2장 §4.1](03-02-build-linear-regression.md#41-chain-rule로-유도하기)의 residual $F - y$(예측 − 정답)의 부호를 바꾼 값, 곧 정답에서 지금 예측을 뺀 값이다. 그래서 squared loss의 gradient boosting은 매번 지금까지 남은 오차 $y - F$에 새 tree를 맞춘다. 앞 모델들이 틀린 만큼을 다음 tree가 맞추는 것이다.
 
 1차원 regression으로 두 걸음을 손으로 간다. 입력 $x = 1, 2, 3, 4$에 정답 $y = 1, 1, 3, 5$이고, weak learner는 깊이 1인 tree, 곧 질문 하나에 leaf가 둘인 decision stump다. 이 손 계산에서는 tree의 예측을 줄이지 않고 그대로 더한다.
 
-1. $F_0$은 평균 2.5다. residual은 $(-1.5, -1.5, 0.5, 2.5)$이고 MSE는 2.75다.
-2. residual에 stump를 맞춘다. 후보 질문 $x \le 1.5$, $x \le 2.5$, $x \le 3.5$의 제곱 오차 합은 8, 2, 8/3이다. $x \le 2.5$를 고르고, leaf는 각 쪽 residual의 평균 −1.5와 1.5다. 더하면 $F_1 = (1, 1, 4, 4)$, residual은 $(0, 0, -1, 1)$, MSE는 0.5다.
-3. 다시 residual에 stump를 맞춘다. 제곱 오차 합은 2, 2, 2/3이라 $x \le 3.5$를 고르고, leaf는 $-1/3$과 1이다. 더하면 $F_2 = (2/3, 2/3, 11/3, 5)$, residual은 $(1/3, 1/3, -2/3, 0)$, MSE는 $1/6 \approx 0.167$이다.
+1. $F_0$은 평균 2.5다. 음의 gradient $y - F_0$은 $(-1.5, -1.5, 0.5, 2.5)$이고 MSE는 2.75다.
+2. 음의 gradient에 stump를 맞춘다. 후보 질문 $x \le 1.5$, $x \le 2.5$, $x \le 3.5$의 제곱 오차 합은 8, 2, 8/3이다. $x \le 2.5$를 고르고, leaf는 각 쪽 음의 gradient의 평균 −1.5와 1.5다. 더하면 $F_1 = (1, 1, 4, 4)$, 음의 gradient는 $(0, 0, -1, 1)$, MSE는 0.5다.
+3. 다시 음의 gradient에 stump를 맞춘다. 제곱 오차 합은 2, 2, 2/3이라 $x \le 3.5$를 고르고, leaf는 $-1/3$과 1이다. 더하면 $F_2 = (2/3, 2/3, 11/3, 5)$, 음의 gradient는 $(1/3, 1/3, -2/3, 0)$, MSE는 $1/6 \approx 0.167$이다.
 
 stump 두 개로 MSE가 2.75에서 0.5, 0.167로 줄었다. `ensembles.py`를 직접 실행하면 같은 데이터로 이 두 걸음을 돌려 같은 질문과 값을 출력한다.
 
-실제 구현은 tree의 기여를 줄여서 더한다. Friedman의 shrinkage는 각 weak learner의 기여를 상수 $\nu$로 줄여 $F_m = F_{m-1} + \nu h_m$으로 더하고, $\nu$가 gradient descent의 걸음 길이를 줄이므로 learning rate라고도 부른다 [@ScikitLearn2026d]. learning rate가 작을수록 같은 training error(학습 오차)를 얻는 데 weak learner가 더 많이 필요하다 [@ScikitLearn2026d]. 실험에서는 작은 learning rate가 test error에 유리하고, learning rate를 0.1 이하로 두고 weak learner 수를 early stopping(조기 종료)이 걸릴 만큼 크게 잡으라는 권고가 있다 [@ScikitLearn2026d].
+실제 구현은 tree의 기여를 줄여서 더한다. Friedman의 shrinkage는 각 weak learner의 기여를 상수 $\nu$로 줄여 $F_t = F_{t-1} + \nu h_t$로 더하고, $\nu$가 gradient descent의 걸음 길이를 줄이므로 learning rate라고도 부른다 [@ScikitLearn2026d]. learning rate가 작을수록 같은 training error(학습 오차)를 얻는 데 weak learner가 더 많이 필요하다 [@ScikitLearn2026d]. 실험에서는 작은 learning rate가 test error에 유리하고, learning rate를 0.1 이하로 두고 weak learner 수를 early stopping(조기 종료)이 걸릴 만큼 크게 잡으라는 권고가 있다 [@ScikitLearn2026d].
 
-classification에서도 $h_m$은 classifier가 아니라 regressor다. 연속값인 음의 gradient를 예측하도록 학습하기 때문이다 [@ScikitLearn2026d]. class가 둘이면 binary log-loss를 쓰고, 확률은 $p(y = 1 \mid \mathbf{x}) = \sigma(F_M(\mathbf{x}))$로 낸다 [@ScikitLearn2026d]. 이 loss는 §2.2의 binary cross-entropy와 같아서, $F$에 대한 음의 gradient는 §2.2에서 구한 $q - y$의 부호를 바꾼 $y - \sigma(F)$다. `ensembles.py`는 각 stump를 이 값에 맞추고, leaf 값으로 그 leaf에 든 음의 gradient의 평균을 쓴다. 처음 값 $F_0$은 학습 데이터의 class 1 비율 $p$로 만든 $\log\frac{p}{1 - p}$이고, 이 상수가 log-loss를 가장 작게 한다. scikit-learn 문서의 예도 weak learner로 decision stump 100개를 쓰는 gradient boosting classifier다 [@ScikitLearn2026d].
+classification에서도 $h_t$는 classifier가 아니라 regressor다. 연속값인 음의 gradient를 예측하도록 학습하기 때문이다 [@ScikitLearn2026d]. class가 둘이면 binary log-loss를 쓰고, 확률은 $p(y = 1 \mid \mathbf{x}) = \sigma(F_T(\mathbf{x}))$로 낸다 [@ScikitLearn2026d]. 이 loss는 §2.2의 binary cross-entropy와 같아서, $F$에 대한 음의 gradient는 §2.2에서 구한 $q - y$의 부호를 바꾼 $y - \sigma(F)$다. `ensembles.py`는 각 stump를 이 값에 맞추고, leaf 값으로 그 leaf에 든 음의 gradient의 평균을 쓴다. 처음 값 $F_0$은 학습 데이터의 class 1 비율 $p$로 만든 $\log\frac{p}{1 - p}$이고, 이 상수가 log-loss를 가장 작게 한다. scikit-learn 문서의 예도 weak learner로 decision stump 100개를 쓰는 gradient boosting classifier다 [@ScikitLearn2026d].
 
 실무에서는 라이브러리를 쓴다. XGBoost는 tree boosting을 위한 확장 가능한 machine learning 시스템이고 오픈 소스 패키지로 공개됐다 [@Chen2016]. 그 논문은 2015년 Kaggle 블로그에 실린 대회 우승 해법 29개 가운데 17개가 XGBoost를 썼다고 집계했다 [@Chen2016]. 같은 논문은 gradient tree boosting을 gradient boosting machine(GBM)이나 gradient boosted regression tree(GBRT)라고도 부른다고 적는다 [@Chen2016]. scikit-learn의 HistGradientBoosting 구현은 LightGBM에서 영감을 받았고, 예제가 수만 개를 넘으면 기본 GradientBoosting 구현보다 몇 자릿수 빠를 수 있다 [@ScikitLearn2026d].
 
-> **핵심** gradient boosting은 예측 $F$를 loss의 음의 gradient 쪽으로 옮기는 작은 tree를 하나씩 더한다. squared loss에서 그 음의 gradient는 residual이라서, 각 tree는 앞 tree들이 남긴 오차를 맞춘다.
+> **핵심** gradient boosting은 예측 $F$를 loss의 음의 gradient 쪽으로 옮기는 작은 tree를 하나씩 더한다. squared loss에서 그 음의 gradient는 정답 − 예측 $y - F$라서, 각 tree는 앞 tree들이 남긴 오차를 맞춘다.
 
 ### 5.6 같은 데이터에서 비교하기
 
@@ -496,7 +496,7 @@ tree 기반 모델로는 scikit-learn의 RandomForest와 GradientBoostingTrees, 
 - logistic regression은 점수 $\mathbf{w}^\top\mathbf{x} + b$에 sigmoid를 씌워 class 1의 확률로 읽는다. binary cross-entropy의 gradient는 $\frac{1}{m}\mathbf{X}^\top(\mathbf{q} - \mathbf{y})$로 linear regression과 같은 꼴이고, closed-form 해가 없어 gradient descent로 학습한다. decision boundary는 hyperplane $\mathbf{w}^\top\mathbf{x} + b = 0$이다.
 - 직선으로 가를 수 없는 데이터도 알맞은 feature를 더하면 linear model로 가를 수 있다. XOR에서 원래 feature만 쓴 test accuracy는 한 class만 답하는 약 0.5에서 크게 벗어나지 못했지만, 곱 feature 하나를 더하자 0.944~0.988이 되었다(seed 0~4). 그런 feature를 사람이 만들기 어려운 task에서는 feature까지 배우는 deep learning이 필요해진다.
 - decision tree는 node마다 모든 feature와 threshold를 빠짐없이 시험해, 두 자식의 Gini impurity(또는 entropy)를 예제 수로 가중한 값이 가장 작은 질문을 greedy하게 고른다. 깊이는 capacity를 정하는 hyperparameter이고, 제한하지 않으면 학습 accuracy 1.0까지 자라 overfitting한다. feature 크기를 맞출 필요가 없고, 경계는 축에 평행한 계단이며, 데이터가 조금 바뀌어도 다른 tree가 된다.
-- ensemble 평균의 오차는 $\frac{1}{k}v + \frac{k - 1}{k}c$라서 모델들의 오차가 덜 상관될수록 좋아진다. bagging은 bootstrap sample로, random forest는 여기에 node마다 feature의 무작위 부분 집합을 더해 tree들을 서로 다르게 만든다. boosting은 얕은 모델을 차례로 쌓고, gradient boosting은 각 tree를 loss의 음의 gradient(squared loss에서는 residual)에 맞춘다.
+- ensemble 평균의 오차는 $\frac{1}{k}v + \frac{k - 1}{k}c$라서 모델들의 오차가 덜 상관될수록 좋아진다. bagging은 bootstrap sample로, random forest는 여기에 node마다 feature의 무작위 부분 집합을 더해 tree들을 서로 다르게 만든다. boosting은 얕은 모델을 차례로 쌓고, gradient boosting은 각 tree를 loss의 음의 gradient(squared loss에서는 정답 − 예측 $y - F$)에 맞춘다.
 - k-nearest neighbors는 학습 데이터를 저장하고 가까운 $k$개의 다수결로 예측하는 non-parametric 모델이다. 모든 학습 예제와 거리를 재면 예측 비용이 학습 데이터 수에 비례하고, feature의 크기를 맞춰야 한다.
 - tabular data에서 tree 기반 ensemble이 앞선 결과는 학습 데이터 약 1만 개, 열마다 뜻이 다르고 예제가 i.i.d.인 표라는 조건 안의 것이다. 입력의 종류, feature를 만들 수 있는지, 데이터 양, pre-trained model, 계산·해석의 제약으로 출발점을 정하고 validation set에서 비교해 고른다.
 
@@ -513,7 +513,7 @@ tree 기반 모델로는 scikit-learn의 RandomForest와 GradientBoostingTrees, 
 1. root는 3:3이라 Gini가 0.5다. $x \le 2.5$는 왼쪽 2:0(Gini 0), 오른쪽 1:3(Gini 0.375)이라 $G_{\text{split}} = (4/6) \times 0.375 = 0.25$, 감소는 0.25다. $x \le 3.5$는 왼쪽 2:1, 오른쪽 1:2로 둘 다 Gini $4/9$라 $G_{\text{split}} = 4/9 \approx 0.444$, 감소는 $1/18 \approx 0.056$이다. $x \le 2.5$가 낫다. 이 예에서는 $x \le 2.5$가 왼쪽 2개를 한 class로 완전히 가르고 오른쪽도 1:3으로 덜 섞여, Gini를 더 많이 줄였다.
 2. 섞인 node는 나눌 수 있는 한 계속 나뉘므로, 모든 leaf가 한 class가 될 때까지 자란다. 그러면 학습 예제는 모두 자기 class의 leaf에 든다. 이 숫자는 학습 데이터를 외웠다는 것만 말하고, 새 데이터에서의 성능은 알려 주지 않는다. 입력과 상관없는 무작위 label에서도 1.0이 나왔다(§4.3). 새 데이터의 성능은 validation set이나 test set으로 재야 한다. 입력이 같은데 class가 다른 예제가 학습 데이터에 있으면, 어떤 질문으로도 둘을 가를 수 없어 1.0이 되지 않는다.
 3. 식 $\frac{1}{k}v + \frac{k - 1}{k}c$에 넣는다. $c = 0$이면 $4/5 = 0.8$, $c = v = 4$이면 $0.8 + 3.2 = 4$로 모델 하나와 같다. $c = 1$이면 $0.8 + 0.8 = 1.6$이다. $k$를 한없이 늘리면 첫 항이 0으로 가서 $c = 1$로 다가간다. 오차가 상관된 만큼은 모델을 늘려도 줄지 않는다.
-4. 예를 들면 다음 순서다. (1) 이탈 고객의 비율을 보고 majority baseline의 accuracy를 구한다. 이탈이 드물면 class imbalance(클래스 불균형)가 있으므로 이탈을 positive class로 둔 precision(정밀도)·recall(재현율)·F1을 함께 본다([3.7장](03-07-precision-recall-f1.md#2-precision과-recall)). (2) 거래 기록은 시간 순서가 있으므로 과거로 학습하고 나중 기간으로 validation·test를 나눈다([3.4장 §4.4](03-04-data-splits.md#44-시간-순서로-나누기)). 한 고객의 기록이 여러 달에 걸쳐 있으므로, 새 고객에서의 성능을 재려면 고객 단위로도 나눠 같은 고객의 기록이 학습·validation·test 데이터 가운데 한 곳에만 들어가게 한다([3.4장 §4.3](03-04-data-splits.md#43-group-단위로-나누기)). (3) logistic regression과 gradient boosting이나 random forest 같은 tree 기반 모델부터 돌린다. 열마다 뜻이 다른 표이고, logistic regression에 쓸 때는 feature의 크기를 맞춘다. (4) 그래도 부족하면 feature engineering(예: 접속 수의 월별 변화)이나 deep learning 모델을 같은 validation set에서 비교한다. Grinsztajn 등의 결과는 학습 데이터를 1만 개로 자르고 예제가 i.i.d.인 표의 결과라서, 시간 순서가 있는 5만 행에 그대로 옮길 수 없다. 출발점의 근거로만 쓴다.
+4. 예를 들면 다음 순서다. (1) 이탈 고객의 비율을 보고 majority baseline의 accuracy를 구한다. 이탈이 드물면 class imbalance(클래스 불균형)가 있으므로 이탈을 positive class로 둔 precision(정밀도)·recall(재현율)·F1을 함께 본다([3.7장](03-07-precision-recall-f1.md#2-precision과-recall)). threshold는 0.5로 두지 않고 validation set에서 비용이나 recall 제약에 맞춰 고른다([3.8장 §6](03-08-thresholds-curves.md#6-threshold-고르기)). (2) 거래 기록은 시간 순서가 있으므로 과거로 학습하고 나중 기간으로 validation·test를 나눈다([3.4장 §4.4](03-04-data-splits.md#44-시간-순서로-나누기)). 한 고객의 기록이 여러 달에 걸쳐 있으므로, 새 고객에서의 성능을 재려면 고객 단위로도 나눠 같은 고객의 기록이 학습·validation·test 데이터 가운데 한 곳에만 들어가게 한다([3.4장 §4.3](03-04-data-splits.md#43-group-단위로-나누기)). (3) logistic regression과 gradient boosting이나 random forest 같은 tree 기반 모델부터 돌린다. 열마다 뜻이 다른 표이고, logistic regression에 쓸 때는 feature의 크기를 맞춘다. (4) 그래도 부족하면 feature engineering(예: 접속 수의 월별 변화)이나 deep learning 모델을 같은 validation set에서 비교한다. Grinsztajn 등의 결과는 학습 데이터를 1만 개로 자르고 예제가 i.i.d.인 표의 결과라서, 시간 순서가 있는 5만 행에 그대로 옮길 수 없다. 출발점의 근거로만 쓴다.
 
 </details>
 

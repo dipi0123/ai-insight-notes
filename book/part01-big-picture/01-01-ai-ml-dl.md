@@ -129,7 +129,7 @@ flowchart TB
 
 §1.2의 Samuel도 같은 방식으로 일했다. 그의 프로그램은 말의 배치가 가진 여러 성질을 숫자로 잰 값에 각각의 상대적 중요도를 정하는 coefficient(계수)를 곱해 더한 식으로 배치를 평가했고, 게임을 두며 그 coefficient를 고쳤다 [@Samuel1959]. 사람이 준 성질의 목록이 feature이고, 학습이 정한 coefficient가 weight다.
 
-이런 모델의 성능은 어떤 feature를 주느냐에 크게 달린다. Goodfellow 등은 의사가 정리해 준 환자 정보(feature)로 제왕절개 권고 여부를 판단하는 logistic regression(로지스틱 회귀) 모델을 예로 든다. logistic regression은 feature마다 weight를 곱해 더한 값을 정해진 함수 하나에 넣어 결과를 내는 단순한 machine learning 모델이다. §2.2의 스팸 점수가 이 「곱해 더한 값」에 해당한다. 이 모델은 feature와 결과의 관계는 배우지만 feature를 어떻게 정할지는 바꾸지 못한다. 정리된 정보 대신 MRI 영상의 픽셀을 그대로 주면 쓸 만한 예측을 하지 못한다. 픽셀 하나하나는 결과와 거의 관계가 없기 때문이다 [@Goodfellow2016].
+이런 모델의 성능은 어떤 feature를 주느냐에 크게 달린다. Goodfellow 등은 의사가 정리해 준 환자 정보(feature)로 제왕절개 권고 여부를 판단하는 logistic regression(로지스틱 회귀) 모델을 예로 든다. logistic regression([3.9장 §2](../part03-ml-basics/03-09-classical-ml.md#2-linear-regression에서-logistic-regression으로))은 feature마다 weight를 곱해 더한 값을 정해진 함수 하나에 넣어 결과를 내는 단순한 machine learning 모델이다. §2.2의 스팸 점수가 이 「곱해 더한 값」에 해당한다. 이 모델은 feature와 결과의 관계는 배우지만 feature를 어떻게 정할지는 바꾸지 못한다. 정리된 정보 대신 MRI 영상의 픽셀을 그대로 주면 쓸 만한 예측을 하지 못한다. 픽셀 하나하나는 결과와 거의 관계가 없기 때문이다 [@Goodfellow2016].
 
 문제는 많은 task에서 어떤 feature를 뽑아야 할지 사람도 알기 어렵다는 것이다. 사진에서 자동차를 찾고 싶어 「바퀴가 있다」를 feature로 쓰려 해도, 바퀴가 어떻게 생겼는지를 픽셀 값으로 정확히 기술하기 어렵다. 그림자가 지거나 빛이 반사되거나 일부가 가려지면 같은 바퀴도 전혀 다른 픽셀이 된다 [@Goodfellow2016].
 

@@ -95,7 +95,7 @@ Whisper는 음성을 받아 글을 내는 speech recognition model(음성 인식
 
 연구진은 새 구조를 만들지 않고 이미 검증된 encoder-decoder Transformer를 골랐다 [@Radford2023]. encoder가 음성을 받고, decoder는 음성을 조건으로 받는 language model로서 글의 token을 만든다 [@Radford2023]. decoder는 앞 token들 다음에 올 token을 맞히도록 학습한다 [@Radford2023]. 그래서 방식 축에서는 GPT처럼 token을 하나씩 이어 만드는 autoregressive model에 놓인다.
 
-학습 데이터는 인터넷에서 자막과 짝지어진 음성 68만 시간이다 [@Radford2023]. Whisper 논문은 사람이 검증한 최상급 정답이라는 요건을 낮추고, 덜 깨끗하지만 훨씬 많은 정답으로 배웠다 [@Radford2023]. 이런 학습을 weak supervision(약한 지도)이라 한다 [@Radford2023]. 정답의 질과 양을 맞바꾸는 선택이다 [@Radford2023]. Whisper는 parameter 3,900만 개부터 15억 5,000만 개까지 크기가 다른 여러 모델로 공개되었다 [@Radford2023]. 구조는 11.7장에서 본다.
+학습 데이터는 인터넷에서 자막과 짝지어진 음성 68만 시간이다 [@Radford2023]. Whisper 논문은 사람이 검증한 최상급 정답이라는 요건을 낮추고, 덜 깨끗하지만 훨씬 많은 정답으로 배웠다 [@Radford2023]. 이런 학습을 weak supervision(약한 지도)이라 한다 [@Radford2023]. weak supervision은 [3.3장 §6](../part03-ml-basics/03-03-learning-signals.md#6-정답의-질과-양-weak-supervision)에서 자세히 본다. 정답의 질과 양을 맞바꾸는 선택이다 [@Radford2023]. Whisper는 parameter 3,900만 개부터 15억 5,000만 개까지 크기가 다른 여러 모델로 공개되었다 [@Radford2023]. 구조는 11.7장에서 본다.
 
 ## 5. 여덟 모델을 한 지도에
 

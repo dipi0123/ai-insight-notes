@@ -59,7 +59,7 @@ class는 1000개다 [@Russakovsky2015]. 1000개 class는 해마다 바뀌었지�
 
 눈여겨볼 것은 test split이다. 공개한 dataset은 사람이 주석을 단 training 이미지와, 주석 없이 공개한 test 이미지로 되어 있다 [@Russakovsky2015]. 참가자는 test 이미지에 예측을 달아 evaluation server에 내고 점수만 받는다 [@Russakovsky2015]. 2010년 test 주석은 나중에 공개했지만, 그 뒤로는 test 주석을 숨겨 왔다 [@Russakovsky2015]. 주최 측은 test 주석까지 공개하면 test 데이터에 overfitting(과적합)할 여지가 너무 크다고 보았다 [@Russakovsky2015]. 대회가 끝난 뒤에도 evaluation server로 평가할 수 있게 했고, test 데이터에 parameter(파라미터)를 맞추는 일을 막으려고 팀당 제출을 주 2회로 제한했다 [@Russakovsky2015]. [1.3장 §2.5](../part01-big-picture/01-03-model-lifecycle.md#25-평가-학습에-쓰지-않은-데이터로-잰다)의 test set(테스트 세트)을 공개 대회에서 지키는 한 방법이다. 데이터를 어떻게 나누고 지키는지는 [3.4장](03-04-data-splits.md)에서 본다.
 
-사람이 붙인 label이라도 모두 맞지는 않는다. 널리 쓰는 dataset의 평가용 데이터에서 틀린 label이 발견된 일은 [1.3장 §2.3](../part01-big-picture/01-03-model-lifecycle.md#23-labeling-정답을-붙인다)의 「주의」에서 보았다. label을 붙이는 기준과 검수 같은 생산 과정은 6.9장에서, 틀린 label이 점수의 뜻을 어떻게 바꾸는지는 [3.6장 §4](03-06-evaluation-design.md#4-기준-label을-모델이-만들었다면)에서 본다.
+사람이 붙인 label이라도 모두 맞지는 않는다. 널리 쓰는 dataset의 평가용 데이터에서 틀린 label이 발견된 일은 [1.3장 §2.3](../part01-big-picture/01-03-model-lifecycle.md#23-labeling-정답을-붙인다)의 「주의」에서 보았다. label을 붙이는 기준과 검수 같은 생산 과정은 6.9장에서 본다. 기준 label이 틀린 곳에서 점수가 무엇을 재게 되는지는 [3.6장 §4](03-06-evaluation-design.md#4-기준-label을-모델이-만들었다면)에서 본다. 그 절은 기준 label을 모델이 만든 경우로 계산하지만, 사람이 붙인 label이 틀린 경우에도 같은 결과가 나온다.
 
 ## 3. unsupervised learning: 비교할 정답이 없다
 
@@ -274,7 +274,7 @@ reward는 모델 안이 아니라 environment에서 계산된다 [@Sutton1998]. 
 
 CLIP 논문은 글로 된 감독이 image classification의 표준 crowd-sourced labeling(라벨링)보다 규모를 키우기 훨씬 쉽다고 본다 [@Radford2021]. 주석이 「정해진 class 가운데 하나」라는 형식일 필요가 없고, 인터넷의 방대한 글에 담긴 정보에서 그대로 배울 수 있기 때문이다 [@Radford2021].
 
-hashtag를 쓰는 까닭도 같다. hashtag가 붙은 social media 이미지는 크고 계속 늘어나며, 손으로 label을 붙일 필요가 없어 주석 비용이 들지 않는다 [@Mahajan2018]. 반면 hashtag는 학습 신호로 쓰기에는 잡음이 너무 많을 수 있고, 이미지 distribution이 치우쳐 있을 수도 있다 [@Mahajan2018]. Mahajan 등은 표준 convolutional neural network(CNN, 합성곱 신경망)를 최대 35억 장의 공개 Instagram 이미지에서 hashtag를 맞히도록 학습했다 [@Mahajan2018]. 손으로 dataset을 고르거나 정교하게 정제하지 않았다 [@Mahajan2018]. 이렇게 pre-training한 모델을 ImageNet-1k(§2.2에서 본 1000개 class의 ILSVRC classification dataset)에 옮겨 쓰는 transfer learning(전이 학습)으로 평가하면, 이미지마다 한 번만 잘라 평가하는 single-crop top-1 accuracy(정확도)가 85.4%였고, 같은 모델을 ImageNet-1k로 학습하거나 pre-training하면 79.8%였다 [@Mahajan2018]. top-1 같은 accuracy의 변형은 3.6장에서 본다. 대규모 hashtag 데이터로 하는 학습은 뜻밖에 label의 잡음에 강했다 [@Mahajan2018]. Whisper 논문도 이 연구를 들어, ImageNet 같은 사람이 공들인 dataset을 넘어 훨씬 크지만 약한 정답이 붙은 dataset으로 가면 모델이 더 robust(강건)해지고 새 데이터에도 더 잘 맞는다고 정리한다 [@Radford2023].
+hashtag를 쓰는 까닭도 같다. hashtag가 붙은 social media 이미지는 크고 계속 늘어나며, 손으로 label을 붙일 필요가 없어 주석 비용이 들지 않는다 [@Mahajan2018]. 반면 hashtag는 학습 신호로 쓰기에는 잡음이 너무 많을 수 있고, 이미지 distribution이 치우쳐 있을 수도 있다 [@Mahajan2018]. Mahajan 등은 표준 convolutional neural network(CNN, 합성곱 신경망)를 최대 35억 장의 공개 Instagram 이미지에서 hashtag를 맞히도록 학습했다 [@Mahajan2018]. 손으로 dataset을 고르거나 정교하게 정제하지 않았다 [@Mahajan2018]. 이렇게 pre-training한 모델을 ImageNet-1k(§2.2에서 본 1000개 class의 ILSVRC classification dataset)에 옮겨 쓰는 transfer learning(전이 학습)으로 평가하면, 이미지마다 한 번만 잘라 평가하는 single-crop top-1 accuracy(정확도)가 85.4%였다 [@Mahajan2018]. 같은 모델을 ImageNet-1k로 학습하거나 pre-training하면 79.8%였다 [@Mahajan2018]. top-1 같은 accuracy의 변형은 [3.6장 §6.2](03-06-evaluation-design.md#62-top-k-accuracy)에서 본다. 대규모 hashtag 데이터로 하는 학습은 뜻밖에 label의 잡음에 강했다 [@Mahajan2018]. Whisper 논문도 이 연구를 들어, ImageNet 같은 사람이 공들인 dataset을 넘어 훨씬 크지만 약한 정답이 붙은 dataset으로 가면 모델이 더 robust(강건)해지고 새 데이터에도 더 잘 맞는다고 정리한다 [@Radford2023].
 
 ### 6.3 labeling function
 
@@ -286,9 +286,9 @@ Snorkel은 labeling function들을 label 없는 데이터에 적용하고, 그 �
 
 weak supervision이 「아무 정답이나 많이」를 뜻하지는 않는다. Whisper 연구진은 음성 품질이 다양한 것은 모델을 robust하게 하는 데 도움이 되지만 자막 품질이 다양한 것은 그렇지 않다고 보고, 자막 품질을 높이는 자동 filtering 방법을 여럿 만들었다 [@Radford2023]. 인터넷 자막의 상당수는 사람이 아니라 기존 음성 인식 시스템이 만든 것이라, 이런 자막을 찾아 학습 데이터에서 빼는 heuristic도 썼다 [@Radford2023]. 양을 늘리되 질이 떨어지는 방향은 골라서 막은 것이다.
 
-학습 데이터의 label이 덜 깨끗한 것과 평가 데이터의 label이 틀린 것은 다른 문제다. 학습 데이터의 잡음은 양으로 어느 정도 견딜 수 있다는 결과가 있지만(§6.2), 평가 데이터의 label이 틀리면 점수 자체를 믿기 어렵다. 그 영향은 [3.6장 §4](03-06-evaluation-design.md#4-기준-label을-모델이-만들었다면)에서 본다.
+학습 데이터의 label이 덜 깨끗한 것과 평가 데이터의 label이 틀린 것은 다른 문제다. 학습 데이터의 잡음은 양으로 어느 정도 견딜 수 있다는 결과가 있지만(§6.2), 평가 데이터의 label이 틀리면 점수 자체를 믿기 어렵다. 그 label을 누가 붙였든, 기준이 틀린 곳에서 점수가 어떻게 어긋나는지는 [3.6장 §4](03-06-evaluation-design.md#4-기준-label을-모델이-만들었다면)에서 본다(§2.2).
 
-정답이 일부 예제에만 있고 나머지에는 없는 경우는 semi-supervised learning(준지도 학습)이라 부른다 [@Goodfellow2016]. weak supervision과는 다른 축의 문제이고, [3.10장 §2](03-10-other-learning-paradigms.md#2-semi-supervised-learning)에서 본다.
+정답이 일부 예제에만 있고 나머지에는 없는 경우는 semi-supervised learning(준지도 학습)이라 부른다 [@Goodfellow2016]. weak supervision이 정답을 어디서 얻느냐의 문제라면, semi-supervised learning은 정답 없는 예제를 학습에 함께 쓰느냐의 문제다. semi-supervised learning은 [3.10장 §2](03-10-other-learning-paradigms.md#2-semi-supervised-learning)에서 본다.
 
 ## 헷갈리기 쉬운 점
 

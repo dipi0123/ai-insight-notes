@@ -179,7 +179,7 @@ gradient가 0인 자리를 찾는 것이 목표라면, $\nabla J = 0$을 식으�
 
 ### 3.5 이 절이 다루지 않는 것
 
-이 장의 gradient descent는 학습 데이터 전체로 gradient를 구해 한 걸음을 간다. 데이터가 많을 때 gradient를 구하는 단위(mini-batch·step·epoch)는 4.1장에서, 걸음을 정하는 여러 방법(SGD, Adam 등)은 4.5장에서 본다. 코드에서 update rule을 담은 객체가 optimizer(옵티마이저)다([2.5장 §4.4](../part02-math-and-tools/02-05-pytorch-basics.md#44-grad는-더해진다)).
+이 장의 gradient descent는 학습 데이터 전체로 gradient를 구해 한 걸음을 간다. 데이터가 많을 때 gradient를 구하는 단위(mini-batch·step·epoch)는 4.1장에서, 걸음을 정하는 여러 방법(stochastic gradient descent(SGD, 확률적 경사 하강법), Adam 등)은 4.5장에서 본다. 코드에서 update rule을 담은 객체가 optimizer(옵티마이저)다([2.5장 §4.4](../part02-math-and-tools/02-05-pytorch-basics.md#44-grad는-더해진다)).
 
 > **핵심** gradient descent의 한 걸음은 $\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \eta\nabla J$다. 방향은 gradient가 정하고, 걸음 크기는 learning rate와 gradient의 크기가 함께 정한다. learning rate가 너무 크면 바닥을 넘어가 loss가 커질 수 있다.
 
@@ -214,7 +214,7 @@ hyperparameter도 이것저것 바꿔 보고 학습 데이터의 loss가 가장 
 
 학습 중이나 학습이 끝난 뒤 모델 parameter의 상태를 담은 데이터가 [checkpoint(체크포인트)](../part01-big-picture/01-03-model-lifecycle.md#24-학습-데이터로-weight를-정한다)다 [@Google2026]. §1의 표대로 학습이 바꾼 것은 parameter 값뿐이므로, 학습의 결과물도 parameter 값이다.
 
-그런데 parameter 값만으로는 모델을 돌릴 수 없다. 그 값을 어떤 계산 모양에 넣을지도 알아야 한다. [2.6장 §5.1](../part02-math-and-tools/02-06-dev-environment.md#51-transformers-설정에서-구조를-파일에서-weight를)에서 본 대로 Transformers에서는 모델 코드가 설정 파일의 layer 수, vocabulary(어휘) 크기 같은 속성으로 architecture(구조)를 만들고, checkpoint는 그 architecture에 채울 weight다 [@HuggingFace2026e].
+그런데 parameter 값만으로는 모델을 돌릴 수 없다. 그 값을 어떤 계산 모양에 넣을지도 알아야 한다. [2.6장 §5.1](../part02-math-and-tools/02-06-dev-environment.md#51-transformers-설정에서-구조를-파일에서-weight를)에서 본 대로 transformers 라이브러리에서는 모델 코드가 설정 파일의 layer 수, vocabulary(어휘) 크기 같은 속성으로 architecture(구조)를 만들고, checkpoint는 그 architecture에 채울 weight다 [@HuggingFace2026e].
 
 [2.6장 §4.1](../part02-math-and-tools/02-06-dev-environment.md#41-git-저장소로-두는-모델과-dataset)에서 본 SmolLM2-135M 저장소에도 `config.json`과 `model.safetensors`가 따로 있다 [@HuggingFace2025]. 이 장의 말로 나누면 다음과 같다.
 
@@ -237,7 +237,7 @@ regression도 모델이 확률을 낸다고 보면 같은 길을 간다. 모델�
 
 $$p(y \mid \mathbf{x}) = \mathcal{N}\big(y;\, \hat{y}(\mathbf{x}; \mathbf{w}),\, \sigma^2\big)$$
 
-예제 $m$개가 i.i.d.(독립 동일 분포)이면 conditional log-likelihood(조건부 로그 가능도)는 예제마다의 log 확률의 합이고, normal distribution의 식을 넣어 정리하면 다음과 같다 [@Goodfellow2016].
+예제 $m$개가 independent and identically distributed(i.i.d., 독립 동일 분포)이면 conditional log-likelihood(조건부 로그 가능도)는 예제마다의 log 확률의 합이고, normal distribution의 식을 넣어 정리하면 다음과 같다 [@Goodfellow2016].
 
 $$\sum_{i=1}^{m} \log p\big(y^{(i)} \mid \mathbf{x}^{(i)}\big) = -m \log \sigma - \frac{m}{2}\log(2\pi) - \sum_{i=1}^{m} \frac{\big(\hat{y}^{(i)} - y^{(i)}\big)^2}{2\sigma^2}$$
 
@@ -259,7 +259,7 @@ $\hat{y}^{(i)}$는 $i$번째 예제의 예측이고, $\sigma$는 정답이 예�
 |---|---|
 | parameter와 hyperparameter | parameter는 학습 알고리즘이 걸음마다 고치는 값이다(weight, bias). hyperparameter는 학습 알고리즘의 동작을 정하지만 학습이 고치지 않는 설정이다(learning rate, 반복 횟수, layer 수) |
 | parameter의 값과 parameter의 개수 | 학습은 값을 바꾼다. 개수는 사람이 정한 구조가 정하고, 학습하는 동안 그대로다 |
-| loss와 평가 점수 | loss는 학습이 gradient를 구해 줄이는 값이다. accuracy(정확도)처럼 사람이 성능을 읽는 점수는 [3.6장 §2](03-06-evaluation-design.md#2-loss와-metric은-다르다)에서 본다. 둘은 다를 수 있다. 맞힘·틀림만 세는 0-1 loss는 쓸모 있는 derivative가 없어 gradient descent로 직접 줄이기 어렵다 [@Goodfellow2016] |
+| loss와 평가 점수 | loss는 학습이 gradient를 구해 줄이는 값이다. accuracy(정확도)처럼 사람이 성능을 읽는 점수는 [3.6장 §2](03-06-evaluation-design.md#2-loss와-metric은-다르다)에서 본다. 둘은 다를 수 있다. 맞힘·틀림만 세는 0-1 loss(0-1 손실)는 쓸모 있는 derivative가 없어 gradient descent로 직접 줄이기 어렵다 [@Goodfellow2016] |
 | 학습 데이터의 loss와 새 데이터의 loss | 학습이 줄이는 것은 학습 데이터의 평균 loss(ERM)다. 바라는 것은 새 데이터의 loss(risk)가 작은 것이다. 둘의 차이는 [3.4장](03-04-data-splits.md#2-고르면-점수가-부풀려진다)과 [3.5장](03-05-overfitting-generalization.md#1-generalization-새-데이터에서의-성능)에서 잰다 |
 | gradient descent와 optimizer | gradient descent는 $\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \eta\nabla J$라는 절차다. optimizer는 update rule을 구현한 코드 객체이고, gradient descent 말고도 여러 규칙이 있다(4.5장) |
 | 학습과 inference(추론) | 학습은 parameter 값을 바꾼다. inference는 정해진 parameter로 출력만 계산한다([1.3장 §3](../part01-big-picture/01-03-model-lifecycle.md#3-학습과-inference)) |

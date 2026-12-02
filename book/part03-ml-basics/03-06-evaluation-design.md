@@ -43,7 +43,7 @@ flowchart TD
 
 학습이 줄이는 loss와 평가에서 읽는 metric은 같은 값이 아닐 때가 많다. 응용 전체의 효과를 재는 performance metric은 보통 모델을 학습시키는 cost function(비용 함수)과 다르다 [@Goodfellow2016].
 
-까닭은 정말로 재고 싶은 값을 학습이 직접 줄이기 어렵다는 데 있다. 정말로 신경 쓰는 값이 classification error처럼 효율적으로 줄일 수 없는 것이면, 그 대신 대리 역할을 하면서 다루기 쉬운 surrogate loss(대리 손실)를 줄인다 [@Goodfellow2016]. 맞히면 0, 틀리면 1을 주는 0-1 loss의 expectation(기댓값)을 정확히 최소화하는 일은 linear classifier(선형 분류기)에서도 보통 입력 차원에 지수적인 계산이 들어 현실적으로 풀 수 없다 [@Goodfellow2016]. 그래서 classification은 정답 class의 negative log-likelihood(NLL, 음의 로그 가능도)를 0-1 loss의 surrogate로 흔히 쓰고, 이것으로 모델은 입력이 주어졌을 때 class의 conditional probability(조건부 확률)를 추정할 수 있다 [@Goodfellow2016]. [2.4장 §5](../part02-math-and-tools/02-04-information-theory.md#5-분류-loss로-쓰는-까닭)의 정답 class 확률의 $-\log q$, 곧 cross-entropy(교차 엔트로피)가 그것이다.
+까닭은 정말로 재고 싶은 값을 학습이 직접 줄이기 어렵다는 데 있다. 정말로 신경 쓰는 값이 classification error처럼 효율적으로 줄일 수 없는 것이면, 그 대신 대리 역할을 하면서 다루기 쉬운 surrogate loss(대리 손실)를 줄인다 [@Goodfellow2016]. 맞히면 0, 틀리면 1을 주는 0-1 loss(0-1 손실)의 expectation(기댓값)을 정확히 최소화하는 일은 linear classifier(선형 분류기)에서도 보통 입력 차원에 지수적인 계산이 들어 현실적으로 풀 수 없다 [@Goodfellow2016]. 그래서 classification은 정답 class의 negative log-likelihood(NLL, 음의 로그 가능도)를 0-1 loss의 surrogate로 흔히 쓰고, 이것으로 모델은 입력이 주어졌을 때 class의 conditional probability(조건부 확률)를 추정할 수 있다 [@Goodfellow2016]. [2.4장 §5](../part02-math-and-tools/02-04-information-theory.md#5-분류-loss로-쓰는-까닭)의 정답 class 확률의 $-\log q$, 곧 cross-entropy(교차 엔트로피)가 그것이다.
 
 둘이 다르게 움직이는 것을 숫자로 본다. class가 둘인 classification에서 모델이 정답 class에 준 확률 $q$가 0.6에서 0.9로 올랐다고 하자. loss $-\log q$는 약 0.511에서 약 0.105로 준다. 두 경우 모두 정답 class의 확률이 0.5보다 크므로 예측한 class는 정답이고, 이 예제의 accuracy는 둘 다 1이다. loss는 확신의 정도까지 반영해 연속으로 움직이고, accuracy는 맞힘과 틀림이 바뀔 때만 움직인다.
 
@@ -143,6 +143,8 @@ kappa는 사람 평가자들의 labeling을 서로 비교하려는 것이지, cl
 - 후보 A는 R의 출력을 그대로 따라 한다. 참 accuracy는 R과 같다.
 - 후보 B는 R과 상관없이 따로, 확률 0.95로 맞힌다.
 - 후보 P는 언제나 맞힌다.
+
+이 설정은 기준 label이 참 label과 얼마나 자주 다른지만 쓰고, 그 label을 누가 붙였는지는 쓰지 않는다. 그래서 R 자리에 [§3.1](#31-ground-truth도-틀릴-수-있다)에서 본 것처럼 틀린 곳이 섞인 사람의 label을 놓아도 계산은 같고, §4.2의 세 결과도 그대로 들어맞는다.
 
 먼저 손으로 expectation을 구한다. label이 둘이면 B가 R과 같은 답을 내는 경우는 둘 다 맞히거나 둘 다 틀리는 경우다. 확률은 다음과 같다.
 
@@ -279,7 +281,7 @@ classification dataset에서 class마다 label 수가 크게 다른 것을 class
 
 Goodfellow 등은 더 극단적인 예를 든다. 백만 명에 한 명꼴인 희귀병을 검출할 때 언제나 「병 없음」이라고 답하도록 하드코딩하면 99.9999% accuracy를 얻으므로, accuracy는 이런 시스템의 성능을 나타내기에 나쁜 방법이다 [@Goodfellow2016]. 실수의 비용이 다를 때도 있다. 스팸 필터라면 정상 메일을 막는 실수가 스팸을 통과시키는 실수보다 나쁘다 [@Goodfellow2016]. 그럴 때는 error rate 대신 실수마다 비용을 단 전체 비용을 잴 수 있다 [@Goodfellow2016].
 
-드문 class를 얼마나 찾았는지, 찾았다고 한 것이 얼마나 맞는지를 따로 세는 precision(정밀도)과 recall(재현율)은 [3.7장](03-07-precision-recall-f1.md#2-precision과-recall)에서, 점수를 class로 바꾸는 threshold(임곗값)를 바꾸며 보는 방법은 [3.8장 §2](03-08-thresholds-curves.md#2-threshold를-모두-훑기)에서 본다. test set을 나눌 때 드문 class의 비율을 지키는 법은 [3.4장 §4.2](03-04-data-splits.md#42-stratified-split-class-비율을-맞춘다)에서 보았다.
+찾았다고 한 것이 얼마나 맞는지와 드문 class를 얼마나 찾았는지를 따로 세는 precision(정밀도)과 recall(재현율)은 [3.7장](03-07-precision-recall-f1.md#2-precision과-recall)에서, 점수를 class로 바꾸는 threshold(임곗값)를 바꾸며 보는 방법은 [3.8장 §2](03-08-thresholds-curves.md#2-threshold를-모두-훑기)에서 본다. test set을 나눌 때 드문 class의 비율을 지키는 법은 [3.4장 §4.2](03-04-data-splits.md#42-stratified-split-class-비율을-맞춘다)에서 보았다.
 
 > **주의** accuracy를 보면 먼저 class 비율을 본다. 가장 흔한 class의 비율이 0.99이면 accuracy 0.99는 아무것도 배우지 않은 점수다.
 
@@ -298,11 +300,11 @@ scikit-learn 문서는 supervised learning(지도 학습)의 간단한 sanity ch
 | 간단한 규칙 | [1.1장 §2.1](../part01-big-picture/01-01-ai-ml-dl.md#21-규칙-기반-프로그램)처럼 사람이 짠 몇 줄의 조건문 | machine learning(머신러닝)이 규칙보다 얼마나 나은가 |
 | 이전 모델 | 지금 쓰는 모델이나 발표된 결과 | 바꿀 만한 개선인가 |
 
-scikit-learn 문서의 예는 iris dataset을 불균형한 이진 문제로 바꾼 것이다. SVC는 scikit-learn이 support vector machine, 곧 class 사이의 경계를 찾는 고전 classifier를 구현한 것이다. kernel은 그 경계가 직선인지 곡선인지 같은 모양을 정하는 설정이고, 이 책은 support vector machine을 더 다루지 않는다. linear kernel의 SVC는 accuracy 0.63이고 `most_frequent`는 0.579라 dummy보다 별로 낫지 않았으며, kernel을 rbf로 바꾼 SVC는 0.94였다 [@ScikitLearn2026b]. 0.63만 보았다면 이 모델이 거의 아무것도 배우지 않았다는 것을 놓쳤을 것이다. classifier의 accuracy가 무작위에 너무 가까우면 feature(특징)가 쓸모없거나, hyperparameter(하이퍼파라미터)가 맞지 않거나, class imbalance를 겪는 등 무언가 잘못됐을 가능성이 크다 [@ScikitLearn2026b].
+scikit-learn 문서의 예는 iris dataset을 불균형한 이진 문제로 바꾼 것이다. SVC는 scikit-learn이 support vector machine(서포트 벡터 머신), 곧 class 사이의 경계를 찾는 고전 classifier를 구현한 것이다. kernel(커널)은 그 경계가 직선인지 곡선인지 같은 모양을 정하는 설정이고, 이 책은 support vector machine을 더 다루지 않는다. linear kernel의 SVC는 accuracy 0.63이고 `most_frequent`는 0.579라 dummy보다 별로 낫지 않았으며, kernel을 rbf로 바꾼 SVC는 0.94였다 [@ScikitLearn2026b]. 0.63만 보았다면 이 모델이 거의 아무것도 배우지 않았다는 것을 놓쳤을 것이다. classifier의 accuracy가 무작위에 너무 가까우면 feature(특징)가 쓸모없거나, hyperparameter(하이퍼파라미터)가 맞지 않거나, class imbalance를 겪는 등 무언가 잘못됐을 가능성이 크다 [@ScikitLearn2026b].
 
 ### 7.2 regression과 loss의 baseline
 
-regression의 baseline은 입력을 무시하고 상수 하나를 답하는 모델이다. `DummyRegressor`는 학습 target의 평균이나 median 등 상수 하나를 언제나 답한다 [@ScikitLearn2026b]. R²는 평균만 답하는 baseline과 비교하는 metric이다 [@ScikitLearn2026b].
+regression의 baseline은 입력을 무시하고 상수 하나를 답하는 모델이다. `DummyRegressor`는 학습 target의 평균이나 median 등 상수 하나를 언제나 답한다 [@ScikitLearn2026b]. coefficient of determination(R², 결정 계수)은 평균만 답하는 baseline과 비교하는 metric이다 [@ScikitLearn2026b].
 
 $$R^2 = 1 - \frac{\sum_{i=1}^{m} \big(y^{(i)} - \hat{y}^{(i)}\big)^2}{\sum_{i=1}^{m} \big(y^{(i)} - \bar{y}\big)^2}$$
 
@@ -318,7 +320,7 @@ $\bar{y}$는 정답의 평균이다. 분모는 언제나 $\bar{y}$를 답하는 
 
 test set의 점수는 test 예제마다의 값을 평균한 sample mean(표본 평균)이다([2.3장 §4.5](../part02-math-and-tools/02-03-probability-statistics.md#45-sample-mean-표본으로-expectation-어림하기)). generalization error(일반화 오차)는 흔히 test set 위 error의 sample mean으로 추정하고, test set의 예제 수가 이 추정이 얼마나 정확한지를 정한다 [@Goodfellow2016]. 같은 distribution(분포)에서 test set을 새로 뽑으면 점수도 달라진다는 뜻이다.
 
-흔들림의 크기는 sample mean이 흔들리는 정도인 standard error(표준 오차)로 잰다. 예제 $m$개의 평균이면 standard error는 $\sigma / \sqrt{m}$이었다([2.3장 §4.5](../part02-math-and-tools/02-03-probability-statistics.md#45-sample-mean-표본으로-expectation-어림하기)). 맞히면 1, 틀리면 0인 값은 Bernoulli distribution(베르누이 분포)을 따르고, 확률이 $p$인 Bernoulli 표본 $m$개의 평균은 variance가 $p(1-p)/m$이다 [@Goodfellow2016]. 그래서 accuracy $p$의 standard error는 다음과 같다.
+흔들림의 크기는 sample mean이 흔들리는 정도인 standard error(표준 오차)로 잰다. 예제 $m$개의 평균이면 standard error는 $\sigma / \sqrt{m}$이었다([2.3장 §4.5](../part02-math-and-tools/02-03-probability-statistics.md#45-sample-mean-표본으로-expectation-어림하기)). accuracy의 standard error는 [3.4장 §2](03-04-data-splits.md#2-고르면-점수가-부풀려진다)에서 맞히면 1, 틀리면 0인 값의 Bernoulli distribution(베르누이 분포)의 variance로 구했다. 그 계산을 accuracy $p$, 예제 $m$개로 쓰면 다음 식이 된다 [@Goodfellow2016].
 
 $$\mathrm{SE} = \sqrt{\frac{p(1-p)}{m}}$$
 
@@ -330,7 +332,7 @@ $\hat{\mu}$는 test set에서 잰 평균, 곧 점수다. 손으로 계산해 본
 
 ### 8.2 공식이 없는 metric: bootstrap
 
-accuracy는 공식으로 standard error를 구할 수 있지만, 여러 단계를 거쳐 계산하는 metric은 그런 식이 없을 때가 많다. 이때 bootstrap(부트스트랩)을 쓴다. bootstrap은 frequentist(빈도주의) 방식으로 error bar(오차 막대)를 구하는 한 방법이다 [@Bishop2006]. 데이터 $N$개에서 복원 추출로 $N$개를 뽑아 새 dataset을 만든다 [@Bishop2006]. 어떤 점은 여러 번 뽑히고 어떤 점은 빠진다 [@Bishop2006]. 이것을 $L$번 반복해, 다시 뽑은 dataset 사이에서 추정값이 얼마나 달라지는지로 추정이 통계적으로 얼마나 정확한지 평가한다 [@Bishop2006].
+accuracy는 공식으로 standard error를 구할 수 있지만, 여러 단계를 거쳐 계산하는 metric은 그런 식이 없을 때가 많다. 이때 bootstrap(부트스트랩)을 쓴다. bootstrap은 frequentist(빈도주의) 방식으로 error bar(오차 막대)를 구하는 한 방법이다 [@Bishop2006]. 데이터 $m$개에서 복원 추출로 $m$개를 뽑아 새 dataset을 만든다 [@Bishop2006]. 어떤 점은 여러 번 뽑히고 어떤 점은 빠진다 [@Bishop2006]. 이것을 여러 번 반복해, 다시 뽑은 dataset 사이에서 추정값이 얼마나 달라지는지로 추정이 통계적으로 얼마나 정확한지 평가한다 [@Bishop2006]. Bishop은 데이터 수를 $N$, 반복 횟수를 $L$로 적는다 [@Bishop2006]. 이 책은 3부의 다른 곳과 같이 예제 수를 $m$으로 쓰고, $L$은 loss에 쓰므로 반복 횟수에는 기호를 두지 않는다.
 
 test set에 쓸 때는 test 예제를 복원 추출로 다시 뽑아 metric을 다시 계산한다. Koehn은 machine translation(기계 번역)의 번역 품질 metric인 BLEU처럼 유의성을 해석적으로 구하기 어려운 metric에 bootstrap resampling을 쓴다 [@Koehn2004]. 무한한 문장에서 test set을 새로 뽑는 대신 같은 test 문장에서 복원 추출로 뽑아도 구간 추정이 그만큼 좋다고 가정한다 [@Koehn2004]. 점수를 1000번 다시 계산해 위 25개와 아래 25개를 버리면 95% confidence interval이다 [@Koehn2004].
 
@@ -358,7 +360,7 @@ accuracy 0.904, standard error 0.0093
 bootstrap 95% 구간 0.885 ~ 0.921, standard deviation 0.0093
 ```
 
-`np.percentile`의 2.5와 97.5는 다시 계산한 2000개 점수의 아래 2.5%와 위 2.5%를 자르는 자리다. 두 구간이 거의 같고, bootstrap 점수의 standard deviation(표준편차) 0.0093도 공식의 standard error와 같다. accuracy에서는 공식으로 충분하지만, 같은 코드가 공식이 없는 metric에도 그대로 돈다. 복원 추출로 데이터를 다시 뽑는 생각은 [3.9장 §5.2](03-09-classical-ml.md#52-bagging)의 bagging에서 다시 쓴다.
+`np.percentile`의 2.5와 97.5는 다시 계산한 2000개 점수의 아래 2.5%와 위 2.5%를 자르는 자리다. 두 구간이 거의 같고, bootstrap 점수의 standard deviation(표준편차) 0.0093도 공식의 standard error와 같다. accuracy에서는 공식으로 충분하지만, 같은 코드가 공식이 없는 metric에도 그대로 돈다. 복원 추출로 데이터를 다시 뽑는 생각은 [3.9장 §5.2](03-09-classical-ml.md#52-bagging)의 bagging(배깅)에서 다시 쓴다.
 
 ### 8.3 두 모델의 차이
 
@@ -473,6 +475,6 @@ bootstrap에도 한계가 있다. paired bootstrap은 표본을 population(모�
 
 - [@Goodfellow2016] 11.1절과 11.2절은 metric과 목표값을 먼저 정하고 default baseline을 세우는 설계 절차를, 8.1.2절은 surrogate loss를, 5.4.3절은 standard error와 95% 구간을 다룬다
 - [@Artstein2008] observed agreement, 우연 일치를 빼는 법, Cohen's kappa와 그 밖의 일치 측정, kappa 값을 해석하는 관례를 computational linguistics의 예로 정리한다
-- [@ScikitLearn2026b] User Guide의 「Metrics and scoring」. accuracy·top-k accuracy·Cohen's kappa·MSE·MAE·R²의 정의와 예, dummy estimator로 baseline을 세우는 법을 보인다
+- [@ScikitLearn2026b] User Guide의 「Metrics and scoring」. accuracy·top-k accuracy·Cohen's kappa·MSE·MAE·R²의 정의와 예, dummy 모델로 baseline을 세우는 법을 보인다
 - [@Koehn2004] bootstrap으로 metric의 confidence interval을 잡고, paired bootstrap으로 두 시스템의 차이를 판정하는 방법을 machine translation 실험으로 보인다
 - [@Dror2018] natural language processing(NLP, 자연어 처리)에서 쓰는 통계적 유의성 검정을 정리하고 McNemar's test와 paired bootstrap을 포함한 여러 방법의 가정을 설명한다

@@ -26,9 +26,9 @@ training set은 모델을 학습하는 데 쓰는 dataset(데이터셋)의 부�
 | validation set | hyperparameter, 모델 구조, 어느 checkpoint(체크포인트)를 쓸지 | 고르는 동안 여러 번 | 고르는 데 쓰였으므로 여전히 좋게 나온다. 다만 training set의 점수보다는 덜하다 |
 | test set | 아무것도 정하지 않는다 | 고르기를 마친 뒤 마지막에 | 새 데이터에서 낼 성능의 가장 덜 치우친 어림 |
 
-validation set은 학습된 모델을 처음 평가하는 부분집합이고, 보통 test set으로 평가하기 전에 validation set으로 여러 번 평가한다 [@Google2026]. validation set은 hyperparameter를 「학습」하는 데 쓰이므로 validation set의 error는 새 데이터의 error를 낮게 어림한다 [@Goodfellow2016]. 그래도 보통은 training error보다 덜 낮다 [@Goodfellow2016]. hyperparameter 고르기가 다 끝난 뒤에 test set으로 새 데이터의 error를 어림한다 [@Goodfellow2016]. test set은 학습과 간접적으로만 이어지므로 test loss(손실)는 training loss나 validation loss보다 덜 치우친 지표다 [@Google2026].
+validation set은 학습된 모델을 처음 평가하는 부분집합이고, 보통 test set으로 평가하기 전에 validation set으로 여러 번 평가한다 [@Google2026]. validation set은 hyperparameter를 「학습」하는 데 쓰이므로 validation set의 error는 새 데이터의 error를 낮게 어림한다 [@Goodfellow2016]. 다만 낮게 어림하는 정도는 보통 training error(학습 오차)보다 작다 [@Goodfellow2016]. hyperparameter 고르기가 다 끝난 뒤에 test set으로 새 데이터의 error를 어림한다 [@Goodfellow2016]. test set은 학습과 간접적으로만 이어지므로 test loss(손실)는 training loss나 validation loss보다 덜 치우친 지표다 [@Google2026].
 
-본 적 없는 데이터가 왜 필요한지는 [3.1장 §2.4](03-01-model-loss-optimization.md#24-진짜-목표와-계산할-수-있는-목표)의 risk로 설명된다. 학습이 줄이는 것은 training set의 평균 loss이고, 바라는 것은 앞으로 만날 입력에서의 loss다. 새 입력에서의 error의 expectation(기댓값)을 generalization error(일반화 오차)라 하고, 이 expectation은 시스템이 실제로 만날 것으로 예상하는 입력의 distribution(분포)에 대해 취한다 [@Goodfellow2016]. generalization error는 보통 training set과 따로 모은 test set의 성능으로 어림한다 [@Goodfellow2016]. generalization과 overfitting(과적합)의 원리는 [3.5장](03-05-overfitting-generalization.md)에서 본다.
+본 적 없는 데이터가 왜 필요한지는 [3.1장 §2.4](03-01-model-loss-optimization.md#24-진짜-목표와-계산할-수-있는-목표)의 risk(위험)로 설명된다. 학습이 줄이는 것은 training set의 평균 loss이고, 바라는 것은 앞으로 만날 입력에서의 loss다. 새 입력에서의 error의 expectation(기댓값)을 generalization error(일반화 오차)라 하고, 이 expectation은 시스템이 실제로 만날 것으로 예상하는 입력의 distribution(분포)에 대해 취한다 [@Goodfellow2016]. generalization error는 보통 training set과 따로 모은 test set의 성능으로 어림한다 [@Goodfellow2016]. generalization(일반화)과 overfitting(과적합)의 원리는 [3.5장](03-05-overfitting-generalization.md)에서 본다.
 
 test set의 점수가 실제 입력의 성능을 어림하려면 가정이 하나 필요하다. 각 dataset의 예제가 서로 independent(독립)하고, training set과 test set이 같은 distribution에서 뽑혔다는 [independent and identically distributed(i.i.d., 독립 동일 분포) 가정](../part02-math-and-tools/02-03-probability-statistics.md#5-conditional-probability와-independence)이다 [@Goodfellow2016]. 여기에 더해 그 distribution이 배포 뒤 만날 입력의 distribution이어야 test 점수가 실제 성능을 말한다. generalization error의 expectation을 실제로 만날 입력에 대해 취하기 때문이다. 배포 입력의 distribution이 달라지는 [distribution shift(분포 변화)](../part01-big-picture/01-03-model-lifecycle.md#22-데이터-수집-서비스에서-만날-입력을-닮게)가 생기면 셋을 아무리 잘 나눠도 test set 점수가 실제 성능을 말해 주지 못한다.
 
@@ -104,11 +104,11 @@ holdout data는 학습에 일부러 쓰지 않은(held out) 예제를 통틀어 
 
 가장 기본은 예제를 무작위로 섞은 뒤 비율대로 자르는 것이다. 데이터를 모은 순서에 규칙이 있을 수 있어서(먼저 모은 사진이 한 공장 것만이라든가), 섞지 않고 자르면 두 부분의 distribution이 달라진다. 섞을 때는 [2.5장 §2.4](../part02-math-and-tools/02-05-pytorch-basics.md#24-난수는-seed를-준-생성기로)처럼 seed를 준 생성기를 쓴다. scikit-learn의 ShuffleSplit도 표본을 먼저 섞은 뒤 나누며, `random_state`로 seed를 정하면 같은 split을 다시 만들 수 있다 [@ScikitLearn2026]. 같은 split을 다시 만들 수 있어야 다른 모델과 같은 test set으로 비교할 수 있다.
 
-비율은 관례이고 규칙이 아니다. Goodfellow 등은 흔히 training data의 약 80%를 학습에, 20%를 validation에 쓴다고 예를 든다 [@Goodfellow2016]. Google의 Machine Learning Crash Course 자료는 시험에 쓰는 예제 하나가 학습에 못 쓰는 예제 하나라는 점을 짚고, training set이 보통 더 크지만 각 집합의 비율에 정해진 요건은 없다고 적는다 [@Google2026c]. 정할 것은 비율이 아니라 크기다. test set은 통계적으로 유의한 시험을 할 만큼 커야 하고, 「원 dataset의 15% 이상」 같은 비율 기준이 충분한지는 경우에 따라 다르다 [@Google2026c]. test set이 작으면 평균 test error에 통계적 불확실성이 남아 알고리즘 A가 B보다 낫다고 말하기 어렵다 [@Goodfellow2016]. dataset이 수십만 개 이상이면 이 문제는 심각하지 않다 [@Goodfellow2016]. §2의 계산대로 예제 200개의 accuracy는 standard error가 약 0.035이니, 두 모델의 차이가 0.01이면 test 200개로는 가를 수 없다. 점수 차이를 통계로 비교하는 법은 3.6장에서 본다.
+비율은 관례이고 규칙이 아니다. Goodfellow 등은 흔히 training data의 약 80%를 학습에, 20%를 validation에 쓴다고 예를 든다 [@Goodfellow2016]. Google의 Machine Learning Crash Course 자료는 시험에 쓰는 예제 하나가 학습에 못 쓰는 예제 하나라는 점을 짚고, training set이 보통 더 크지만 각 집합의 비율에 정해진 요건은 없다고 적는다 [@Google2026c]. 정할 것은 비율이 아니라 크기다. test set은 통계적으로 유의한 시험을 할 만큼 커야 하고, 「원 dataset의 15% 이상」 같은 비율 기준이 충분한지는 경우에 따라 다르다 [@Google2026c]. test set이 작으면 평균 test error에 통계적 불확실성이 남아 알고리즘 A가 B보다 낫다고 말하기 어렵다 [@Goodfellow2016]. dataset이 수십만 개 이상이면 이 문제는 심각하지 않다 [@Goodfellow2016]. §2의 계산대로 예제 200개의 accuracy는 standard error가 약 0.035이니, 두 모델의 차이가 0.01이면 test 200개로는 가를 수 없다. 같은 test set에서 잰 두 모델은 각자의 standard error를 따로 보기보다, 예제마다 두 모델의 답을 짝지어 차이를 재야 더 정확하다. 그 방법은 [3.6장 §8.3](03-06-evaluation-design.md#83-두-모델의-차이)에서 본다.
 
 ### 4.2 stratified split: class 비율을 맞춘다
 
-scikit-learn 문서는 split을 fold라는 단위로 말한다. fold는 dataset을 겹치지 않게 나눈 부분 하나이고, §5의 cross-validation은 fold를 하나씩 돌아가며 평가에 쓴다. 드문 class가 있으면 무작위 split이 그 class가 하나도 없는 train이나 validation fold를 만들 수 있고, 그러면 area under the receiver operating characteristic curve(ROC AUC, ROC 곡선 아래 넓이, [3.8장 §4.2](03-08-thresholds-curves.md#42-auc는-맞힌-쌍의-비율이다)) 같은 지표가 정의되지 않는 등의 문제가 생긴다 [@ScikitLearn2026]. 흠집 사진 10장, 정상 사진 90장으로 해 본다. 무작위로 20장을 test로 떼는 것과, class마다 따로 섞어 20%씩 떼는 것을 seed 1000개로 비교한다.
+scikit-learn 문서는 split을 fold라는 단위로 말한다. fold는 dataset을 겹치지 않게 나눈 부분 하나이고, §5의 cross-validation은 fold를 하나씩 돌아가며 평가에 쓴다. 드문 class가 있으면 무작위 split이 그 class가 하나도 없는 train이나 validation fold를 만들 수 있고, 그러면 area under the ROC curve(AUC, 곡선 아래 넓이, [3.8장 §4.2](03-08-thresholds-curves.md#42-auc는-맞힌-쌍의-비율이다)) 같은 지표가 정의되지 않는 등의 문제가 생긴다 [@ScikitLearn2026]. AUC는 positive class(양성 클래스), 곧 찾으려는 쪽 class의 예제 하나와 다른 class의 예제 하나를 무작위로 골랐을 때 모델이 앞의 것에 더 높은 점수를 줄 확률이다 [@Google2026]. fold에 두 class 가운데 하나라도 없으면 이런 쌍을 만들 수 없으니 AUC를 계산할 수 없다. 흠집 사진 10장, 정상 사진 90장으로 해 본다. 무작위로 20장을 test로 떼는 것과, class마다 따로 섞어 20%씩 떼는 것을 seed 1000개로 비교한다.
 
 ```python
 import numpy as np
@@ -147,7 +147,7 @@ stratification에는 대가도 있다. fold를 고르게 만들기 때문에 fol
 
 ### 4.3 group 단위로 나누기
 
-환자마다 여러 표본을 모은 의료 데이터처럼 서로 의존하는 group이 있으면 i.i.d.라는 가정이 깨진다 [@ScikitLearn2026]. 본 적 없는 group으로 일반화하는 성능을 재려면, validation fold의 표본이 모두 training fold에 없는 group에서 와야 한다 [@ScikitLearn2026]. scikit-learn의 GroupKFold는 같은 group이 test와 training 양쪽에 나오지 않게 나눈다 [@ScikitLearn2026]. 그러면 사람마다의 특징을 외울 만큼 유연한 모델이 새 사람에게는 일반화하지 못하는 경우를 찾아낼 수 있다 [@ScikitLearn2026]. 같은 제품을 여러 각도에서 찍은 사진이라면 제품이 group이다. 사진 단위로 섞으면 같은 제품의 다른 각도가 train과 test에 나뉘어, 모델이 제품을 알아보기만 해도 test 점수가 오른다.
+환자마다 여러 표본을 모은 의료 데이터처럼 서로 의존하는 group이 있으면 i.i.d.라는 가정이 깨진다 [@ScikitLearn2026]. 본 적 없는 group에서의 generalization 성능을 재려면, validation fold의 표본이 모두 training fold에 없는 group에서 와야 한다 [@ScikitLearn2026]. scikit-learn의 GroupKFold는 같은 group이 test와 training 양쪽에 나오지 않게 나눈다 [@ScikitLearn2026]. 그러면 사람마다의 특징을 외울 만큼 유연한 모델이 새 사람에게는 generalize하지 못하는 경우를 찾아낼 수 있다 [@ScikitLearn2026]. 같은 제품을 여러 각도에서 찍은 사진이라면 제품이 group이다. 사진 단위로 섞으면 같은 제품의 다른 각도가 train과 test에 나뉘어, 모델이 제품을 알아보기만 해도 test 점수가 오른다.
 
 ### 4.4 시간 순서로 나누기
 
@@ -157,7 +157,7 @@ scikit-learn 문서는 i.i.d.라는 가정이 실제로는 드물게 성립한�
 
 ### 4.5 중복 제거
 
-같은 예제가 두 번 들어 있으면 나눈 뒤 한쪽은 train에, 다른 쪽은 test에 갈 수 있다. Google의 Machine Learning Crash Course 자료는 나눈 뒤 training set 예제의 중복인 validation·test 예제를 지우라고 한다 [@Google2026c]. 공정한 시험은 중복이 아니라 새 예제로만 할 수 있기 때문이다 [@Google2026c]. 같은 자료의 스팸 예는 80%·20%로 나눠 training과 test 모두 precision(정밀도, [3.7장](03-07-precision-recall-f1.md#2-precision과-recall)) 99%가 나왔는데, test 예제의 다수가 training 예제의 중복이었던 경우다 [@Google2026c]. 나누기 전에 같은 스팸의 중복 항목을 지우지 않은 탓이었다 [@Google2026c]. 나누기 전에 지우든 나눈 뒤 평가 집합에서 지우든, 확인할 것은 같다. training set과 평가 집합 사이에 같은 예제가 없어야 한다. 정확히 같지는 않지만 거의 같은 예제는 §6에서 본다.
+같은 예제가 두 번 들어 있으면 나눈 뒤 한쪽은 train에, 다른 쪽은 test에 갈 수 있다. Google의 Machine Learning Crash Course 자료는 나눈 뒤 training set 예제의 중복인 validation·test 예제를 지우라고 한다 [@Google2026c]. 공정한 시험은 중복이 아니라 새 예제로만 할 수 있기 때문이다 [@Google2026c]. 같은 자료의 스팸 예는 80%·20%로 나눠 training과 test 모두 precision(정밀도, 모델이 스팸이라고 예측한 것 가운데 맞은 비율, [3.7장](03-07-precision-recall-f1.md#2-precision과-recall)) 99%가 나왔는데, test 예제의 다수가 training 예제의 중복이었던 경우다 [@Google2026c]. 나누기 전에 같은 스팸의 중복 항목을 지우지 않은 탓이었다 [@Google2026c]. 나누기 전에 지우든 나눈 뒤 평가 집합에서 지우든, 확인할 것은 같다. training set과 평가 집합 사이에 같은 예제가 없어야 한다. 정확히 같지는 않지만 거의 같은 예제는 §6에서 본다.
 
 ### 4.6 언제 무엇을 쓰나
 

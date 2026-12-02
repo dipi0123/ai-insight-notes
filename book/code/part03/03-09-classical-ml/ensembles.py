@@ -42,9 +42,9 @@ def sigmoid(z):
 
 
 class GradientBoosting:
-    """작은 regression tree를 음의 gradient에 하나씩 맞춰 더한다: F_m = F_{m-1} + nu * h_m.
+    """작은 regression tree를 음의 gradient에 하나씩 맞춰 더한다: F_t = F_{t-1} + nu * h_t.
 
-    loss="squared"이면 L = (y - F)^2 / 2라 음의 gradient가 잔차 y - F다.
+    loss="squared"이면 L = (y - F)^2 / 2라 음의 gradient가 y - F다(3.2장의 residual F - y와 부호가 반대).
     loss="log"이면 binary log-loss이고 p = sigmoid(F), 음의 gradient가 y - p다.
     leaf 값은 그 leaf에 든 음의 gradient의 평균이다.
     """
@@ -85,7 +85,7 @@ if __name__ == "__main__":
     print("F0", gb.F0)
     for k in range(3):
         F = gb.decision_function(X, n_trees=k)
-        print(f"stump {k}개: F = {np.round(F, 4)}, 잔차 = {np.round(y - F, 4)}, MSE = {np.mean((y - F) ** 2):.4f}")
+        print(f"stump {k}개: F = {np.round(F, 4)}, y - F = {np.round(y - F, 4)}, MSE = {np.mean((y - F) ** 2):.4f}")
     for k, t in enumerate(gb.trees, 1):
         print(f"stump {k}: x <= {t.threshold[0]}이면 {t.value[t.left[0]][0]:.4f}, 아니면 {t.value[t.right[0]][0]:.4f}")
 

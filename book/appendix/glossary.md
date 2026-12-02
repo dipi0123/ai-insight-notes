@@ -12,6 +12,7 @@
 
 | 표기 | 풀이·다른 이름 | 한국어 | 분류 | 한 줄 정의 | 본 장 |
 |---|---|---|---|---|---|
+| 0-1 loss | — | 0-1 손실 | 수학 | 맞히면 0, 틀리면 1을 주는 loss. expectation이 error rate이고, 직접 최소화하기 어려워 classification은 대신 다루기 쉬운 loss를 줄인다 | [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
 | accelerator | — | 가속기 | 시스템 | neural network의 계산처럼 특정 종류의 계산을 범용 CPU보다 빠르게 하도록 쓰는 하드웨어. 예: GPU, TPU | [1.6](../part01-big-picture/01-06-industry-stack.md) |
 | accuracy | — | 정확도 | 평가 | 전체 예측 가운데 맞힌 예측의 비율 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md), [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
 | action | — | 행동 | 학습신호 | reinforcement learning에서 모델이 내놓는 행동. language model에서는 생성한 답이 action이다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.1 |
@@ -36,7 +37,8 @@
 | base model | — | 베이스 모델 | 규모·활용 | pre-training만 하고 지시를 따르도록 더 학습하지 않은 language model을 흔히 부르는 이름 | [1.2](../part01-big-picture/01-02-naming-axes.md), 9.3 |
 | baseline | — | 기준선 | 평가 | 다른 모델이 얼마나 잘하는지 비교하는 기준점으로 쓰는 모델. 예: 가장 흔한 class만 답하는 모델, 간단한 규칙, 이전 모델 | [3.6](../part03-ml-basics/03-06-evaluation-design.md), 12.2 |
 | basis function | — | 기저 함수 | 수학 | 입력에 씌우는 고정된 함수. 그 값들에 weight를 곱해 더한 모델은 basis function이 nonlinear여도 weight에 대해 linear다. 예: polynomial의 xʲ, Gaussian basis function | [3.5](../part03-ml-basics/03-05-overfitting-generalization.md) |
-| batch | — | 배치 | 학습과정 | 한 번에 함께 계산하려고 묶은 입력들. tensor에서는 맨 앞 axis로 둔다 | 4.1 |
+| batch | — | 배치 | 학습과정 | 한 번에 함께 계산하려고 묶은 입력들. tensor에서는 맨 앞 axis로 둔다 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md), 4.1 |
+| benchmark | — | 벤치마크 | 평가 | 여러 모델을 같은 데이터와 지표로 비교하도록 공개한 평가 세트. 오래 반복해 쓰면 그 test set에서도 평가가 낙관적이 된다 | [3.4](../part03-ml-basics/03-04-data-splits.md), 12.1 |
 | Bernoulli distribution | — | 베르누이 분포 | 수학 | 0 또는 1을 갖는 random variable의 distribution. 1이 나올 확률 하나로 정해진다. 두 class 분류의 출력이 이것이다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | bfloat16 | Brain floating point | — | 시스템 | 부호·지수·가수 비트가 1-8-7인 16비트 부동소수점 dtype. 같은 16비트인 float16(1-5-10)과 비트 나눔이 다르다 | [2.5](../part02-math-and-tools/02-05-pytorch-basics.md), 4.8 |
 | bias | — | 편향 | 구조 | layer에서 입력에 weight를 곱한 결과에 더하는, 학습으로 정해지는 숫자. 통계에서 말하는 bias([3.5](../part03-ml-basics/03-05-overfitting-generalization.md#41-estimator의-bias와-variance))는 다른 개념 | 4.2 |
@@ -57,7 +59,7 @@
 | channel | — | 채널 | 데이터 | 이미지 tensor에서 픽셀마다 따로 담는 값 한 종류, 또는 그 값들을 모은 (H, W) 배열 하나. 컬러 이미지는 red·green·blue 세 channel을 가진다 | [2.1](../part02-math-and-tools/02-01-vectors-matrices-tensors.md) |
 | checkpoint | — | 체크포인트 | 시스템 | 학습 중간이나 끝에 모델의 parameter 값을 저장한 것 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), 4.10 |
 | class | — | 클래스 | 과제 | 모델이 구별하는 부류 하나. 예: cat, dog | [1.2](../part01-big-picture/01-02-naming-axes.md) |
-| class imbalance | — | 클래스 불균형 | 데이터 | classification dataset에서 class마다 예제 수가 크게 다른 것. 가장 흔한 class만 답해도 accuracy가 높게 나온다 | [3.6](../part03-ml-basics/03-06-evaluation-design.md), [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
+| class imbalance | — | 클래스 불균형 | 데이터 | classification dataset에서 class마다 예제 수가 크게 다른 것. 가장 흔한 class만 답해도 accuracy가 높게 나온다 | [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
 | classification | — | 분류 | 과제 | 입력이 정해진 class 가운데 어디에 속하는지 정하는 task | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md) |
 | classifier | — | 분류기 | 과제 | classification task를 푸는 모델 | [1.2](../part01-big-picture/01-02-naming-axes.md), 6.2 |
 | closed-form solution | — | 닫힌 형태의 해 | 수학 | 반복 계산 없이 식을 풀어 바로 얻는 답 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md) |
@@ -79,7 +81,7 @@
 | continual pre-training | — | 추가 사전학습 | 학습과정 | pre-trained model을 특정 분야 데이터로 pre-training과 같은 방식으로 더 학습하는 것 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 8.5 |
 | continuous random variable | — | 연속 확률 변수 | 수학 | 실수값을 갖는 random variable | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | contrastive learning | — | 대조 학습 | 학습신호 | 맞는 짝과 틀린 짝을 가려내도록 배우는 학습. 예: 어느 설명 글이 어느 사진의 것인지 맞히기 | [1.2](../part01-big-picture/01-02-naming-axes.md), 8.3, 11.1 |
-| convergence | — | 수렴 | 학습과정 | 반복을 더해도 loss가 거의 또는 전혀 바뀌지 않는 상태 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md) |
+| convergence | — | 수렴 | 학습과정 | 반복을 더해도 parameter(또는 loss)가 더 바뀌지 않는 상태. loss만 보면 parameter가 아직 움직이는 중에도 수렴한 것처럼 보일 수 있다 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md) |
 | convex function | — | 볼록 함수 | 수학 | 그래프 위 두 점을 잇는 선분이 그 두 점 사이에서 언제나 그래프보다 아래로 내려가지 않는 함수. local minimum이 모두 global minimum이다 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md) |
 | cosine similarity | — | 코사인 유사도 | 수학 | 두 vector의 dot product를 두 norm의 곱으로 나눈 값. 길이와 상관없이 방향이 같은 정도를 −1에서 1 사이로 잰다 | [2.1](../part02-math-and-tools/02-01-vectors-matrices-tensors.md) |
 | covariance | — | 공분산 | 수학 | 두 random variable이 각자의 expectation에서 함께 벗어나는 정도 E[(X − E[X])(Y − E[Y])]. 자기 자신과의 covariance는 variance다 | [3.9](../part03-ml-basics/03-09-classical-ml.md) |
@@ -87,6 +89,7 @@
 | cross-validation | — | 교차 검증 | 평가 | 데이터를 겹치지 않는 k개 fold로 나눠, fold 하나로 평가하고 나머지로 학습하기를 fold마다 해서 점수의 평균과 standard deviation을 내는 방법(k-fold cross-validation). 데이터가 적을 때 validation set 대신 쓰며, 마지막 test set은 따로 남긴다 | [3.4](../part03-ml-basics/03-04-data-splits.md) |
 | CUDA | — | — | 시스템 | NVIDIA GPU에서 돌 코드를 쓰게 하는 NVIDIA의 기술. PyTorch는 NVIDIA GPU를 device cuda로 부른다 | [1.6](../part01-big-picture/01-06-industry-stack.md), [2.5](../part02-math-and-tools/02-05-pytorch-basics.md) |
 | curriculum learning | — | 커리큘럼 학습 | 학습과정 | 쉬운 데이터부터 어려운 데이터 순으로 배우게 짜는 방식 | [1.4](../part01-big-picture/01-04-training-methods-map.md) |
+| data augmentation | — | 데이터 증강 | 데이터 | 입력을 조금 바꾼 사본을 학습 데이터에 더하는 기법 | 4.6, 6.1 |
 | data cleaning | — | 데이터 정제 | 데이터 | 모은 데이터에서 부정확하거나 지저분한 기록을 걸러 내는 일 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), 8.4 |
 | data leakage | — | 데이터 누수 | 데이터 | 예측할 때는 쓸 수 없는 정보(평가 데이터의 통계, 미래의 정보, 정답의 대리 등)가 모델을 만드는 데 들어가 평가 점수가 부풀려지는 것. feature가 정답의 대리인 경우를 target leakage(label leakage)라 한다 | [3.4](../part03-ml-basics/03-04-data-splits.md) |
 | data-generating distribution | — | 데이터 생성 분포 | 데이터 | 학습·평가 예제를 모두 만들어 낸다고 가정하는 공통의 probability distribution | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
@@ -102,11 +105,13 @@
 | deep learning | — | 딥러닝 | 분야 | 여러 layer를 쌓은 neural network로 feature까지 데이터에서 배우는 machine learning의 한 갈래 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md) |
 | deep learning framework | — | 딥러닝 프레임워크 | 시스템 | 숫자 배열 계산, 미분의 자동 계산, 여러 종류의 칩에서의 실행을 맡아 모델 코드가 칩에 덜 묶이게 하는 라이브러리. 예: PyTorch, JAX, TensorFlow | [1.6](../part01-big-picture/01-06-industry-stack.md), [2.5](../part02-math-and-tools/02-05-pytorch-basics.md) |
 | demonstration | — | 시범 답 | 데이터 | 사람이 직접 써서 보여 주는 바람직한 답. SFT의 학습 데이터가 된다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.3 |
+| density estimation | — | 밀도 추정 | 과제 | 데이터의 distribution 자체를 배우는 일. 배운 함수 p_model(x)를 x가 연속이면 probability density function, 이산이면 probability mass function으로 읽는다 | [3.3](../part03-ml-basics/03-03-learning-signals.md) |
 | derivative | — | 도함수 | 수학 | 입력이 하나인 함수에서 입력을 조금 바꿀 때 출력이 변하는 배율. 그래프에서는 그 점의 접선의 기울기다 | [2.2](../part02-math-and-tools/02-02-derivatives-gradients.md) |
 | detection model | — | 검출 모델 | 과제 | 사진 속 물체마다 위치와 종류를 출력하는 모델 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 6.5 |
 | detector | — | 검출기 | 과제 | object detection task를 푸는 모델 | [1.2](../part01-big-picture/01-02-naming-axes.md), 6.5 |
 | device | — | 장치 | 시스템 | PyTorch에서 tensor가 놓여 계산되는 장치. 예: cpu, cuda, mps. 함께 계산하는 tensor는 같은 device에 있어야 한다(CPU의 scalar tensor만 예외) | [2.5](../part02-math-and-tools/02-05-pytorch-basics.md) |
 | diffusion model | — | 확산 모델 | 방식 | 데이터에 noise를 더해 가는 과정을 거꾸로 되돌리도록 배워, noise에서 시작해 데이터를 만드는 generative model | [1.2](../part01-big-picture/01-02-naming-axes.md), 11.5 |
+| dimensionality reduction | — | 차원 축소 | 과제 | 입력에 관한 정보를 될 수 있는 한 많이 담은 채 더 적은 수의 숫자로 압축하는 일. 대표 알고리즘이 PCA다 | [3.3](../part03-ml-basics/03-03-learning-signals.md) |
 | directional derivative | — | 방향 도함수 | 수학 | 길이가 1인 vector 방향으로 움직일 때 함수의 기울기. 그 vector와 gradient의 dot product와 같다 | [2.2](../part02-math-and-tools/02-02-derivatives-gradients.md) |
 | discrete random variable | — | 이산 확률 변수 | 수학 | 가질 수 있는 값의 수가 유한하거나 셀 수 있는 random variable. 값은 정수가 아니라 이름 붙은 상태여도 된다. 예: 주사위 눈, class | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | distillation | knowledge distillation | 증류 | 학습과정 | 큰 teacher 모델의 출력을 작은 student 모델이 따라 하게 해서 배우는 방법 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.6 |
@@ -145,7 +150,7 @@
 | false positive rate | FPR, fall-out | 거짓 양성률 | 평가 | 실제 negative 가운데 positive로 잘못 예측한 비율 FP/(FP + TN). 1 − specificity와 같고, ROC curve의 가로축이다 | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md), [3.8](../part03-ml-basics/03-08-thresholds-curves.md) |
 | feature | — | 특징 | 데이터 | 모델이 판단에 쓰는, 입력에서 뽑은 정보 조각. 고전 machine learning에서는 사람이 고르고 deep learning에서는 학습이 만든다 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md) |
 | feature engineering | — | 특징 공학 | 학습과정 | 모델에 넣을 feature를 사람이 뽑고 고르는 일. deep learning에서는 학습이 대신한다 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), [3.9](../part03-ml-basics/03-09-classical-ml.md) |
-| FedAvg | federated averaging, FederatedAveraging | — | 학습과정 | federated learning에서 client마다 자기 데이터로 local update를 여러 번 한 뒤, server가 client들의 weight를 예제 수 비율 n_k/n으로 weighted average하기를 round마다 되풀이하는 방법 | [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
+| FedAvg | federated averaging, FederatedAveraging | — | 학습과정 | federated learning에서 client마다 자기 데이터로 local update를 여러 번 한 뒤, server가 client들의 weight를 예제 수 비율 n_k/n으로 weighted average하기를 round마다 반복하는 방법 | [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
 | federated learning | — | 연합 학습 | 학습과정 | 데이터를 한곳에 모으지 않고 여러 기기에서 학습한 결과만 모으는 방식 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
 | few-shot | — | — | 규모·활용 | task 설명과 함께 예시 몇 개를 입력 글에 넣어, 추가 학습 없이 task를 풀게 하는 것 | [1.5](../part01-big-picture/01-05-landmark-models.md) |
 | fine-tuning | — | 파인튜닝 | 학습과정 | pre-trained model을 특정 task나 형식에 맞춰 더 학습하는 것. 이 책은 label 데이터로 하는 supervised 추가 학습이라는 좁은 뜻으로 쓴다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.1 |
@@ -160,10 +165,11 @@
 | generalization error | test error | 일반화 오차 | 평가 | 새 입력에서의 error의 expectation. 보통 training set과 따로 모은 test set의 error로 어림한다. 일부 문헌은 training error와 test error의 차이를 이렇게 부른다 | [3.5](../part03-ml-basics/03-05-overfitting-generalization.md) |
 | generative model | — | 생성 모델 | 방식 | 글이나 이미지 같은 데이터를 새로 만들어 내는 모델 | [1.2](../part01-big-picture/01-02-naming-axes.md), 11.4 |
 | Gini impurity | Gini index | 지니 불순도 | 수학 | node의 class 비율 p_k로 계산하는 impurity Σ p_k(1 − p_k) = 1 − Σ p_k². class가 둘이면 반반일 때 0.5로 가장 크다 | [3.9](../part03-ml-basics/03-09-classical-ml.md) |
+| global minimum | — | 전역 최솟값 | 수학 | 전체에서 함수 값이 가장 낮은 점 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md) |
 | GPU | graphics processing unit | 그래픽 처리 장치 | 시스템 | 원래 그래픽용으로 개발된, 많은 계산을 나란히 하는 칩. deep learning의 학습과 inference에 널리 쓴다 | [1.6](../part01-big-picture/01-06-industry-stack.md), [2.6](../part02-math-and-tools/02-06-dev-environment.md) |
 | GPU memory | — | GPU 메모리 | 시스템 | GPU에 달린 메모리. 학습할 때는 weight, gradient, optimizer 상태, activation이 모두 여기에 들어가야 한다 | [2.6](../part02-math-and-tools/02-06-dev-environment.md), 4.8 |
 | gradient | — | 기울기 | 수학 | 입력이 여럿이고 출력이 scalar인 함수에서 partial derivative를 모두 모은 vector. 함수가 가장 빨리 커지는 방향을 가리키고, parameter와 shape가 같다 | [2.2](../part02-math-and-tools/02-02-derivatives-gradients.md) |
-| gradient boosting | gradient tree boosting, GBDT | 그레이디언트 부스팅 | 학습과정 | 각 단계에서 loss의 예측에 대한 음의 gradient(squared loss에서는 residual)에 작은 regression tree를 맞춰 더하는 boosting | [3.9](../part03-ml-basics/03-09-classical-ml.md) |
+| gradient boosting | gradient tree boosting, gradient boosting machine(GBM), gradient boosted regression tree(GBRT) | 그레이디언트 부스팅 | 학습과정 | 각 단계에서 loss의 예측에 대한 음의 gradient(squared loss에서는 residual)에 작은 regression tree를 맞춰 더하는 boosting | [3.9](../part03-ml-basics/03-09-classical-ml.md) |
 | gradient descent | steepest descent | 경사 하강법 | 학습과정 | gradient의 반대 방향으로 parameter를 조금씩 옮겨 loss를 줄이는 방법 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md), [3.2](../part03-ml-basics/03-02-build-linear-regression.md) |
 | ground truth | — | — | 데이터 | 실제로 일어난 일, 곧 모델을 평가할 때 기준으로 삼는 현실. dataset에서는 보통 사람이 붙인 label이 그 자리에 놓이고, 언제나 완전히 참은 아니다 | [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
 | hard parameter sharing | — | — | 구조 | multi-task learning에서 hidden layer를 모든 task가 공유하고 task마다 output layer(head)를 따로 두는 방식. task마다 모델을 두고 parameter끼리 가깝게 regularize하는 soft parameter sharing과 구분한다 | [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
@@ -203,14 +209,16 @@
 | latent diffusion | — | 잠재 확산 | 방식 | 이미지의 픽셀이 아니라 autoencoder로 압축한 공간(latent 공간)에서 diffusion을 하는 방식. Stable Diffusion이 쓴다 | [1.5](../part01-big-picture/01-05-landmark-models.md), 11.5 |
 | layer | — | 층 | 구조 | neural network를 이루는 계산 단위 하나. 입력을 변환한 결과를 다음 layer로 넘긴다 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), [1.2](../part01-big-picture/01-02-naming-axes.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), 4.2 |
 | learning curve | — | 학습 곡선 | 평가 | 학습이 진행되는 동안(반복이나 epoch에 따라) loss나 평가 지표를 그린 곡선 | [3.5](../part03-ml-basics/03-05-overfitting-generalization.md), 4.9 |
-| learning rate | — | 학습률 | 학습과정 | gradient descent에서 parameter를 한 번에 얼마나 움직일지 정하는 양수 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md), 4.5 |
+| learning rate | — | 학습률 | 학습과정 | gradient descent에서 parameter를 한 번에 얼마나 움직일지 정하는 양수 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md), [3.2](../part03-ml-basics/03-02-build-linear-regression.md), 4.5 |
 | learning to rank | — | 순위 학습 | 과제 | 여러 항목의 순서를 맞히도록 배우는 학습. 검색 결과 정렬에 쓴다 | [1.4](../part01-big-picture/01-04-training-methods-map.md) |
 | least squares | — | 최소 제곱법 | 수학 | 예측과 정답의 차이(residual)를 제곱해 더한 값을 가장 작게 하는 parameter를 찾는 문제, 또는 그 방법 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md) |
 | likelihood | — | 가능도 | 수학 | 관측한 데이터를 고정하고, 모델이 그 데이터에 준 확률을 parameter의 함수로 본 것 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | linear combination | — | 선형 결합 | 수학 | vector 여러 개에 각각 scalar를 곱해 더한 것 | [2.1](../part02-math-and-tools/02-01-vectors-matrices-tensors.md) |
+| linear model | — | 선형 모델 | 구조 | 출력이 parameter(weight)에 대해 linear인 모델. 입력에 nonlinear basis function을 씌워도 weight에 대해 linear면 linear model이다 | [3.5](../part03-ml-basics/03-05-overfitting-generalization.md) |
 | linear regression | — | 선형 회귀 | 구조 | 입력 feature에 weight를 곱해 더하고 bias를 더한 값 wᵀx + b로 실수를 예측하는 모델 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md), [3.9](../part03-ml-basics/03-09-classical-ml.md) |
 | linearly independent | — | 선형 독립 | 수학 | vector 집합에서 어느 vector도 나머지 vector의 linear combination이 아닌 성질 | [2.1](../part02-math-and-tools/02-01-vectors-matrices-tensors.md) |
 | LLM | large language model | 대규모 언어 모델 | 규모·활용 | parameter가 아주 많은 language model. 몇 개부터 large인지 정한 공식 기준은 없다 | [1.2](../part01-big-picture/01-02-naming-axes.md), 7.2 |
+| local minimum | — | 지역 최솟값 | 수학 | 가까운 주변의 모든 점보다 함수 값이 낮은 점. convex function이 아니면 global minimum이 아닐 수 있다 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md) |
 | log-likelihood | — | 로그 가능도 | 수학 | likelihood의 log. 서로 독립인 예제들의 확률의 곱이 log 확률의 합이 된다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | logistic regression | — | 로지스틱 회귀 | 구조 | feature에 weight를 곱해 더한 값으로 두 부류 중 한쪽일 확률을 계산하는 고전 machine learning 모델 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), [3.9](../part03-ml-basics/03-09-classical-ml.md) |
 | logit | — | 로짓 | 수학 | softmax에 넣기 전 모델이 class마다 낸 점수, 또는 이진 분류에서 sigmoid에 넣기 전의 점수 하나. 정규화하지 않은 실수다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
@@ -238,7 +246,7 @@
 | multi-class classification | — | 다중 클래스 분류 | 과제 | class가 셋 이상이고 예제마다 그중 하나를 정하는 classification | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
 | multi-label classification | — | 다중 라벨 분류 | 과제 | 예제 하나에 class를 여러 개 붙일 수 있는 classification | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
 | multi-task learning | — | 다중 과제 학습 | 학습과정 | 여러 task를 한 모델로 함께 배우는 방식 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
-| multilayer perceptron | MLP | 다층 퍼셉트론 | 구조 | neuron으로 된 layer를 여러 겹 쌓아 앞 layer의 출력을 다음 layer의 입력으로 넘기는 기본 neural network 구조 | [3.9](../part03-ml-basics/03-09-classical-ml.md), 4.2 |
+| multilayer perceptron | MLP | 다층 퍼셉트론 | 구조 | neuron으로 된 layer를 여러 겹 쌓아 앞 layer의 출력을 다음 layer의 입력으로 넘기는 기본 neural network 구조 | 4.2 |
 | multimodal | — | 멀티모달 | 분야 | 둘 이상의 modality를 함께 다루는 것 | [1.2](../part01-big-picture/01-02-naming-axes.md), 11.2 |
 | nat | — | — | 수학 | 자연로그로 잰 정보량의 단위. 확률 1/e인 사건의 정보량이 1 nat이다 | [2.4](../part02-math-and-tools/02-04-information-theory.md) |
 | natural language processing | NLP | 자연어 처리 | 분야 | 사람의 언어로 쓴 글을 다루는 AI 분야 | [1.2](../part01-big-picture/01-02-naming-axes.md) |
@@ -291,6 +299,7 @@
 | preference pair | — | 선호 쌍 | 데이터 | 같은 입력에 대한 두 답과, 그중 어느 쪽이 나은지의 판단을 묶은 데이터 한 건 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.4 |
 | preference-based reinforcement learning | PbRL | 선호 기반 강화 학습 | 학습신호 | 숫자 reward 대신 두 결과의 비교(preference)를 신호로 받아 reinforcement learning 문제를 푸는 방법들. RLHF가 여기에 든다 | [1.4](../part01-big-picture/01-04-training-methods-map.md) |
 | pretext task | — | — | 학습신호 | self-supervised learning에서 label 없는 데이터로 정답을 자동으로 만들 수 있게 고른 학습 task. 그 자체보다 그 학습으로 얻는 representation이 목적이다. 예: 다음 token 맞히기, 가린 token 맞히기 | [3.3](../part03-ml-basics/03-03-learning-signals.md) |
+| principal component analysis | PCA | 주성분 분석 | 구조 | 원래 입력보다 낮은 차원의 표현을 배우는 unsupervised learning 알고리즘. dimensionality reduction의 대표 알고리즘이다 | [3.3](../part03-ml-basics/03-03-learning-signals.md) |
 | probability density function | PDF | 확률 밀도 함수 | 수학 | continuous random variable의 distribution을 나타내는 함수. 값은 0 이상이고 전체 적분이 1이며, 1보다 클 수 있다. 구간에 들 확률은 그 구간의 넓이다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | probability distribution | — | 확률 분포 | 수학 | 가능한 값마다 확률(continuous random variable이면 밀도)을 매긴 것. 확률을 모두 더하거나 밀도를 적분하면 1이다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | probability mass function | PMF | 확률 질량 함수 | 수학 | discrete random variable의 값마다 확률을 주는 함수. 값은 0과 1 사이이고 모두 더하면 1이다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
@@ -304,21 +313,23 @@
 | recall | sensitivity, true positive rate(TPR) | 재현율 | 평가 | classification metric. 실제 positive 가운데 positive로 찾은 비율 TP/(TP + FN) | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
 | regression | — | 회귀 | 과제 | 입력이 주어질 때 실수 값 하나를 예측하는 task | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md) |
 | regularization | — | 규제 | 학습과정 | training error가 아니라 generalization error를 줄이려는 의도로 학습 알고리즘에 가하는 수정. 예: weight decay, early stopping | [3.5](../part03-ml-basics/03-05-overfitting-generalization.md), 4.6 |
-| reinforcement learning | RL | 강화 학습 | 학습신호 | 정답 대신 고른 action의 결과에 대한 reward를 받아, reward가 커지도록 policy를 고치는 학습. 이름이 이 신호와 함께, action이 스스로 학습 데이터를 만드는 배우는 방식까지 가리킨다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.1 |
+| reinforcement learning | RL | 강화 학습 | 학습신호 | 정답 대신 고른 action의 결과에 대한 reward를 받아, reward가 커지도록 policy를 고치는 학습. 이름이 이 신호와 함께, action이 스스로 학습 데이터를 만드는 배우는 방식까지 가리킨다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [3.3](../part03-ml-basics/03-03-learning-signals.md), 10.1 |
 | reliability diagram | — | — | 평가 | 예측을 confidence 구간으로 나눠 구간마다 실제 accuracy를 그린 그림. 완전히 calibration된 모델이면 대각선이 된다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | replay | — | — | 학습과정 | continual learning에서 새 task를 배울 때 저장해 둔(또는 생성 모델로 만든) 옛 task의 sample을 섞어 다시 학습해 forgetting을 줄이는 방법 | [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
 | representation | — | 표현 | 구조 | 모델 안에서 입력을 나타내는 숫자 배열. 학습이 잘 되면 비슷한 입력은 비슷한 representation을 갖는다 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), 8.1 |
 | representation learning | — | 표현 학습 | 분야 | feature를 사람이 고르지 않고 데이터에서 배우게 하는 machine learning | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), 8.1 |
-| residual | — | 잔차 | 수학 | 예측과 정답의 차이. least squares는 그 제곱합을 가장 작게 한다 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md) |
+| residual | — | 잔차 | 수학 | 예측과 정답의 차이. 이 책은 예측 − 정답으로 쓴다(정답 − 예측으로 쓰는 문헌도 있다). least squares는 그 제곱합을 가장 작게 한다 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md) |
 | residual connection | shortcut connection(원 논문의 이름) | 잔차 연결 | 구조 | layer 몇 개를 건너뛰어, 그 layer들의 입력을 출력에 그대로 더하는 연결. ResNet이 내놓았다 | [1.5](../part01-big-picture/01-05-landmark-models.md), 5.2 |
 | retraining | — | 재학습 | 학습과정 | 새로 모은 데이터를 더해 모델을 다시 학습하는 것. 배포 뒤 성능이 떨어지면 한다 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), 13.6 |
 | revision | — | — | 시스템 | Hugging Face Hub 저장소의 한 버전을 가리키는 branch·tag·commit hash. 전체 길이의 commit hash로 고정하면 저장소가 바뀌어도 같은 파일을 받는다 | [2.6](../part02-math-and-tools/02-06-dev-environment.md) |
 | reward | — | 보상 | 학습신호 | reinforcement learning에서 action의 결과에 매기는 점수 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.1 |
 | reward model | — | 보상 모델 | 학습과정 | 답이 얼마나 좋은지 점수를 매기도록 학습한 모델. RLHF에서 preference 데이터로 학습해 reward를 만든다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.4 |
+| risk | — | 위험 | 수학 | data-generating distribution에 대한 loss의 expectation. 학습이 정말 줄이고 싶은 값이고, 학습 데이터의 평균 loss는 그 어림이다 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md) |
 | RLHF | reinforcement learning from human feedback | — | 학습과정 | 사람의 preference 비교로 reward model을 학습하고, 그 점수를 reward로 reinforcement learning하는 방법 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.4 |
 | RNN | recurrent neural network | 순환 신경망 | 구조 | 순서가 있는 데이터를 한 칸씩 읽으며 앞에서 읽은 내용을 다음 칸으로 넘기는 neural network | [1.2](../part01-big-picture/01-02-naming-axes.md), 5.3 |
 | ROC curve | receiver operating characteristic curve | ROC 곡선 | 평가 | threshold를 바꿔 가며 가로축에 false positive rate, 세로축에 true positive rate(recall)를 찍은 곡선. 무작위 classifier는 대각선 위에 놓인다 | [3.8](../part03-ml-basics/03-08-thresholds-curves.md) |
 | root mean squared error | RMSE | 평균 제곱근 오차 | 평가 | MSE의 제곱근. regression의 오차 크기를 정답과 같은 단위로 나타낸다 | [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
+| R² | coefficient of determination | 결정 계수 | 평가 | 1에서 (모델의 제곱 오차 합 ÷ 정답의 평균만 답하는 baseline의 제곱 오차 합)을 뺀 regression metric. 최고 1.0, 평균만 답하면 0.0이고 음수일 수 있다 | [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
 | safetensors | — | — | 시스템 | tensor 이름·dtype·shape를 담은 JSON header와 숫자 바이트만으로 된 weight 파일 형식. pickle과 달리 불러올 때 코드를 실행하지 않는다 | [2.6](../part02-math-and-tools/02-06-dev-environment.md) |
 | sample mean | — | 표본 평균 | 수학 | distribution에서 뽑은 표본 값들의 평균. expectation을 어림하는 데 쓰고, 표본이 많을수록 expectation에 가까워진다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | sampling | — | 샘플링 | 수학 | probability distribution에서 값을 뽑는 일 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
@@ -327,7 +338,7 @@
 | segmentation | — | 분할 | 과제 | 사진의 픽셀마다 class를 매겨 물체의 모양까지 찾는 task를 통틀어 부르는 말 | [1.2](../part01-big-picture/01-02-naming-axes.md), 6.7 |
 | self-information | — | 자기 정보량 | 수학 | 사건 하나가 일어났을 때 얻는 정보량 −log P(x). 확률이 작을수록 크고, 확률 1인 사건은 0이다. independent한 사건의 정보량은 더해진다 | [2.4](../part02-math-and-tools/02-04-information-theory.md) |
 | self-supervised learning | — | 자기지도 학습 | 학습신호 | label 없는 데이터에서 정답 노릇을 할 것을 만들어 supervised learning처럼 배우는 학습. 예: 다음 단어 맞히기, 가린 부분 맞히기 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [3.3](../part03-ml-basics/03-03-learning-signals.md) |
-| self-training | self-learning | 자기 학습 | 학습과정 | label 데이터로 학습한 모델이 label 없는 데이터에 내린 예측 가운데 확신하는 것을 pseudo-label로 더해 다시 학습하기를 되풀이하는 semi-supervised learning 방법 | [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
+| self-training | self-learning | 자기 학습 | 학습과정 | label 데이터로 학습한 모델이 label 없는 데이터에 내린 예측 가운데 확신하는 것을 pseudo-label로 더해 다시 학습하기를 반복하는 semi-supervised learning 방법 | [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
 | semantic segmentation | — | 의미론적 분할 | 과제 | 픽셀마다 class를 매기는 task. 같은 class의 물체끼리는 구별하지 않는다 | [1.2](../part01-big-picture/01-02-naming-axes.md), 6.7 |
 | semi-supervised learning | — | 준지도 학습 | 학습신호 | label이 있는 일부 데이터와 label이 없는 데이터를 함께 쓰는 학습 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
 | serving | — | 서빙 | 시스템 | 학습한 모델이 online inference나 offline inference로 예측을 내놓을 수 있게 만드는 일 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), 13.2 |
@@ -343,6 +354,7 @@
 | standard deviation | — | 표준편차 | 수학 | variance의 제곱근. 값과 같은 단위로 퍼진 정도를 나타낸다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | standard error | — | 표준 오차 | 수학 | sample mean 같은 추정값이 표본에 따라 흔들리는 정도. 서로 독립인 표본 m개의 평균이면 σ/√m이다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | standardization | Z-score normalization | 표준화 | 데이터 | 데이터에서 평균을 빼고 standard deviation으로 나눠 평균 0, standard deviation 1로 맞추는 일. normalization의 한 방법이다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md), [3.2](../part03-ml-basics/03-02-build-linear-regression.md), 4.6 |
+| stochastic gradient descent | SGD | 확률적 경사 하강법 | 학습과정 | 데이터 일부로 구한 gradient로 parameter를 고치는 gradient descent | 4.5 |
 | stratified split | — | 층화 분할 | 데이터 | class마다 따로 나눠, 나눈 각 부분의 class 비율이 전체와 거의 같게 하는 split 방법. 드문 class가 한쪽에 하나도 없는 일을 막는다 | [3.4](../part03-ml-basics/03-04-data-splits.md) |
 | student | student model | 학생 | 학습과정 | distillation에서 teacher의 출력을 따라 하도록 학습하는 더 작은 모델 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.6 |
 | supervised learning | — | 지도 학습 | 학습신호 | 입력마다 붙은 정답(label)과 비교하며 배우는 학습 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [3.3](../part03-ml-basics/03-03-learning-signals.md) |
@@ -367,6 +379,7 @@
 | training error | — | 학습 오차 | 평가 | training set에서 계산한 error. 학습이 직접 줄이는 값이라 새 데이터의 error보다 낮게 나오기 쉽다 | [3.5](../part03-ml-basics/03-05-overfitting-generalization.md) |
 | training from scratch | — | 처음부터 학습 | 학습과정 | 사전에 학습한 weight 없이 무작위 값에서 시작해 모든 weight를 학습하는 것 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 4.11, 8.6 |
 | training set | — | 학습 세트 | 평가 | 모델의 parameter를 학습하는 데 쓰는 dataset의 부분집합. validation set·test set과 겹치지 않게 나눈다 | [3.4](../part03-ml-basics/03-04-data-splits.md) |
+| transfer learning | — | 전이 학습 | 학습과정 | 한 task나 데이터에서 학습한 것을 다른 task의 학습에 옮겨 쓰는 일 | 9.1 |
 | Transformer | — | — | 구조 | attention으로 입력의 각 위치가 다른 위치를 참고하게 하는 neural network 구조. 글을 만드는 데 쓰는 판은 앞쪽 위치만 참고한다 | [1.2](../part01-big-picture/01-02-naming-axes.md), 5.6 |
 | transformers | — | — | 시스템 | Hugging Face의 Python 라이브러리. 설정 파일로 모델 구조를 만들고 Hub의 weight를 채워 불러온다. 구조 이름 Transformer와 다르다 | [2.6](../part02-math-and-tools/02-06-dev-environment.md) |
 | transpose | — | 전치 | 수학 | matrix의 행과 열을 바꾼 것. (m, n) matrix의 transpose는 (n, m)이다 | [2.1](../part02-math-and-tools/02-01-vectors-matrices-tensors.md) |
@@ -393,5 +406,5 @@
 | weak supervision | — | 약한 지도 | 학습신호 | 사람이 검증한 깨끗한 정답 대신, 덜 깨끗하지만 훨씬 많은 정답으로 배우는 학습. 예: Whisper가 쓴 인터넷 자막 | [1.5](../part01-big-picture/01-05-landmark-models.md), [3.3](../part03-ml-basics/03-03-learning-signals.md) |
 | weight | — | 가중치 | 구조 | 학습으로 정해지는 모델 내부의 숫자. 학습은 weight를 고치는 일이다 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), [1.2](../part01-big-picture/01-02-naming-axes.md), [1.3](../part01-big-picture/01-03-model-lifecycle.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), 4.2 |
 | weight decay | ridge regression | 가중치 감쇠 | 학습과정 | loss에 weight 제곱합의 λ배를 더해 weight가 커지지 않게 하는 regularization. linear regression에 쓰면 통계에서 ridge regression이라 부른다 | [3.5](../part03-ml-basics/03-05-overfitting-generalization.md), 4.6 |
-| weighted average | — | 가중 평균 | 평가 | class마다 구한 metric을 support(정답 예제 수)로 가중해 평균한 값 | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
+| weighted average | — | 가중 평균 | 수학 | 값마다 다른 비중을 곱해 더한 평균. 비중의 합이 1이 되게 한다. 예: class마다 구한 metric을 support(정답 예제 수)로(3.7), client의 weight를 예제 수 비율로(3.10) | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md), [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
 | zero-shot | — | — | 규모·활용 | 그 task의 예시나 그 task를 위한 추가 학습 없이 task를 푸는 것 | [1.5](../part01-big-picture/01-05-landmark-models.md), 11.1 |

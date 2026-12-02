@@ -25,7 +25,7 @@
 | unsupervised learning(비지도 학습) | 정답 없이 데이터 안의 cluster(군집)나 distribution(분포)을 찾는다. 예: 비슷한 고객끼리 묶기 | [3.3](../part03-ml-basics/03-03-learning-signals.md#3-unsupervised-learning-비교할-정답이-없다) |
 | self-supervised learning(자기지도 학습) | label 없는 데이터에서 정답 노릇을 할 것을 만들어 supervised learning처럼 배운다. 예: 문장의 다음 단어 맞히기, 가린 부분 맞히기 | [3.3](../part03-ml-basics/03-03-learning-signals.md#4-self-supervised-learning-데이터에서-정답을-만든다), 8부 |
 | semi-supervised learning(준지도 학습) | 일부 데이터만 label이 있고, 나머지는 label 없이 함께 쓴다 | [3.10 §2](../part03-ml-basics/03-10-other-learning-paradigms.md#2-semi-supervised-learning), 9.6 |
-| reinforcement learning(RL, 강화 학습) | 정답을 보여 주지 않는다. 모델이 action(행동), 곧 답을 내면 그 결과에 점수인 reward만 준다 | 10부 |
+| reinforcement learning(RL, 강화 학습) | 정답을 보여 주지 않는다. 모델이 action(행동), 곧 답을 내면 그 결과에 점수인 reward만 준다 | [3.3 §5](../part03-ml-basics/03-03-learning-signals.md#5-reinforcement-learning-정답-대신-reward), 10부 |
 | preference learning(선호 학습) | 두 결과 중 어느 쪽이 나은지 비교한 데이터로 배운다 | 10.4, 10.5 |
 
 [1.2장](01-02-naming-axes.md)의 contrastive learning(대조 학습)은 이 표에 따로 두지 않았다. 맞는 쌍과 틀린 쌍을 가려 배우는 이 방식을 self-supervised learning의 한 기법으로 드는 문헌이 있다 [@Bommasani2021]. 이 책도 그렇게 보고, 8.3장에서 이미지의 self-supervised pre-training 방법 가운데 하나로 다룬다.
@@ -56,7 +56,7 @@ head는 task에 맞춰 바꿔 달기도 한다. 예를 들어 ViT는 fine-tuning
 | 가르치는 쪽 | 예 | 자세히 |
 |---|---|---|
 | 사람 | label, 사람이 직접 쓴 demonstration(시범 답), 두 답 중 나은 쪽 고르기 | 6.9, 9.3, 10.4 |
-| 다른 모델 | distillation(증류), 모델이 예측해 붙인 label인 pseudo-label, synthetic data(합성 데이터), 모델이 매긴 preference | 9.6, 12.4 |
+| 다른 모델 | distillation(증류), 모델이 예측해 붙인 label인 pseudo-label, synthetic data(합성 데이터), 모델이 매긴 preference | [3.10 §2.2](../part03-ml-basics/03-10-other-learning-paradigms.md#22-self-training), 9.6, 12.4 |
 | environment(환경)나 verifier(검증기) | 게임 점수, 수학 답 검사 프로그램, 코드 테스트 통과 여부 | 10.1, 10.7 |
 | 데이터 자체 | 가린 부분 맞히기, 다음 token(토큰) 맞히기 | 8부 |
 

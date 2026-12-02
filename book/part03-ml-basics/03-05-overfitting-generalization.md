@@ -1,6 +1,6 @@
 # 3.5 overfitting과 generalization
 
-> **수준** L2 · **선수** [3.4 데이터 나누기: train·dev·test](03-04-data-splits.md) · **이 장의 질문** 학습 점수는 오르는데 평가 점수가 떨어지는 까닭은? 편향과 분산은 무엇인가?
+> **수준** L2 · **선수** [3.2 직접 만들기: NumPy로 linear regression과 gradient descent](03-02-build-linear-regression.md), [3.4 데이터 나누기: train·dev·test](03-04-data-splits.md) · **이 장의 질문** 학습 점수는 오르는데 평가 점수가 떨어지는 까닭은? 편향과 분산은 무엇인가?
 
 ## 한눈에
 
@@ -14,7 +14,7 @@
 
 [3.4장 §1](03-04-data-splits.md#1-셋의-역할)에서 generalization error를 새 입력에서의 error의 expectation으로 정의하고, test set(테스트 세트)으로 어림한다고 했다. 이 장은 그 error가 왜 학습 데이터의 error와 달라지는지, 무엇이 그 차이를 키우고 줄이는지를 본다.
 
-이전에 보지 못한 입력에서 잘 동작하는 능력을 generalization이라 한다 [@Goodfellow2016]. 학습할 때는 training set에서 error를 계산할 수 있고, 이것을 training error라 한다 [@Goodfellow2016]. training error를 줄이는 것까지는 optimization(최적화) 문제일 뿐이다 [@Goodfellow2016]. machine learning(머신러닝)은 여기에 더해 generalization error, 곧 새 입력에서의 error의 expectation도 작기를 바란다 [@Goodfellow2016]. generalization error는 test error라고도 부르고, 보통 training set과 따로 모은 test set의 성능으로 어림한다 [@Goodfellow2016]. 이 장의 test MSE도 학습 데이터와 같은 방식으로 따로 만든 test 예제 1000개의 MSE다.
+이전에 보지 못한 입력에서 잘 동작하는 능력을 generalization이라 한다 [@Goodfellow2016]. 학습할 때는 training set에서 error를 계산할 수 있고, 이것을 training error라 한다 [@Goodfellow2016]. training error를 줄이는 것까지는 optimization(최적화) 문제일 뿐이다 [@Goodfellow2016]. machine learning(머신러닝)은 여기에 더해 generalization error도 작기를 바란다 [@Goodfellow2016]. generalization error는 test error라고도 부른다 [@Goodfellow2016]. 이 장의 test MSE도 학습 데이터와 같은 방식으로 따로 만든 test 예제 1000개의 MSE다.
 
 두 error는 왜 달라질까? 데이터가 [independent and identically distributed(i.i.d., 독립 동일 분포) 가정](../part02-math-and-tools/02-03-probability-statistics.md#5-conditional-probability와-independence)을 따른다고 하자. parameter를 데이터를 보기 전에 정해 두면, training set error의 expectation과 test set error의 expectation은 정확히 같다 [@Goodfellow2016]. 두 집합이 같은 과정으로 뽑히기 때문이다 [@Goodfellow2016]. 실제 학습은 이렇지 않다. training set을 뽑고, 그 training error를 줄이도록 parameter를 고른 다음에 test set을 뽑는다 [@Goodfellow2016]. 이 과정에서는 test error의 expectation이 training error의 expectation보다 크거나 같다 [@Goodfellow2016].
 
@@ -142,7 +142,7 @@ polynomial 대신 다른 feature를 쓴다. 그 feature로 아래의 Gaussian �
 
 $$\hat{y} = \sum_{j} w_j \phi_j(x) + b$$
 
-$\phi_j$를 basis function(기저 함수)이라 한다. $\phi_j$가 nonlinear(비선형)여도 이 모델은 $\mathbf{w}$에 대해 linear라서 linear model이라 부른다 [@Bishop2006]. §2의 polynomial은 $\phi_j(x) = x^j$인 경우다. polynomial basis는 입력 전체에 걸친 함수라서 한 영역의 변화가 다른 모든 영역에 영향을 준다 [@Bishop2006]. 반면 Gaussian basis function은 중심 근처에서만 큰 값을 낸다.
+$\phi_j$를 basis function(기저 함수)이라 한다. $\phi_j$가 nonlinear(비선형)여도 이 모델은 $\mathbf{w}$에 대해 linear라서 linear model(선형 모델)이라 부른다 [@Bishop2006]. §2의 polynomial은 $\phi_j(x) = x^j$인 경우다. polynomial basis는 입력 전체에 걸친 함수라서 한 영역의 변화가 다른 모든 영역에 영향을 준다 [@Bishop2006]. 반면 Gaussian basis function은 중심 근처에서만 큰 값을 낸다.
 
 $$\phi_j(x) = \exp\!\left(-\frac{(x - \mu_j)^2}{2s^2}\right)$$
 
@@ -150,7 +150,11 @@ $\mu_j$는 basis function의 위치, $s$는 폭을 정한다 [@Bishop2006]. $\mu
 
 ### 3.2 실험
 
-설정은 다음과 같다. 학습 예제는 $[0, 1]$에서 무작위로 뽑은 15개이고, 정답은 §2와 같은 $\sin(2\pi x)$ + noise(standard deviation 0.3)다. basis function은 중심 $\mu_j$를 $[0, 1]$에 고르게 놓은 40개이고 폭은 $s = 0.05$다. bias까지 parameter가 41개로, 학습 예제 15개보다 많다. Goodfellow 등은 parameter가 예제보다 많은 차수 9 polynomial 예에서, 학습 점을 정확히 지나는 함수가 무수히 많아 그 가운데 잘 generalize하는 해를 고를 가능성이 낮다고 설명한다 [@Goodfellow2016]. §2의 차수 9는 parameter와 예제가 10개로 같았지만, 이 실험은 Goodfellow 등의 예처럼 parameter가 예제보다 많다. 학습은 [3.2장](03-02-build-linear-regression.md#5-학습-루프)과 같은 gradient descent이고 parameter는 0에서 시작한다. learning rate(학습률)는 [3.2장 「바꿔 보기」](03-02-build-linear-regression.md#바꿔-보기)의 발산 경계 $2/\lambda_{\max}$의 절반, 곧 $1/\lambda_{\max}$다. $\lambda_{\max}$는 MSE의 Hessian(헤세 행렬) $\frac{2}{m}\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}}$의 가장 큰 eigenvalue(고윳값)이고, 여기서 $\tilde{\mathbf{X}}$는 basis function 값 40열에 1의 열을 붙인 matrix다. 반복 1~10000에서 로그 간격으로 38개 지점을 골라 train MSE와 test MSE(1000개)를 기록한다. 코드는 [`learning_curve.py`](../code/part03/03-05-overfitting-generalization/learning_curve.py)에 있다.
+설정은 다음과 같다. 학습 예제는 $[0, 1]$에서 무작위로 뽑은 15개이고, 정답은 §2와 같은 $\sin(2\pi x)$ + noise(standard deviation 0.3)다. basis function은 중심 $\mu_j$를 $[0, 1]$에 고르게 놓은 40개이고 폭은 $s = 0.05$다. bias까지 parameter가 41개로, 학습 예제 15개보다 많다. Goodfellow 등은 parameter가 예제보다 많은 차수 9 polynomial 예에서, 학습 점을 정확히 지나는 함수가 무수히 많아 그 가운데 잘 generalize하는 해를 고를 가능성이 낮다고 설명한다 [@Goodfellow2016]. §2의 차수 9는 parameter와 예제가 10개로 같았지만, 이 실험은 Goodfellow 등의 예처럼 parameter가 예제보다 많다. 학습은 [3.2장](03-02-build-linear-regression.md#5-학습-루프)과 같은 gradient descent이고 parameter는 0에서 시작한다. learning rate(학습률)는 [3.2장 「바꿔 보기」](03-02-build-linear-regression.md#바꿔-보기) 1의 발산 경계 $2/\lambda_{\max}$의 절반, 곧 $1/\lambda_{\max}$다. $\lambda_{\max}$는 loss의 curvature(곡률)를 담은 Hessian(헤세 행렬)의 가장 큰 eigenvalue(고윳값)다. 이 장의 MSE에서 Hessian은 다음과 같다.
+
+$$\frac{2}{m}\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}}$$
+
+$m$은 학습 예제 수(여기서 15)이고, $\tilde{\mathbf{X}}$는 basis function 값 40열에 1의 열을 붙인 matrix다. 반복 1~10000에서 로그 간격으로 38개 지점을 골라 train MSE와 test MSE(1000개)를 기록한다. 코드는 [`learning_curve.py`](../code/part03/03-05-overfitting-generalization/learning_curve.py)에 있다.
 
 ```text
 seed  learning rate  test 최저(반복)    반복 10^4의 train  test
@@ -173,7 +177,7 @@ train MSE가 어디까지 내려갔는지 보면 무엇을 맞췄는지 알 수 
 
 Goodfellow 등은 objective function(목적 함수)을 시간에 따라 그린 곡선을 learning curve(학습 곡선)라 부른다 [@Goodfellow2016]. 이 책은 위 그림처럼 반복에 따라 train과 test의 지표를 함께 그린 곡선도 learning curve라 부른다. 곡선의 여러 모양을 읽는 법은 4.9장에서 본다.
 
-위 결과대로라면 test MSE가 가장 낮은 반복에서 멈추면 된다. 실제 학습 알고리즘도 보통 local minimum에서 멈추지 않고, validation set에서 잰 loss로 정한 early stopping(조기 종료) 기준에 따라 멈춘다 [@Goodfellow2016]. 이 기준은 overfitting이 시작될 때 멈추도록 설계한다 [@Goodfellow2016]. 이 절은 원리를 보이려고 test MSE로 곡선을 그렸지만, 멈출 반복을 test MSE로 고르면 [3.4장 §2](03-04-data-splits.md#2-고르면-점수가-부풀려진다)처럼 test set이 고르기에 쓰인다. 멈출 시점은 validation set으로 고르고, 그 절차는 4.10장에서 본다.
+위 결과대로라면 test MSE가 가장 낮은 반복에서 멈추면 된다. 실제 학습 알고리즘도 보통 local minimum(지역 최솟값)에서 멈추지 않고, validation set에서 잰 loss로 정한 early stopping(조기 종료) 기준에 따라 멈춘다 [@Goodfellow2016]. 이 기준은 overfitting이 시작될 때 멈추도록 설계한다 [@Goodfellow2016]. 이 절은 원리를 보이려고 test MSE로 곡선을 그렸지만, 멈출 반복을 test MSE로 고르면 [3.4장 §2](03-04-data-splits.md#2-고르면-점수가-부풀려진다)처럼 test set이 고르기에 쓰인다. 멈출 시점은 validation set으로 고르고, 그 절차는 4.10장에서 본다.
 
 > **주의** 「오래 학습할수록 test error가 커진다」는 이 실험의 설정(parameter 41개, 예제 15개, noise standard deviation 0.3)에서 관찰한 것이다. 반복 횟수도 capacity처럼 결과를 바꾸는 hyperparameter이지만, 큰 neural network에서는 더 오래 학습하자 test error가 다시 줄어든 경우도 보고되었다(§6).
 
@@ -197,7 +201,7 @@ $$\mathbb{E}\big[(\hat{\theta}_m - \theta)^2\big] = \mathrm{bias}(\hat{\theta}_m
 
 같은 생각을 예측 함수에 쓴다. 데이터가 참 함수 $h$와 noise $\epsilon$으로 $y = h(x) + \epsilon$처럼 만들어진다고 보고 $h$를 모델 $\hat{f}$로 어림하면, $\hat{f}$는 함수를 어림한 estimator다 [@Goodfellow2016]. polynomial regression(다항 회귀)도 이렇게 볼 수 있다 [@Goodfellow2016].
 
-Bishop은 bias와 variance를 사고 실험으로 정의한다. 같은 distribution(분포)에서 independent하게 뽑은 크기 $m$의 dataset이 아주 많다고 하자 [@Bishop2006]. dataset $\mathcal{D}$마다 학습한 예측 함수 $\hat{f}(x; \mathcal{D})$는 dataset에 따라 달라진다. 알고리즘은 그 squared loss를 dataset 전체에 걸쳐 평균 내어 평가한다 [@Bishop2006]. 이 장에서 $h(x)$는 $\sin(2\pi x)$다. noise $\epsilon$의 variance를 $\sigma^2$, training set들에 대한 평균 예측을 $\bar{f}(x) = \mathbb{E}_{\mathcal{D}}[\hat{f}(x; \mathcal{D})]$라 하자. 입력 $x$ 하나에서 squared loss의 expectation은 세 항으로 나뉜다 [@Bishop2006].
+Bishop은 bias와 variance를 사고 실험으로 정의한다. 같은 distribution(분포)에서 independent하게 뽑은 크기 $m$의 dataset이 아주 많다고 하자 [@Bishop2006]. dataset $\mathcal{D}$마다 학습한 예측 함수 $\hat{f}(x; \mathcal{D})$는 dataset에 따라 달라진다. 알고리즘은 dataset마다 학습한 $\hat{f}$의 squared loss를 이 dataset들에 대해 평균 내어 평가한다 [@Bishop2006]. 이 장에서 $h(x)$는 $\sin(2\pi x)$다. noise $\epsilon$의 variance를 $\sigma^2$, training set들에 대한 평균 예측을 $\bar{f}(x) = \mathbb{E}_{\mathcal{D}}[\hat{f}(x; \mathcal{D})]$라 하자. 입력 $x$ 하나에서 squared loss의 expectation은 세 항으로 나뉜다 [@Bishop2006].
 
 $$\mathbb{E}\big[(\hat{f}(x; \mathcal{D}) - y)^2\big] = \big(\bar{f}(x) - h(x)\big)^2 + \mathbb{E}_{\mathcal{D}}\Big[\big(\hat{f}(x; \mathcal{D}) - \bar{f}(x)\big)^2\Big] + \sigma^2$$
 
@@ -312,7 +316,7 @@ $\lambda$도 차수처럼 hyperparameter다 [@Goodfellow2016]. 학습 데이터�
 
 §2~§5의 그림은 capacity가 커지면 variance가 커져 결국 test error가 나빠진다는 것이었다. 큰 neural network에서는 이 그림만으로 설명되지 않는 관찰이 있다.
 
-Zhang 등은 image classification(이미지 분류)의 convolutional neural network(CNN, 합성곱 신경망)를 stochastic gradient descent(SGD: 데이터 일부로 gradient를 구하는 gradient descent, 4.5장) 계열 방법으로 학습하면 학습 데이터에 무작위로 붙인 label(라벨)도 쉽게 맞춘다는 것을 보였다 [@Zhang2017]. label을 완전히 무작위로 바꿔도 training error가 0에 이르렀고, test error는 무작위로 찍는 것보다 낫지 않았다 [@Zhang2017]. 모델, 크기, hyperparameter, optimizer(옵티마이저)를 바꾸지 않고 label만 무작위로 바꿔도 test error와 training error의 차이를 크게 키울 수 있었다는 뜻이다 [@Zhang2017]. 이미지를 Gaussian noise로 바꾼 입력도 training error 0으로 맞췄다 [@Zhang2017]. neural network의 effective capacity가 dataset 전체를 외우기에 충분하다는 것이다 [@Zhang2017].
+Zhang 등은 image classification(이미지 분류)의 convolutional neural network(CNN, 합성곱 신경망)를 stochastic gradient descent(SGD, 확률적 경사 하강법) 계열 방법으로 학습하면 학습 데이터에 무작위로 붙인 label(라벨)도 쉽게 맞춘다는 것을 보였다 [@Zhang2017]. SGD는 데이터 일부로 gradient를 구하는 gradient descent이고, 4.5장에서 본다. label을 완전히 무작위로 바꿔도 training error가 0에 이르렀고, test error는 무작위로 찍는 것보다 낫지 않았다 [@Zhang2017]. 모델, 크기, hyperparameter, optimizer(옵티마이저)를 바꾸지 않고 label만 무작위로 바꿔도 test error와 training error의 차이를 크게 키울 수 있었다는 뜻이다 [@Zhang2017]. 이미지를 Gaussian noise로 바꾼 입력도 training error 0으로 맞췄다 [@Zhang2017]. neural network의 effective capacity가 dataset 전체를 외우기에 충분하다는 것이다 [@Zhang2017].
 
 이 network들은 논문 당시(2017) 진짜 label로 학습하는 image classification에서 state-of-the-art였던 모델이다 [@Zhang2017]. 같은 모델과 학습 절차가 진짜 label에서는 쓸 만한 classifier(분류기)를 만들고 무작위 label은 외우기만 하니, 모델과 학습 절차만 보는 capacity 척도로는 두 경우를 가를 수 없다. 저자들은 이 관찰이 VC dimension, Rademacher complexity, uniform stability 같은 기존 이론으로 큰 neural network의 generalization을 설명할 수 없음을 보인다고 해석한다 [@Zhang2017]. weight decay, dropout, data augmentation 같은 explicit regularization은 generalization을 개선할 수 있지만, training error와 test error의 차이를 줄이는 데 필요하지도 그것만으로 충분하지도 않았다 [@Zhang2017]. regularization은 early stopping처럼 implicit일 수도 있다 [@Zhang2017].
 
@@ -328,7 +332,7 @@ Nakkiran 등은 여러 deep learning(딥러닝) task에서 모델 크기를 키�
 |---|---|
 | 통계의 bias와 bias parameter $b$ | bias(편향)는 training set을 바꿔 가며 학습한 예측(또는 어림값)의 평균이 참값에서 벗어난 정도다. bias parameter는 [2.1장 §4.2](../part02-math-and-tools/02-01-vectors-matrices-tensors.md#42-dot-product-곱해서-더하기)에서 본, weight를 곱한 결과에 더하는 학습하는 숫자다. Bishop도 bias parameter를 통계의 bias와 혼동하면 안 된다고 적는다 [@Bishop2006] |
 | 이 장의 variance와 2.3장의 variance | 정의는 같다. 이 장에서 흔들리는 값은 training set을 바꿀 때의 예측이고, 예제 하나하나의 값이 아니다 |
-| overfitting과 data leakage | overfitting은 모델이 training set의 우연한 특징까지 맞춰 새 데이터에서 성능이 떨어지는 것이고, 제대로 나눈 test set에서 드러난다. [data leakage(데이터 누수)](03-04-data-splits.md#6-data-leakage)는 평가 데이터의 정보가 학습 쪽에 새 들어가 평가 점수가 부풀려지는 것이라, overfitting을 가린다 |
+| overfitting과 data leakage | 두 개념의 비교는 [3.4장 「헷갈리기 쉬운 점」](03-04-data-splits.md#헷갈리기-쉬운-점)에 있다. 이 장에서 기억할 것은 overfitting이 training error와 test error의 차이로 드러나는데(§2.1), [data leakage(데이터 누수)](03-04-data-splits.md#6-data-leakage)가 있으면 test 점수가 부풀려져 그 차이가 가려진다는 점이다 |
 | training error 0과 좋은 모델 | 차수 9는 train MSE가 0이었지만 test MSE는 차수 3보다 컸다. 무작위 label도 training error 0으로 맞출 수 있다(§6). training error 0은 데이터를 맞출 capacity가 있다는 뜻일 뿐이다 |
 | capacity와 parameter 수 | parameter 수가 모델 복잡도의 가장 적절한 척도인 것은 아니다 [@Bishop2006]. 같은 coefficient 10개라도 weight decay를 쓰면 실제로 맞추는 함수가 달라진다(§5). Belkin 등은 parameter 수를 capacity로 보지만 이것은 그 논문의 정의다 |
 | generalization error의 두 쓰임 | 이 책은 새 입력에서의 error의 expectation을 generalization error라 부른다 [@Goodfellow2016]. Zhang 등은 training error와 test error의 차이를 generalization error라 부른다 [@Zhang2017]. 논문을 읽을 때 어느 뜻인지 확인한다 |
@@ -355,7 +359,7 @@ Nakkiran 등은 여러 deep learning(딥러닝) task에서 모델 크기를 키�
 
 1. A는 training error와 test error의 차이가 0.89로 커서 overfitting이다. capacity를 줄이거나(차수, basis function 수), weight decay 같은 regularization을 더하거나, 데이터를 더 모은다. B는 차이가 0.02로 작지만 training error 0.5부터 목표보다 훨씬 커서 underfitting이다. capacity를 키우거나 더 알맞은 feature를 넣는다. 데이터를 늘려도 training error가 큰 문제는 잘 풀리지 않는다.
 2. variance다. training set이 클수록 한 세트의 noise가 예측에 주는 영향이 줄어 training set마다의 차이가 작아진다. training set 200개로 잰 차수 9의 variance는 예제 10개에서 0.559, 예제 100개에서 0.008로 줄었고, bias²는 0.003, 0.0001로 둘 다 작았다(§4.3). 같은 데이터 증가에서 seed 0~4의 test MSE 평균도 0.479에서 0.094로 줄어 noise 항 0.09에 가까워졌다.
-3. weight가 모두 0에 가까워지고 penalty에서 뺀 bias만 남아, 입력과 상관없이 학습 데이터 $y$의 평균에 가까운 상수를 예측한다. §5.2의 설정에서 $\lambda = 1000$이면 예측이 $[0, 1]$에서 seed마다 0.0011 이하만 움직인다. 차수 0과 같은 모델이 되므로 bias²가 큰 underfitting이다. $\lambda = 1$에서도 이미 train MSE 0.455, test MSE 0.496으로 underfitting이었다.
+3. weight가 모두 0에 가까워지고 penalty에서 뺀 bias만 남아, 입력과 상관없이 학습 데이터 $y$의 평균에 가까운 상수를 예측한다. §5.2의 설정에서 $\lambda = 1000$이면 seed마다 $[0, 1]$에서 예측의 최댓값과 최솟값 차이가 0.0011 이하다. 차수 0과 같은 모델이 되므로 bias²가 큰 underfitting이다. $\lambda = 1$에서도 이미 train MSE 0.455, test MSE 0.496으로 underfitting이었다.
 4. test set으로 차수를 골랐으므로 test set이 validation set 노릇을 했고, 그 점수는 [3.4장 §2](03-04-data-splits.md#2-고르면-점수가-부풀려진다)처럼 부풀려져 있다. 차수는 validation set이나 cross-validation으로 고르고, test set으로는 고른 차수 하나만 잰다.
 
 </details>

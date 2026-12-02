@@ -434,7 +434,7 @@ logit을 어떤 수 $T$로 나눈 뒤 softmax를 하기도 한다. $T$를 temper
 
 ### 9.1 수학적으로는 probability distribution이다
 
-softmax의 출력은 모두 0과 1 사이이고 더하면 1이다. §2.2의 PMF 조건을 채우므로, 수학적으로 categorical distribution이다. regularization(규제)은 학습 데이터에서의 오차가 아니라 학습에 쓰지 않은 데이터에서의 오차를 줄이려고 학습 방법에 더하는 수정으로, 4.6장에서 다룬다. regularization 없이 maximum likelihood로 학습하면, 모델이 그 distribution을 표현할 수 있을 때 softmax는 학습 데이터에서 관측한 각 결과의 빈도 비율을 예측하도록 parameter를 배운다 [@Goodfellow2016]. §7.2의 동전에서 maximum likelihood의 답이 관측 비율 $7/10$이었던 것과 같다. 다만 실제 모델은 capacity(용량), 곧 맞출 수 있는 함수의 폭과 최적화의 한계 때문에 이 비율을 근사할 뿐이다 [@Goodfellow2016]. 또 맞추는 대상은 학습 데이터의 빈도다. 그래서 학습에 쓰지 않은 데이터에서 출력이 정답률과 맞는다는 보장은 없다.
+softmax의 출력은 모두 0과 1 사이이고 더하면 1이다. §2.2의 PMF 조건을 채우므로, 수학적으로 categorical distribution이다. regularization(규제)은 학습 데이터에서의 오차가 아니라 학습에 쓰지 않은 데이터에서의 오차를 줄이려고 학습 방법에 더하는 수정으로, 정의와 첫 실험은 [3.5장 §5.2](../part03-ml-basics/03-05-overfitting-generalization.md#52-regularization과-weight-decay)에서, 여러 기법은 4.6장에서 다룬다. regularization 없이 maximum likelihood로 학습하면, 모델이 그 distribution을 표현할 수 있을 때 softmax는 학습 데이터에서 관측한 각 결과의 빈도 비율을 예측하도록 parameter를 배운다 [@Goodfellow2016]. §7.2의 동전에서 maximum likelihood의 답이 관측 비율 $7/10$이었던 것과 같다. 다만 실제 모델은 capacity(용량), 곧 맞출 수 있는 함수의 폭과 최적화의 한계 때문에 이 비율을 근사할 뿐이다 [@Goodfellow2016]. 또 맞추는 대상은 학습 데이터의 빈도다. 그래서 학습에 쓰지 않은 데이터에서 출력이 정답률과 맞는다는 보장은 없다.
 
 ### 9.2 calibration: 0.9라고 하면 90% 맞나
 

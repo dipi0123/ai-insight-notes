@@ -12,13 +12,13 @@
 
 ## 1. 점수와 threshold
 
-[3.7장 §3.1](03-07-precision-recall-f1.md#31-점수와-threshold)에서 classifier는 class를 바로 내지 않고 점수를 내며, 그 점수를 threshold와 비교해 class를 정한다고 했다. threshold보다 높은 점수의 예제는 positive class(양성 클래스)로, 낮은 점수의 예제는 negative class(음성 클래스)로 정한다 [@Google2026d]. Google의 용어집은 decision threshold를 classification threshold의 다른 이름으로 둔다 [@Google2026]. 이 책은 줄여서 threshold라 쓴다.
+[3.7장 §3.1](03-07-precision-recall-f1.md#31-점수와-threshold)에서 classifier는 class를 바로 내지 않고 점수를 내며, 점수가 threshold보다 높으면 positive class(양성 클래스)로, 낮으면 negative class(음성 클래스)로 정한다고 했다. Google의 용어집은 decision threshold를 classification threshold의 다른 이름으로 둔다 [@Google2026]. 이 책은 줄여서 threshold라 쓴다.
 
-threshold는 사람이 고르는 값이고 학습이 고르는 값이 아니다 [@Google2026]. scikit-learn 문서는 classification(분류)을 두 부분으로 나누는 것이 가장 좋다고 적는다 [@ScikitLearn2026e]. class 확률을 예측하도록 모델을 학습하는 통계 문제와, 그 확률로 구체적인 행동을 정하는 결정 문제다 [@ScikitLearn2026e]. threshold는 뒤쪽, 결정 문제에 속한다.
+scikit-learn 문서는 classification(분류)을 두 부분으로 나누는 것이 가장 좋다고 적는다 [@ScikitLearn2026e]. class 확률을 예측하도록 모델을 학습하는 통계 문제와, 그 확률로 구체적인 행동을 정하는 결정 문제다 [@ScikitLearn2026e]. threshold는 뒤쪽, 결정 문제에 속한다.
 
 ### 1.1 0.5는 관례다
 
-scikit-learn의 binary classification(이진 분류) 모델은 고정 규칙으로 class를 예측한다. `predict_proba`가 낸 conditional probability(조건부 확률)가 0.5보다 크거나, decision score가 0보다 크면 positive다 [@ScikitLearn2026e]. decision score는 `decision_function`이 내는 점수다 [@ScikitLearn2026e]. [2.3장 §8.4](../part02-math-and-tools/02-03-probability-statistics.md#84-class가-둘이면-sigmoid)의 logit(로짓)처럼 확률이 아닌 실수 점수다. 점수가 logit이라면 sigmoid(시그모이드) $\sigma$가 $\sigma(0) = 0.5$이므로, 점수를 0에서 자르는 것이 sigmoid로 바꾼 확률을 0.5에서 자르는 것과 같다. 같은 문서는 이 규칙이 기본 동작으로는 그럴듯해 보여도 대부분의 쓰임에서 이상적이지 않다고 적는다 [@ScikitLearn2026e]. 한 종류의 실수가 더 비싸거나 class가 불균형하면 0.5가 좋은 선택이 아니라는 것은 [3.7장 §3.4](03-07-precision-recall-f1.md#34-양-끝)에서 보았다.
+scikit-learn의 binary classification(이진 분류) 모델은 고정 규칙으로 class를 예측한다. `predict_proba`가 낸 conditional probability(조건부 확률)가 0.5보다 크거나, decision score가 0보다 크면 positive다 [@ScikitLearn2026e]. decision score는 `decision_function`이 내는 점수다 [@ScikitLearn2026e]. [2.3장 §8.4](../part02-math-and-tools/02-03-probability-statistics.md#84-class가-둘이면-sigmoid)의 logit(로짓)처럼 확률이 아닌 실수 점수다. 점수가 logit이라면 sigmoid(시그모이드) $\sigma$가 $\sigma(0) = 0.5$이므로, 점수를 0에서 자르는 것이 sigmoid로 바꾼 확률을 0.5에서 자르는 것과 같다. 같은 문서는 이 규칙이 기본 동작으로는 그럴듯해 보여도 대부분의 쓰임에서 이상적이지 않다고 적는다 [@ScikitLearn2026e]. 한 종류의 실수가 더 비싸거나 class가 불균형하면 0.5가 좋은 선택이 아니라는 것은 [3.7장 §3.4](03-07-precision-recall-f1.md#34-양-끝)에서 보았다. 두 경우가 threshold를 고르는 식과 어떻게 이어지는지는 §6.1에서 본다.
 
 0.5를 「positive일 가능성이 반」으로 읽을 수 있는 것은 점수가 calibration되어 있을 때다. [2.3장 §9.2](../part02-math-and-tools/02-03-probability-statistics.md#92-calibration-09라고-하면-90-맞나)에서 본 대로, calibration은 모델이 0.8이라고 한 예측 100개 가운데 80개쯤이 실제로 맞는 성질이다. 점수가 확률이 아닐 수도 있다. ROC curve를 계산하는 scikit-learn의 함수는 positive class의 확률 추정도, threshold를 거치지 않은 decision score도 점수로 받는다 [@ScikitLearn2026b]. decision score면 「0.5」라는 숫자 자체가 뜻을 잃는다. §6.1에서 0.5가 맞는 조건을 식으로 다시 본다.
 
@@ -49,6 +49,8 @@ threshold를 점수 하나만큼 내리면 예제 하나가 positive 쪽으로 �
 | 0.1 | 정상 | 4 | 5 | 0 | 1 | 0.444 | 1.00 | 0.833 |
 | 0.05 | 정상 | 4 | 6 | 0 | 0 | 0.400 | 1.00 | 1.000 |
 
+3.7장의 threshold 0.3·0.5·0.7은 이 표의 0.35·0.55·0.75 줄과 같은 예측이다. 10개 점수 가운데 0.3·0.5·0.7과 같은 것이 없어서, 3.7장의 `score > t`로 세든 이 장처럼 `score >= t`로 세든 결과가 같다.
+
 recall은 $TP/4$이고 FPR은 $FP/6$이다. 분모가 실제 흠집 수와 실제 정상 수로 threshold와 상관없이 그대로이고 분자는 줄지 않으니, 두 값은 threshold를 내리는 동안 줄지 않는다. 표에서 recall은 0.25에서 1로, FPR은 0에서 1로 한 방향으로만 움직인다.
 
 precision은 다르다. $TP/(TP + FP)$의 분자와 분모가 함께 바뀌기 때문이다. 흠집이 들어오면 precision은 내려가지 않고, 정상이 들어오면 올라가지 않는다. 표에서는 1에서 0.5, 0.333으로 떨어졌다가 0.667까지 오른 뒤 다시 0.4로 내려간다. 맨 아래 줄은 모두 흠집이라고 한 경우라 precision이 흠집의 비율 $4/10 = 0.4$다. 맨 위 0.9보다 높은 threshold에서는 positive 예측이 없어 precision이 정해지지 않는다. 이 경우를 다루는 법은 [3.7장 §3.4](03-07-precision-recall-f1.md#34-양-끝)의 상자에 있다.
@@ -72,10 +74,10 @@ order = np.argsort(-score, stable=True)   # 점수가 높은 순서
 s, t = score[order], y[order]
 tp, fp = np.cumsum(t), np.cumsum(1 - t)     # 위에서 k개를 흠집이라 할 때의 TP·FP
 last = np.r_[s[1:] != s[:-1], True]         # 같은 점수의 마지막 자리에서만 끊는다
-P, N = t.sum(), len(t) - t.sum()
+n_pos, n_neg = t.sum(), len(t) - t.sum()    # 흠집 수, 정상 수
 for th, a, b in zip(s[last], tp[last], fp[last]):
-    print(f"threshold {th:.2f}: TP {a} FP {b} FN {P - a} TN {N - b}, "
-          f"precision {a / (a + b):.3f}, recall {a / P:.2f}, FPR {b / N:.3f}")
+    print(f"threshold {th:.2f}: TP {a} FP {b} FN {n_pos - a} TN {n_neg - b}, "
+          f"precision {a / (a + b):.3f}, recall {a / n_pos:.2f}, FPR {b / n_neg:.3f}")
 ```
 
 ```text
@@ -230,7 +232,7 @@ def auc_ap(score, y):
     t = y[np.argsort(-score, stable=True)]     # 연속 점수라 동점이 없다
     tp, fp = np.cumsum(t), np.cumsum(1 - t)
     auc = np.trapezoid(np.r_[0, tp / tp[-1]], np.r_[0, fp / fp[-1]])
-    ap = np.mean((tp / (tp + fp))[t == 1])       # positive 자리마다 recall이 1/P씩 는다
+    ap = np.mean((tp / (tp + fp))[t == 1])       # positive 자리마다 recall이 1/(positive 수)씩 는다
     return auc, ap
 
 rng = np.random.default_rng(0)
@@ -262,7 +264,11 @@ threshold 1.0의 값을 보면 까닭이 보인다. recall은 두 경우 모두 
 
 precision은 0.838에서 0.312로 떨어졌다. $TP/(TP + FP)$에서 TP는 140개 그대로인데 FP가 27개에서 308개로 늘었다. precision에는 negative의 비율이 아니라 FP의 개수가 들어가므로, negative가 많아지면 같은 모델, 같은 threshold에서도 precision이 내려간다. threshold마다 이 일이 일어나니 PR curve 전체와 AP가 내려간다. 무작위 baseline도 positive 비율 $200/400 = 0.5$에서 $200/2200 \approx 0.091$로 내려갔다. 무작위 점수를 seed 0~4로 다섯 번 뽑아 같은 계산을 해 보면, AP는 negative 200개에서 평균 0.520(standard deviation 0.016), 2000개에서 평균 0.100(standard deviation 0.007)으로 각 positive 비율 근처였다.
 
-어느 곡선이 맞는지가 아니라, 두 곡선이 서로 다른 질문에 답한다. ROC curve는 「negative 가운데 몇 %를 잘못 잡나」를 묻고, PR curve는 「잡은 것 가운데 몇 %가 진짜인가」를 묻는다. positive와 negative의 수가 정해진 한 데이터에서는 두 곡선이 같은 confusion matrix들에서 나오므로 서로 일대일로 대응한다 [@Flach2015]. 다만 ROC curve의 점을 PR curve의 점으로 옮기려면 class 비율을 알아야 한다. precision이 $TPR \cdot P / (TPR \cdot P + FPR \cdot N)$이기 때문이다($P$·$N$은 positive·negative의 수). 그래서 §5.1처럼 negative의 수가 바뀌면 거의 같은 ROC curve가 다른 PR curve가 된다.
+어느 곡선이 맞는지가 아니라, 두 곡선이 서로 다른 질문에 답한다. ROC curve는 「negative 가운데 몇 %를 잘못 잡나」를 묻고, PR curve는 「잡은 것 가운데 몇 %가 진짜인가」를 묻는다. positive와 negative의 수가 정해진 한 데이터에서는 두 곡선이 같은 confusion matrix들에서 나오므로 서로 일대일로 대응한다 [@Flach2015]. 다만 ROC curve의 점을 PR curve의 점으로 옮기려면 class 비율을 알아야 한다. $n_+$·$n_-$를 positive·negative 예제의 수라 하면 precision이 다음과 같기 때문이다.
+
+$$\mathrm{precision} = \frac{TPR \cdot n_+}{TPR \cdot n_+ + FPR \cdot n_-}$$
+
+그래서 §5.1처럼 negative의 수가 바뀌면 거의 같은 ROC curve가 다른 PR curve가 된다.
 
 어느 질문이 중요한지는 문제가 정한다. negative가 지나치게 많은 정보 검색이나 추천 시스템 같은 분야에서는 TN을 아예 무시하고 FPR 대신 precision을 metric(평가 지표)으로 쓰는 것이 좋은 해법이라는 견해가 있다 [@Flach2015]. Google의 자료는 class가 대략 균형이면 ROC curve와 AUC가 모델 비교에 잘 맞고, 불균형이면 PR curve와 그 넓이가 더 나은 비교를 줄 수 있다고 권한다 [@Google2026e]. 흠집이 드문 검사에서 검사원이 다시 보는 사진 가운데 실제 흠집이 몇 장인지가 중요하면, 그 숫자는 precision이고 PR curve에 보인다.
 
@@ -299,6 +305,8 @@ $$c_{FP}(1 - q) < c_{FN}\,q \iff q > \frac{c_{FP}}{c_{FP} + c_{FN}}$$
 
 이 식은 $q$가 참 posterior probability라는 전제에 서 있다. 점수가 calibration되어 있지 않으면 식이 주는 threshold가 비용을 최소로 한다는 보장이 없다. scikit-learn의 예제도 모델이 calibration되어 있고 데이터가 대표성 있고 충분히 크면 이론상 threshold를 조정하지 않고 식으로 정할 수 있다고 적는다 [@ScikitLearn2026e]. posterior probability가 있으면 좋은 점이 하나 더 있다. 비용이 바뀌어도 결정 기준만 고치면 된다 [@Bishop2006]. 반대로 점수나 확률 없이 입력을 class로 바로 내는 함수만 있으면, 비용이 바뀔 때 학습 데이터로 돌아가 문제를 다시 풀어야 한다 [@Bishop2006]. 이 장의 classifier처럼 점수를 내는 모델은 그렇지 않다. 점수가 calibration되어 있지 않아도 모델은 그대로 두고, §6.2처럼 validation set에서 threshold만 다시 고르면 된다.
 
+이 식에는 class 비율이 따로 없다. §1.1에서 class가 불균형하면 0.5가 좋은 선택이 아니라고 했는데, 비율은 $q$ 안에 이미 들어 있다. Bishop은 posterior probability가 각 class의 비율에 비례한다고 적는다 [@Bishop2006]. 그래서 같은 입력이라도 positive가 드문 데이터에서는 calibration된 $q$가 더 작게 나오고, threshold에 비율을 다시 넣지 않는다. 비용으로 threshold를 정할 때 불균형이 따로 문제가 되는 것은 $q$가 모델을 쓸 곳의 class 비율을 담지 못할 때다. 예를 들어 점수가 calibration되어 있지 않거나, 학습 데이터의 class 비율이 쓸 곳과 다를 때다. Bishop은 class마다 같은 수를 뽑아 맞춘 데이터로 posterior probability를 학습했다면, 그 확률을 학습 데이터의 class 비율로 나누고 모델을 쓸 곳의 class 비율을 곱한 뒤 합이 1이 되게 다시 맞추라고 적는다 [@Bishop2006].
+
 ### 6.2 비용을 validation set에서 직접 잴 때
 
 점수를 확률로 믿기 어려우면 threshold마다 실제 비용을 세어 가장 작은 곳을 고른다. FP 하나의 비용을 1, FN 하나를 9로 두고 §2의 표에서 FP + 9 × FN을 계산한다.
@@ -309,7 +317,7 @@ $$c_{FP}(1 - q) < c_{FN}\,q \iff q > \frac{c_{FP}}{c_{FP} + c_{FN}}$$
 | FN | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
 | 비용 | 27 | 20 | 11 | 2 | 3 | 4 | 5 | 6 |
 
-threshold 0.8과 0.75의 비용은 28과 29다. 비용이 가장 작은 threshold는 0.4로, 비용이 2다. §6.1의 식이 주는 0.1에서는 비용이 5다. 이 예제의 점수가 calibration된 확률이라는 근거는 없고 예제도 10개뿐이어서, 식의 답과 직접 센 답이 다르다.
+threshold 0.8과 0.75의 비용은 28과 29다. 비용이 가장 작은 threshold는 0.4로, 비용이 2다. §6.1의 식이 주는 0.1에서는 세는 규칙에 따라 값이 갈린다. 식은 $q > 0.1$이라 점수가 0.1인 정상을 negative로 두어 FP 4, 비용 4다. 이 장의 규칙(점수가 threshold 이상)으로 세면 그 정상까지 positive라 비용 5다. $q = 0.1$에서는 두 기대 손실이 같으니 어느 쪽으로 넣어도 식의 뜻에는 어긋나지 않는다. 이 예제의 점수가 calibration된 확률이라는 근거는 없고 예제도 10개뿐이어서, 식의 답과 직접 센 답이 다르다.
 
 라이브러리도 이 방식을 쓴다. scikit-learn의 `TunedThresholdClassifierCV`는 내부 cross-validation(교차 검증)으로 주어진 metric을 최대로 하는 threshold를 고른다 [@ScikitLearn2026e]. scikit-learn의 신용 평가 예제는 나쁜 신용을 좋은 신용으로 잘못 예측하는 비용을 반대 실수의 평균 5배로 둔다 [@ScikitLearn2026e]. 그 비용으로 정한 metric이 가장 높은 threshold는 0.5보다 훨씬 낮았고, 조정한 모델은 precision이 크게 낮아진 대신 recall이 훨씬 높았다 [@ScikitLearn2026e].
 
