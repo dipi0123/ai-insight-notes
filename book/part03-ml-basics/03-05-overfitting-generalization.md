@@ -175,9 +175,9 @@ train MSE가 어디까지 내려갔는지 보면 무엇을 맞췄는지 알 수 
 
 ### 3.3 learning curve와 멈추는 시점
 
-Goodfellow 등은 objective function(목적 함수)을 시간에 따라 그린 곡선을 learning curve(학습 곡선)라 부른다 [@Goodfellow2016]. 이 책은 위 그림처럼 반복에 따라 train과 test의 지표를 함께 그린 곡선도 learning curve라 부른다. 곡선의 여러 모양을 읽는 법은 4.9장에서 본다.
+Goodfellow 등은 objective function(목적 함수)을 시간에 따라 그린 곡선을 learning curve(학습 곡선)라 부른다 [@Goodfellow2016]. 이 책은 위 그림처럼 반복에 따라 train과 test의 지표를 함께 그린 곡선도 learning curve라 부른다. 곡선의 여러 모양을 읽는 법은 [4.9장 §2](../part04-deep-learning/04-09-learning-curves.md#2-모양별로-읽기)에서 본다.
 
-위 결과대로라면 test MSE가 가장 낮은 반복에서 멈추면 된다. 실제 학습 알고리즘도 보통 local minimum(지역 최솟값)에서 멈추지 않고, validation set에서 잰 loss로 정한 early stopping(조기 종료) 기준에 따라 멈춘다 [@Goodfellow2016]. 이 기준은 overfitting이 시작될 때 멈추도록 설계한다 [@Goodfellow2016]. 이 절은 원리를 보이려고 test MSE로 곡선을 그렸지만, 멈출 반복을 test MSE로 고르면 [3.4장 §2](03-04-data-splits.md#2-고르면-점수가-부풀려진다)처럼 test set이 고르기에 쓰인다. 멈출 시점은 validation set으로 고르고, 그 절차는 4.10장에서 본다.
+위 결과대로라면 test MSE가 가장 낮은 반복에서 멈추면 된다. 실제 학습 알고리즘도 보통 local minimum(지역 최솟값)에서 멈추지 않고, validation set에서 잰 loss로 정한 early stopping(조기 종료) 기준에 따라 멈춘다 [@Goodfellow2016]. 이 기준은 overfitting이 시작될 때 멈추도록 설계한다 [@Goodfellow2016]. 이 절은 원리를 보이려고 test MSE로 곡선을 그렸지만, 멈출 반복을 test MSE로 고르면 [3.4장 §2](03-04-data-splits.md#2-고르면-점수가-부풀려진다)처럼 test set이 고르기에 쓰인다. 멈출 시점은 validation set으로 고르고, 그 절차는 [4.10장 §3.1](../part04-deep-learning/04-10-checkpoints-selection.md#31-절차)에서 본다.
 
 > **주의** 「오래 학습할수록 test error가 커진다」는 이 실험의 설정(parameter 41개, 예제 15개, noise standard deviation 0.3)에서 관찰한 것이다. 반복 횟수도 capacity처럼 결과를 바꾸는 hyperparameter이지만, 큰 neural network에서는 더 오래 학습하자 test error가 다시 줄어든 경우도 보고되었다(§6).
 
@@ -246,8 +246,8 @@ $$(\hat{f} - y)^2 = (\hat{f} - h)^2 - 2(\hat{f} - h)\epsilon + \epsilon^2$$
 |---|---|---|---|
 | 데이터를 더 모은다 | 학습 예제 수 | 차수 9: 예제 10개 0.479 → 100개 0.094 | 데이터와 모델 크기의 관계는 12.5장 |
 | capacity를 줄인다 | 차수, basis function 수, decision tree(결정 트리)의 깊이 | 예제 10개: 차수 9 0.479 → 차수 3 0.128 | tree 깊이는 [3.9장 §4.4](03-09-classical-ml.md#44-깊이는-hyperparameter다) |
-| penalty를 더하는 regularization | loss에 penalty를 더한다(weight decay) | 차수 9: $\lambda = 0$ 0.479 → $\lambda = 10^{-5}$ 0.124 | 기법은 4.6장 |
-| 학습을 일찍 멈춘다 | 반복 횟수 | §3: test MSE가 반복 20~40번에서 가장 낮다 | early stopping 절차는 4.10장 |
+| penalty를 더하는 regularization | loss에 penalty를 더한다(weight decay) | 차수 9: $\lambda = 0$ 0.479 → $\lambda = 10^{-5}$ 0.124 | 기법은 [4.6장](../part04-deep-learning/04-06-regularization-normalization.md) |
+| 학습을 일찍 멈춘다 | 반복 횟수 | §3: test MSE가 반복 20~40번에서 가장 낮다 | early stopping 절차는 [4.10장 §3](../part04-deep-learning/04-10-checkpoints-selection.md#3-early-stopping) |
 
 앞의 두 줄은 §2에서, 마지막 줄은 §3에서 보았다. 이 절은 penalty를 더하는 regularization을 본다. §5.2의 넓은 정의로는 학습을 일찍 멈추는 것도 regularization이다(§6).
 
@@ -308,7 +308,7 @@ Goodfellow 등의 그림도 같다. 차수 9에 $\lambda$가 아주 크면 상�
 
 $\lambda$도 차수처럼 hyperparameter다 [@Goodfellow2016]. 학습 데이터로는 고를 수 없다. weight와 $\lambda$를 함께 regularized error가 가장 작게 고르면 $\lambda = 0$인, regularization이 없는 해가 나온다 [@Bishop2006]. 위 출력에서도 train MSE는 $\lambda = 0$일 때 가장 작다. 그래서 $\lambda$는 validation set이나 cross-validation으로 고른다.
 
-어느 regularization이 가장 좋은지도 정해져 있지 않다. 가장 좋은 machine learning 알고리즘이 없듯이 가장 좋은 regularization도 없고, task에 맞는 형태를 골라야 한다 [@Goodfellow2016]. dropout, data augmentation(데이터 증강) 같은 다른 regularization 기법과 neural network에서의 weight decay는 4.6장에서 본다.
+어느 regularization이 가장 좋은지도 정해져 있지 않다. 가장 좋은 machine learning 알고리즘이 없듯이 가장 좋은 regularization도 없고, task에 맞는 형태를 골라야 한다 [@Goodfellow2016]. dropout, data augmentation(데이터 증강) 같은 다른 regularization 기법과 neural network에서의 weight decay는 [4.6장](../part04-deep-learning/04-06-regularization-normalization.md)에서 본다.
 
 > **핵심** regularization은 training error를 조금 내주고 generalization error를 줄이려는 수정이다. weight decay는 weight 제곱합에 $\lambda$를 곱해 loss에 더하고, $\lambda$는 validation set으로 고른다.
 
@@ -316,7 +316,7 @@ $\lambda$도 차수처럼 hyperparameter다 [@Goodfellow2016]. 학습 데이터�
 
 §2~§5의 그림은 capacity가 커지면 variance가 커져 결국 test error가 나빠진다는 것이었다. 큰 neural network에서는 이 그림만으로 설명되지 않는 관찰이 있다.
 
-Zhang 등은 image classification(이미지 분류)의 convolutional neural network(CNN, 합성곱 신경망)를 stochastic gradient descent(SGD, 확률적 경사 하강법) 계열 방법으로 학습하면 학습 데이터에 무작위로 붙인 label(라벨)도 쉽게 맞춘다는 것을 보였다 [@Zhang2017]. SGD는 데이터 일부로 gradient를 구하는 gradient descent이고, 4.5장에서 본다. label을 완전히 무작위로 바꿔도 training error가 0에 이르렀고, test error는 무작위로 찍는 것보다 낫지 않았다 [@Zhang2017]. 모델, 크기, hyperparameter, optimizer(옵티마이저)를 바꾸지 않고 label만 무작위로 바꿔도 test error와 training error의 차이를 크게 키울 수 있었다는 뜻이다 [@Zhang2017]. 이미지를 Gaussian noise로 바꾼 입력도 training error 0으로 맞췄다 [@Zhang2017]. neural network의 effective capacity가 dataset 전체를 외우기에 충분하다는 것이다 [@Zhang2017].
+Zhang 등은 image classification(이미지 분류)의 convolutional neural network(CNN, 합성곱 신경망)를 stochastic gradient descent(SGD, 확률적 경사 하강법) 계열 방법으로 학습하면 학습 데이터에 무작위로 붙인 label(라벨)도 쉽게 맞춘다는 것을 보였다 [@Zhang2017]. SGD는 데이터 일부로 gradient를 구하는 gradient descent이고, [4.5장 §1](../part04-deep-learning/04-05-optimizers-learning-rate.md#1-sgd-일부로-구한-gradient)에서 본다. label을 완전히 무작위로 바꿔도 training error가 0에 이르렀고, test error는 무작위로 찍는 것보다 낫지 않았다 [@Zhang2017]. 모델, 크기, hyperparameter, optimizer(옵티마이저)를 바꾸지 않고 label만 무작위로 바꿔도 test error와 training error의 차이를 크게 키울 수 있었다는 뜻이다 [@Zhang2017]. 이미지를 Gaussian noise로 바꾼 입력도 training error 0으로 맞췄다 [@Zhang2017]. neural network의 effective capacity가 dataset 전체를 외우기에 충분하다는 것이다 [@Zhang2017].
 
 이 network들은 논문 당시(2017) 진짜 label로 학습하는 image classification에서 state-of-the-art였던 모델이다 [@Zhang2017]. 같은 모델과 학습 절차가 진짜 label에서는 쓸 만한 classifier(분류기)를 만들고 무작위 label은 외우기만 하니, 모델과 학습 절차만 보는 capacity 척도로는 두 경우를 가를 수 없다. 저자들은 이 관찰이 VC dimension, Rademacher complexity, uniform stability 같은 기존 이론으로 큰 neural network의 generalization을 설명할 수 없음을 보인다고 해석한다 [@Zhang2017]. weight decay, dropout, data augmentation 같은 explicit regularization은 generalization을 개선할 수 있지만, training error와 test error의 차이를 줄이는 데 필요하지도 그것만으로 충분하지도 않았다 [@Zhang2017]. regularization은 early stopping처럼 implicit일 수도 있다 [@Zhang2017].
 
@@ -342,7 +342,7 @@ Nakkiran 등은 여러 deep learning(딥러닝) task에서 모델 크기를 키�
 - generalization은 학습에 쓰지 않은 새 입력에서 잘 동작하는 능력이다. training set으로 parameter를 골랐으므로 test error의 expectation은 training error의 expectation보다 크거나 같다. 새 데이터의 성능은 학습과 고르기에 쓰지 않은 데이터로 잰다.
 - training error가 충분히 낮지 않으면 underfitting, training error와 test error의 차이가 너무 크면 overfitting이다. $\sin(2\pi x)$ + noise의 예제 10개에서 차수 0·1은 underfitting, 차수 9는 train MSE 0에 test MSE 평균 0.479로 overfitting, 차수 3은 test MSE 0.128로 가장 좋았다.
 - capacity는 다양한 함수를 맞추는 능력이다. 키우면 training error는 줄고, generalization error는 U자 곡선을 그린다. capacity를 정하는 hyperparameter는 training set으로 고르면 늘 가장 큰 값을 고르므로 validation set으로 고른다. 데이터를 늘리면 같은 capacity에서도 차이가 준다(차수 9, 예제 100개에서 test MSE 0.094).
-- parameter 41개, 예제 15개인 모델을 gradient descent로 학습하자 train MSE는 계속 줄었지만 test MSE는 다섯 seed 모두 반복 20~40번에서 가장 낮았다가 커졌다. train MSE가 noise의 variance 0.09보다 낮아진 것은 noise까지 맞췄다는 뜻이다. 반복에 따른 이런 곡선이 learning curve이고, 읽는 법은 4.9장, early stopping은 4.10장에서 본다.
+- parameter 41개, 예제 15개인 모델을 gradient descent로 학습하자 train MSE는 계속 줄었지만 test MSE는 다섯 seed 모두 반복 20~40번에서 가장 낮았다가 커졌다. train MSE가 noise의 variance 0.09보다 낮아진 것은 noise까지 맞췄다는 뜻이다. 반복에 따른 이런 곡선이 learning curve이고, 읽는 법은 [4.9장](../part04-deep-learning/04-09-learning-curves.md), early stopping은 [4.10장 §3](../part04-deep-learning/04-10-checkpoints-selection.md#3-early-stopping)에서 본다.
 - squared loss의 expectation은 bias² + variance + noise로 나뉜다. training set 200개로 재면 차수 0은 bias² 0.498, 차수 9는 variance 0.559가 대부분이었고, 세 항의 합이 직접 잰 test MSE와 맞았다. 실무에서는 cross-validation으로 bias-variance tradeoff를 다룬다.
 - regularization은 training error가 아니라 generalization error를 줄이려는 수정이다. weight decay는 평균 loss에 $\lambda\lVert\mathbf{w}\rVert^2$을 더하고 linear model에서는 closed form으로 풀리며, $\lambda = 10^{-5}$에서 차수 9의 test MSE를 0.479에서 0.124로 낮췄다. $\lambda$가 너무 크면 underfitting한다.
 - 논문 당시(2017) state-of-the-art였던 image classification neural network도 무작위 label을 training error 0으로 외웠다. capacity를 더 키우거나 더 오래 학습하면 test error가 다시 줄어드는 double descent도 보고되었다. 큰 neural network에서는 parameter 수만으로 generalization을 설명할 수 없다.

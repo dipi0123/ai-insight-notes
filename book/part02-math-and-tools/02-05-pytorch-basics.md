@@ -237,7 +237,7 @@ torch.float16 65504.0 0.0009765625 inf
 torch.bfloat16 3.3895313892515355e+38 0.0078125 70144.0
 ```
 
-지수 비트가 8개인 bfloat16은 가장 큰 수가 float32와 거의 같은 약 $3.4 \times 10^{38}$이고, 지수 비트가 5개인 float16은 65504다. 그래서 70000을 float16에 담으면 [2.3장 §8.3](02-03-probability-statistics.md#83-overflow를-피하는-계산)의 overflow(오버플로)로 `inf`가 된다. 지수 비트는 나타낼 수 있는 크기의 범위를, 가수 비트는 그 범위 안의 자릿수를 정한다. bfloat16은 가장 큰 수가 float32와 거의 같지만, 가수 비트가 7개라 `eps`가 0.0078로 float16의 0.00098보다 크다. `eps`가 크면 이웃한 두 수의 간격이 그만큼 넓다. 앞에서 bfloat16이 1/3에서 더 멀었던 것도 이 때문이다. 간격은 수가 2배 커질 때마다 2배로 넓어진다. 70000이 놓인 $2^{16}$(65536)과 $2^{17}$ 사이에서 bfloat16의 간격은 $2^{16} \times 2^{-7} = 512$이고, 70000에 가장 가까운 512의 배수는 $137 \times 512 = 70144$다. 그래서 70000이 70144로 담겼다. 학습에서 어느 dtype을 언제 쓰는지는 4.8장에서 본다.
+지수 비트가 8개인 bfloat16은 가장 큰 수가 float32와 거의 같은 약 $3.4 \times 10^{38}$이고, 지수 비트가 5개인 float16은 65504다. 그래서 70000을 float16에 담으면 [2.3장 §8.3](02-03-probability-statistics.md#83-overflow를-피하는-계산)의 overflow(오버플로)로 `inf`가 된다. 지수 비트는 나타낼 수 있는 크기의 범위를, 가수 비트는 그 범위 안의 자릿수를 정한다. bfloat16은 가장 큰 수가 float32와 거의 같지만, 가수 비트가 7개라 `eps`가 0.0078로 float16의 0.00098보다 크다. `eps`가 크면 이웃한 두 수의 간격이 그만큼 넓다. 앞에서 bfloat16이 1/3에서 더 멀었던 것도 이 때문이다. 간격은 수가 2배 커질 때마다 2배로 넓어진다. 70000이 놓인 $2^{16}$(65536)과 $2^{17}$ 사이에서 bfloat16의 간격은 $2^{16} \times 2^{-7} = 512$이고, 70000에 가장 가까운 512의 배수는 $137 \times 512 = 70144$다. 그래서 70000이 70144로 담겼다. 학습에서 어느 dtype을 언제 쓰는지는 [4.8장 §5.4](../part04-deep-learning/04-08-gpu-memory.md#54-어느-dtype을-고르나)에서 본다.
 
 ### 3.3 shape 바꾸기와 합치기
 
@@ -388,7 +388,7 @@ flowchart TD
 
 그림: 실선은 forward에서 값을 계산하며 graph를 기록하는 방향이고, 점선은 `L.backward()`가 그 graph를 거꾸로 따라 단계마다의 derivative(도함수)를 곱해 내려오는 방향이다. 상자 아래 이름은 그 결과의 `grad_fn`이고, 끝에서 `w.grad`가 30이 된다.
 
-forward를 실행할 때마다 graph를 처음부터 새로 만들므로, Python의 `if`·`for` 같은 제어 흐름을 그대로 써도 된다 [@PyTorch2026]. 가능한 실행 경로를 미리 모두 정해 둘 필요 없이, 이번 실행에서 실제로 실행된 연산만 graph에 기록되어 미분된다 [@PyTorch2026]. `backward()`를 부른 뒤 autograd는 새 graph를 처음부터 채운다 [@PyTorch2026]. PyTorch 논문은 이것을 함수가 실행될 때마다 계산한 함수의 표현을 새로 쌓는 방식이라고 설명한다 [@Paszke2019]. backpropagation(역전파)이 graph를 어떤 순서로 돌아 계산을 줄이는지는 4.3장에서 본다.
+forward를 실행할 때마다 graph를 처음부터 새로 만들므로, Python의 `if`·`for` 같은 제어 흐름을 그대로 써도 된다 [@PyTorch2026]. 가능한 실행 경로를 미리 모두 정해 둘 필요 없이, 이번 실행에서 실제로 실행된 연산만 graph에 기록되어 미분된다 [@PyTorch2026]. `backward()`를 부른 뒤 autograd는 새 graph를 처음부터 채운다 [@PyTorch2026]. PyTorch 논문은 이것을 함수가 실행될 때마다 계산한 함수의 표현을 새로 쌓는 방식이라고 설명한다 [@Paszke2019]. backpropagation(역전파)이 graph를 어떤 순서로 돌아 계산을 줄이는지는 [4.3장 §4](../part04-deep-learning/04-03-backpropagation.md#4-network-전체-거꾸로-한-번)에서 본다.
 
 ### 4.3 backward()는 scalar에서 시작한다
 
@@ -445,7 +445,7 @@ tensor(30.)
 
 `backward()`를 두 번 부르자 `w.grad`는 30이 아니라 60이 됐다. `w.grad = None`으로 비운 뒤에는 다시 30이다. 반복마다 forward를 다시 계산한 것은, 기본값에서는 gradient 계산에 쓴 graph가 `backward()` 뒤에 해제되기 때문이다 [@PyTorch2026]. 같은 graph에서 `backward()`를 두 번 부르면 §6의 오류가 난다.
 
-학습 코드에서는 `.grad`를 비우는 일을 optimizer(옵티마이저)가 맡는다. optimizer는 `backward()`가 구한 gradient로 parameter를 고치는(update) 객체이고, 고칠 parameter의 gradient를 비우는 `zero_grad()`도 가진다 [@PyTorch2026]. `zero_grad()`는 기본값에서 gradient를 0 대신 None으로 둔다 [@PyTorch2026]. optimizer는 4.5장에서, 학습 루프는 [3.1장 §2.1](../part03-ml-basics/03-01-model-loss-optimization.md#21-알고리즘은-부품의-조합이다)·[3.2장 §5](../part03-ml-basics/03-02-build-linear-regression.md#5-학습-루프)·4.11장에서 본다. 이 누적을 일부러 이용하는 기법이 4.8장의 gradient accumulation이다.
+학습 코드에서는 `.grad`를 비우는 일을 optimizer(옵티마이저)가 맡는다. optimizer는 `backward()`가 구한 gradient로 parameter를 고치는(update) 객체이고, 고칠 parameter의 gradient를 비우는 `zero_grad()`도 가진다 [@PyTorch2026]. `zero_grad()`는 기본값에서 gradient를 0 대신 None으로 둔다 [@PyTorch2026]. optimizer는 [4.5장](../part04-deep-learning/04-05-optimizers-learning-rate.md)에서, 학습 루프는 [3.1장 §2.1](../part03-ml-basics/03-01-model-loss-optimization.md#21-알고리즘은-부품의-조합이다)·[3.2장 §5](../part03-ml-basics/03-02-build-linear-regression.md#5-학습-루프)·[4.11장 §4](../part04-deep-learning/04-11-build-training-loop.md#4-학습-루프)에서 본다. 이 누적을 일부러 이용하는 기법이 [4.8장 §6](../part04-deep-learning/04-08-gpu-memory.md#6-gradient-accumulation)의 gradient accumulation이다.
 
 ### 4.5 gradient가 필요 없을 때: no_grad와 detach
 
@@ -732,7 +732,7 @@ CUDA에서는 오류의 위치를 읽을 때 하나 더 볼 것이 있다. 비�
 | autograd와 automatic differentiation | automatic differentiation은 chain rule로 gradient를 계산하는 방법의 이름이다([2.2장 §5.3](02-02-derivatives-gradients.md#53-학습에는-쓰지-않는-까닭)). autograd는 그 방법을 구현한 PyTorch의 엔진(`torch.autograd`)이다 [@PyTorch2026] |
 | autograd와 finite difference(유한 차분) | autograd는 기록한 graph를 따라 chain rule로 gradient를 한 번의 `backward()`로 계산한다. finite difference는 parameter마다 loss를 다시 계산하는 근사로, 검산에 쓴다([2.2장 §5.3](02-02-derivatives-gradients.md#53-학습에는-쓰지-않는-까닭)) |
 | GPU·CUDA·MPS | GPU는 칩이다. PyTorch에서 NVIDIA GPU는 device `cuda`, Mac의 GPU는 device `mps`로 쓴다. dtype 같은 device별 제약(§5.3)만 지키면 같은 코드가 device만 바꿔 돈다 |
-| `.grad` 누적과 gradient accumulation | `.grad` 누적은 `backward()`의 기본 동작이다. gradient accumulation은 그 동작을 일부러 이용하는 4.8장의 기법이다 |
+| `.grad` 누적과 gradient accumulation | `.grad` 누적은 `backward()`의 기본 동작이다. gradient accumulation은 그 동작을 일부러 이용하는 [4.8장 §6](../part04-deep-learning/04-08-gpu-memory.md#6-gradient-accumulation)의 기법이다 |
 | CPU tensor와 accelerator tensor 섞기 | device가 다른 tensor끼리 계산하면 오류가 난다. CPU에 있는 axis가 0개인 tensor(scalar tensor, `dim()`이 0)만 예외로 자동으로 옮겨진다. 원소가 하나여도 shape가 `(1,)`이면 예외가 아니다 |
 
 > **표준과 관례** device를 고르는 코드는 한 가지로 정해져 있지 않다. PyTorch의 CUDA semantics 문서는 `torch.cuda.is_available()`로 `cuda`와 `cpu` 가운데 하나를 고르는 흔한 패턴을 보인다 [@PyTorch2026]. 이 패턴은 MPS를 고르지 않는다. PyTorch 공식 Tensors 튜토리얼은 `torch.accelerator.is_available()`과 `current_accelerator()`를 쓴다 [@PyTorch2026]. 이 책은 튜토리얼의 방식을 따른다. 어느 쪽이든 나머지 코드는 `.to(device)`와 `device=` 인자만 쓰면 된다.

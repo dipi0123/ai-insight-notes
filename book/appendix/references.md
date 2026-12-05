@@ -8,7 +8,9 @@
 - **@Amershi2019** · Saleema Amershi 외. 「Software Engineering for Machine Learning: A Case Study」. ICSE-SEIP, 2019. https://doi.org/10.1109/ICSE-SEIP.2019.00042
 - **@Arazo2019** · Eric Arazo, Diego Ortego, Paul Albert, Noel E. O'Connor, Kevin McGuinness. 「Pseudo-Labeling and Confirmation Bias in Deep Semi-Supervised Learning」. arXiv, 2019. https://arxiv.org/abs/1908.02983
 - **@Artstein2008** · Ron Artstein, Massimo Poesio. 「Inter-Coder Agreement for Computational Linguistics」. Computational Linguistics 34(4), 2008. https://aclanthology.org/J08-4004/
+- **@Ba2016** · Jimmy Lei Ba, Jamie Ryan Kiros, Geoffrey E. Hinton. 「Layer Normalization」. arXiv, 2016. https://arxiv.org/abs/1607.06450
 - **@Barz2020** · Björn Barz, Joachim Denzler. 「Do We Train on Test Data? Purging CIFAR of Near-Duplicates」. Journal of Imaging, 2020. https://arxiv.org/abs/1902.00423
+- **@Baydin2018** · Atılım Güneş Baydin, Barak A. Pearlmutter, Alexey Andreyevich Radul, Jeffrey Mark Siskind. 「Automatic Differentiation in Machine Learning: a Survey」. Journal of Machine Learning Research 18(153), 2018. https://jmlr.org/papers/v18/17-468.html
 - **@Belkin2018** · Mikhail Belkin, Daniel Hsu, Siyuan Ma, Soumik Mandal. 「Reconciling modern machine learning practice and the bias-variance trade-off」. arXiv, 2018. https://arxiv.org/abs/1812.11118
 - **@Bishop2006** · Christopher M. Bishop. 「Pattern Recognition and Machine Learning」. Springer, 2006. https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf
 - **@Bommasani2021** · Rishi Bommasani 외. 「On the Opportunities and Risks of Foundation Models」. Stanford CRFM 보고서(arXiv), 2021. https://arxiv.org/abs/2108.07258
@@ -20,17 +22,22 @@
 - **@Carion2020** · Nicolas Carion 외. 「End-to-End Object Detection with Transformers」. ECCV, 2020. https://arxiv.org/abs/2005.12872
 - **@Caruana1997** · Rich Caruana. 「Multitask Learning」. Machine Learning, 1997. https://link.springer.com/article/10.1023/A:1007379606734
 - **@Chen2016** · Tianqi Chen, Carlos Guestrin. 「XGBoost: A Scalable Tree Boosting System」. KDD, 2016. https://arxiv.org/abs/1603.02754
+- **@Chen2016b** · Tianqi Chen, Bing Xu, Chiyuan Zhang, Carlos Guestrin. 「Training Deep Nets with Sublinear Memory Cost」. arXiv, 2016. https://arxiv.org/abs/1604.06174
 - **@Chinchor1992** · Nancy Chinchor. 「MUC-4 Evaluation Metrics」. Fourth Message Understanding Conference (MUC-4), 1992. https://aclanthology.org/M92-1002/
 - **@Christiano2017** · Paul Christiano 외. 「Deep Reinforcement Learning from Human Preferences」. NeurIPS, 2017. https://arxiv.org/abs/1706.03741
 - **@CompVis2022** · CompVis. 「Stable Diffusion v1-4 모델 카드」. Hugging Face, 2022. https://huggingface.co/CompVis/stable-diffusion-v1-4
+- **@Dauphin2014** · Yann N. Dauphin, Razvan Pascanu, Caglar Gulcehre, Kyunghyun Cho, Surya Ganguli, Yoshua Bengio. 「Identifying and attacking the saddle point problem in high-dimensional non-convex optimization」. NeurIPS, 2014. https://papers.nips.cc/paper_files/paper/2014/hash/04192426585542c54b96ba14445be996-Abstract.html
 - **@DeepSeekAI2025** · DeepSeek-AI 외. 「DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning」. Nature 645, 2025. https://arxiv.org/abs/2501.12948
 - **@Deisenroth2020** · Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong. 「Mathematics for Machine Learning」. Cambridge University Press, 2020. https://mml-book.com
 - **@DeLange2021** · Matthias De Lange 외. 「A continual learning survey: Defying forgetting in classification tasks」. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2021. https://arxiv.org/abs/1909.08383
 - **@Devlin2019** · Jacob Devlin 외. 「BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding」. NAACL, 2019. https://arxiv.org/abs/1810.04805
 - **@Dosovitskiy2021** · Alexey Dosovitskiy 외. 「An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale」. ICLR, 2021. https://arxiv.org/abs/2010.11929
 - **@Dror2018** · Rotem Dror, Gili Baumer, Segev Shlomov, Roi Reichart. 「The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing」. ACL, 2018. https://aclanthology.org/P18-1128/
+- **@Duchi2011** · John Duchi, Elad Hazan, Yoram Singer. 「Adaptive Subgradient Methods for Online Learning and Stochastic Optimization」. Journal of Machine Learning Research, 2011. https://jmlr.org/papers/volume12/duchi11a/duchi11a.pdf
 - **@Flach2015** · Peter Flach, Meelis Kull. 「Precision-Recall-Gain Curves: PR Analysis Done Right」. NeurIPS, 2015. https://papers.nips.cc/paper_files/paper/2015/hash/33e8075e9970de0cfea955afd4644bb2-Abstract.html
 - **@Gama2014** · João Gama 외. 「A Survey on Concept Drift Adaptation」. ACM Computing Surveys 46(4), 2014. https://doi.org/10.1145/2523813
+- **@Glorot2010** · Xavier Glorot, Yoshua Bengio. 「Understanding the difficulty of training deep feedforward neural networks」. AISTATS(PMLR 9), 2010. https://proceedings.mlr.press/v9/glorot10a.html
+- **@Glorot2011** · Xavier Glorot, Antoine Bordes, Yoshua Bengio. 「Deep Sparse Rectifier Neural Networks」. AISTATS(PMLR 15), 2011. https://proceedings.mlr.press/v15/glorot11a.html
 - **@Goodfellow2014** · Ian J. Goodfellow 외. 「Generative Adversarial Nets」. arXiv, 2014. https://arxiv.org/abs/1406.2661
 - **@Goodfellow2016** · Ian Goodfellow, Yoshua Bengio, Aaron Courville. 「Deep Learning」. MIT Press, 2016. https://www.deeplearningbook.org/
 - **@Google2026** · Google for Developers. 「Machine Learning Glossary」. 웹 문서, 2026년 11월 확인. https://developers.google.com/machine-learning/glossary
@@ -38,9 +45,15 @@
 - **@Google2026c** · Google for Developers. 「Machine Learning Crash Course: Datasets: Dividing the original dataset」. 웹 문서, 2026년 11월 확인. https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
 - **@Google2026d** · Google for Developers. 「Machine Learning Crash Course: Classification」(Thresholds and the confusion matrix; Accuracy, recall, precision, and related metrics). 웹 문서, 2026년 12월 확인. https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
 - **@Google2026e** · Google for Developers. 「Machine Learning Crash Course: Classification: ROC and AUC」. 웹 문서, 2026년 12월 확인. https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc
+- **@Google2026f** · Google for Developers. 「Machine Learning Crash Course: Linear regression: Hyperparameters」. 웹 문서, 2026년 12월 확인. https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters
+- **@Google2026g** · Google for Developers. 「Machine Learning Crash Course: Datasets: Class-imbalanced datasets」. 웹 문서, 2026년 12월 확인. https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets
+- **@Google2026h** · Google for Developers. 「Machine Learning Crash Course: Datasets, generalization, and overfitting」(Overfitting; Overfitting: Interpreting loss curves). 웹 문서, 2026년 12월 확인. https://developers.google.com/machine-learning/crash-course/overfitting/interpreting-loss-curves
+- **@Goyal2017** · Priya Goyal 외. 「Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour」. arXiv, 2017. https://arxiv.org/abs/1706.02677
 - **@Grinsztajn2022** · Leo Grinsztajn, Edouard Oyallon, Gael Varoquaux. 「Why do tree-based models still outperform deep learning on typical tabular data?」. NeurIPS Datasets and Benchmarks Track, 2022. https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html
 - **@Guo2017** · Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger. 「On Calibration of Modern Neural Networks」. ICML(PMLR 70), 2017. https://proceedings.mlr.press/v70/guo17a/guo17a.pdf
+- **@He2015** · Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun. 「Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification」. ICCV, 2015. https://openaccess.thecvf.com/content_iccv_2015/html/He_Delving_Deep_into_ICCV_2015_paper.html
 - **@He2016** · Kaiming He 외. 「Deep Residual Learning for Image Recognition」. CVPR, 2016. https://arxiv.org/abs/1512.03385
+- **@Hendrycks2016** · Dan Hendrycks, Kevin Gimpel. 「Gaussian Error Linear Units (GELUs)」. arXiv, 2016. https://arxiv.org/abs/1606.08415
 - **@Hinton2015** · Geoffrey Hinton, Oriol Vinyals, Jeff Dean. 「Distilling the Knowledge in a Neural Network」. NIPS Deep Learning and Representation Learning Workshop, 2015. https://arxiv.org/abs/1503.02531
 - **@Ho2020** · Jonathan Ho, Ajay Jain, Pieter Abbeel. 「Denoising Diffusion Probabilistic Models」. NeurIPS, 2020. https://arxiv.org/abs/2006.11239
 - **@Hu2021** · Edward Hu 외. 「LoRA: Low-Rank Adaptation of Large Language Models」. arXiv, 2021. https://arxiv.org/abs/2106.09685
@@ -52,11 +65,17 @@
 - **@HuggingFace2026e** · Hugging Face. 「Transformers documentation」(Transformers, Loading models, Customizing models, GPU memory usage, Mixed precision training). 웹 문서, 2026년 11월 확인. https://huggingface.co/docs/transformers/models
 - **@HuggingFace2026f** · Hugging Face. 「Datasets documentation」(Datasets, Load a dataset from the Hub, Load, Cache management). 웹 문서, 2026년 11월 확인. https://huggingface.co/docs/datasets/load_hub
 - **@HuggingFace2026g** · Hugging Face. 「Safetensors」(Safetensors 문서와 v0.8.0 README). 웹 문서, 2026년 11월 확인. https://huggingface.co/docs/safetensors/index
+- **@HuggingFace2026h** · Hugging Face. 「Transformers documentation」(Trainer, TrainingArguments, v5.25.0). 웹 문서, 2026년 12월 확인. https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/trainer
+- **@HuggingFace2026i** · Hugging Face. 「Transformers documentation」(Gradient accumulation, Gradient checkpointing). 웹 문서, 2026년 12월 확인. https://huggingface.co/docs/transformers/grad_accumulation
+- **@HuggingFace2026j** · Hugging Face. 「Transformers documentation」(Callbacks, v5.25.0). 웹 문서, 2026년 12월 확인. https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/callback
+- **@HuggingFace2026k** · Hugging Face. 「Datasets documentation」(Load image data, Dataset features, Installation, Use with PyTorch, 소스 setup.py v5.2.0). 웹 문서, 2026년 12월 확인. https://huggingface.co/docs/datasets/image_load
+- **@Ioffe2015** · Sergey Ioffe, Christian Szegedy. 「Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift」. ICML, 2015. https://proceedings.mlr.press/v37/ioffe15.html
 - **@Jouppi2017** · Norman P. Jouppi 외. 「In-Datacenter Performance Analysis of a Tensor Processing Unit」. ISCA, 2017. https://arxiv.org/abs/1704.04760
 - **@Kairouz2019** · Peter Kairouz 외. 「Advances and Open Problems in Federated Learning」. arXiv, 2019. https://arxiv.org/abs/1912.04977
 - **@Kapoor2022** · Sayash Kapoor, Arvind Narayanan. 「Leakage and the Reproducibility Crisis in ML-based Science」. arXiv, 2022. https://arxiv.org/abs/2207.07048
 - **@Kapoor2024** · Sayash Kapoor 외. 「On the Societal Impact of Open Foundation Models」. arXiv, 2024. https://arxiv.org/abs/2403.07918
 - **@Kingma2013** · Diederik P. Kingma, Max Welling. 「Auto-Encoding Variational Bayes」. arXiv, 2013. https://arxiv.org/abs/1312.6114
+- **@Kingma2015** · Diederik P. Kingma, Jimmy Ba. 「Adam: A Method for Stochastic Optimization」. ICLR, 2015. https://arxiv.org/abs/1412.6980
 - **@Kirillov2019** · Alexander Kirillov 외. 「Panoptic Segmentation」. CVPR, 2019. https://arxiv.org/abs/1801.00868
 - **@Kirillov2023** · Alexander Kirillov 외. 「Segment Anything」. ICCV, 2023. https://arxiv.org/abs/2304.02643
 - **@Kirkpatrick2017** · James Kirkpatrick 외. 「Overcoming catastrophic forgetting in neural networks」. Proceedings of the National Academy of Sciences, 2017. https://arxiv.org/abs/1612.00796
@@ -67,15 +86,21 @@
 - **@LeCun2024** · Yann LeCun, Corinna Cortes, Christopher J. C. Burges. 「MNIST 데이터셋 카드(ylecun/mnist)」. Hugging Face, 2024. https://huggingface.co/datasets/ylecun/mnist
 - **@Lewis1994** · David D. Lewis, William A. Gale. 「A Sequential Algorithm for Training Text Classifiers」. SIGIR, 1994. https://arxiv.org/abs/cmp-lg/9407020
 - **@Lhoest2021** · Quentin Lhoest 외. 「Datasets: A Community Library for Natural Language Processing」. EMNLP System Demonstrations, 2021. https://aclanthology.org/2021.emnlp-demo.21
+- **@Lightning2026** · Lightning AI. 「PyTorch Lightning source」(src/lightning/pytorch/callbacks/early_stopping.py, v2.5.1). GitHub 소스 코드, 2026년 12월 확인. https://raw.githubusercontent.com/Lightning-AI/pytorch-lightning/2.5.1/src/lightning/pytorch/callbacks/early_stopping.py
+- **@Loshchilov2017** · Ilya Loshchilov, Frank Hutter. 「SGDR: Stochastic Gradient Descent with Warm Restarts」. ICLR, 2017. https://arxiv.org/abs/1608.03983
+- **@Loshchilov2019** · Ilya Loshchilov, Frank Hutter. 「Decoupled Weight Decay Regularization」. ICLR, 2019. https://arxiv.org/abs/1711.05101
 - **@Mahajan2018** · Dhruv Mahajan 외. 「Exploring the Limits of Weakly Supervised Pretraining」. ECCV, 2018. https://arxiv.org/abs/1805.00932
 - **@MaierHein2024** · Lena Maier-Hein 외. 「Metrics Reloaded: Recommendations for image analysis validation」. Nature Methods, 2024. https://arxiv.org/abs/2206.01653
 - **@McCarthy1955** · John McCarthy, Marvin L. Minsky, Nathaniel Rochester, Claude E. Shannon. 「A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence」. 1955년 제안서, AI Magazine 27(4)에 2006년 재수록. https://doi.org/10.1609/aimag.v27i4.1904 (원문 PDF: http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf)
 - **@McMahan2017** · H. Brendan McMahan 외. 「Communication-Efficient Learning of Deep Networks from Decentralized Data」. AISTATS, 2017. https://proceedings.mlr.press/v54/mcmahan17a.html
 - **@Meta2024** · Meta. 「Meta-Llama-3-8B-Instruct 모델 카드」. Hugging Face, 2024. https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct
 - **@Meta2026** · Meta. 「segment-anything」 GitHub 저장소 README. 웹 문서, 2026년 11월 확인. https://github.com/facebookresearch/segment-anything
+- **@Micikevicius2018** · Paulius Micikevicius 외. 「Mixed Precision Training」. ICLR, 2018. https://arxiv.org/abs/1710.03740
 - **@Microsoft2026** · Microsoft. 「Azure Virtual Machines·Azure Machine Learning documentation」(About Azure Spot Virtual Machines, States and billing status, Sizes overview, N-series GPU driver setup for Linux, What is an Azure Machine Learning compute instance?). 웹 문서, 2026년 11월 확인. https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms
 - **@Mitchell1997** · Tom M. Mitchell. 「Machine Learning」. McGraw Hill, 1997. http://www.cs.cmu.edu/~tom/mlbook.html
 - **@Mitchell2019** · Margaret Mitchell 외. 「Model Cards for Model Reporting」. Conference on Fairness, Accountability, and Transparency (FAT*), 2019. https://arxiv.org/abs/1810.03993
+- **@Montufar2014** · Guido Montúfar, Razvan Pascanu, Kyunghyun Cho, Yoshua Bengio. 「On the Number of Linear Regions of Deep Neural Networks」. NeurIPS, 2014. https://arxiv.org/abs/1402.1869
+- **@Muller2019** · Rafael Müller, Simon Kornblith, Geoffrey Hinton. 「When Does Label Smoothing Help?」. NeurIPS, 2019. https://arxiv.org/abs/1906.02629
 - **@Nakkiran2019** · Preetum Nakkiran, Gal Kaplun, Yamini Bansal, Tristan Yang, Boaz Barak, Ilya Sutskever. 「Deep Double Descent: Where Bigger Models and More Data Hurt」. arXiv, 2019. https://arxiv.org/abs/1912.02292
 - **@Northcutt2021** · Curtis G. Northcutt, Anish Athalye, Jonas Mueller. 「Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks」. NeurIPS Datasets and Benchmarks Track, 2021. https://arxiv.org/abs/2103.14749
 - **@NumPy2026** · NumPy Developers. 「NumPy User Guide and Reference」(NumPy v2.5 Manual: Broadcasting, quickstart, numpy.matmul·reshape·transpose·mean·linalg.matrix_rank·random.Generator.choice·random.Generator.normal·random.Generator.uniform·random.default_rng·linalg.lstsq·linalg.solve·linalg.inv·linalg.eigvalsh·errstate, Copies and views, What is NumPy?, Glossary). 웹 문서, 2026년 11월 확인. https://numpy.org/doc/stable/user/basics.broadcasting.html
@@ -87,40 +112,59 @@
 - **@Opitz2019** · Juri Opitz, Sebastian Burst. 「Macro F1 and Macro F1」. arXiv, 2019. https://arxiv.org/abs/1911.03347
 - **@OSI2024** · Open Source Initiative. 「The Open Source AI Definition」 1.0. 웹 문서, 2024. https://opensource.org/ai/open-source-ai-definition
 - **@Ouyang2022** · Long Ouyang 외. 「Training Language Models to Follow Instructions with Human Feedback」. NeurIPS, 2022. https://arxiv.org/abs/2203.02155
+- **@Pascanu2013** · Razvan Pascanu, Tomas Mikolov, Yoshua Bengio. 「On the difficulty of training recurrent neural networks」. ICML(PMLR 28), 2013. https://proceedings.mlr.press/v28/pascanu13.html
 - **@Paszke2019** · Adam Paszke 외. 「PyTorch: An Imperative Style, High-Performance Deep Learning Library」. NeurIPS, 2019. https://arxiv.org/abs/1912.01703
 - **@Patterson2022** · David Patterson 외. 「The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink」. IEEE Computer 55(7), 2022. https://doi.org/10.1109/MC.2022.3148714
 - **@Peebles2023** · William Peebles, Saining Xie. 「Scalable Diffusion Models with Transformers」. ICCV, 2023. https://arxiv.org/abs/2212.09748
+- **@Pillow2026** · Pillow Contributors. 「Pillow」(LICENSE, docs/handbook/concepts.rst, 13.0.0 태그). GitHub 소스, 2026년 12월 확인. https://github.com/python-pillow/Pillow/blob/13.0.0/LICENSE
 - **@PyTorch2026** · PyTorch Contributors. 「PyTorch 2.11 documentation」(torch.nn.Linear, torch.nn.Conv2d, torch.nn.Embedding, torch.Tensor, torch.Tensor.backward, torch.autograd.backward, torch.get_default_dtype, torch.nn.BCELoss, Tensor Attributes, torch.from_numpy, torch.no_grad, torch.manual_seed, torch.accelerator, torch.mps, Autograd mechanics, CUDA semantics, MPS backend, Reproducibility, Broadcasting semantics, Numerical accuracy, 튜토리얼 Tensors·A Gentle Introduction to torch.autograd. MPS backend의 float64 절은 2.15 문서). 웹 문서, 2026년 11월 확인. https://docs.pytorch.org/docs/2.11/generated/torch.nn.Linear.html
 - **@PyTorch2026b** · PyTorch Foundation. 「Start Locally」·「Previous PyTorch Versions」와 torch.amp(PyTorch 2.11 문서). 웹 문서, 2026년 11월 확인. https://pytorch.org/get-started/locally/
+- **@PyTorch2026c** · PyTorch Contributors. 「PyTorch 2.11 documentation」(torch.utils.data, torch.optim, torch.optim.lr_scheduler.OneCycleLR). 웹 문서, 2026년 12월 확인. https://docs.pytorch.org/docs/2.11/data.html
+- **@PyTorch2026d** · PyTorch Contributors. 「PyTorch 2.11 documentation」(torch.nn.Module, torch.nn.Sequential, torch.nn.ReLU, torch.nn.Tanh, torch.nn.Sigmoid, torch.nn.GELU, torch.optim.SGD, 튜토리얼 Build the Neural Network). 웹 문서, 2026년 12월 확인. https://docs.pytorch.org/docs/2.11/generated/torch.nn.Module.html
+- **@PyTorch2026e** · PyTorch Contributors. 「PyTorch 2.11 documentation」(Extending PyTorch: Extending torch.autograd, torch.autograd, torch.autograd.gradcheck.gradcheck, torch.nn.CrossEntropyLoss, torch.nn.NLLLoss, torch.nn.LogSoftmax, torch.logsumexp, torch.nn.functional.cross_entropy, torch.nn.BCEWithLogitsLoss, torch.nn.MSELoss, torch.nn.L1Loss, torch.nn.HuberLoss, torch.nn.SmoothL1Loss, torch.nn.GaussianNLLLoss). 웹 문서, 2026년 12월 확인. https://docs.pytorch.org/docs/2.11/notes/extending.html
+- **@PyTorch2026f** · PyTorch Contributors. 「PyTorch 2.11 documentation」(torch.optim.Adam, torch.optim.AdamW, torch.optim.RMSprop, torch.optim.Adagrad, torch.optim.Optimizer.add_param_group, torch.optim.lr_scheduler.StepLR, torch.optim.lr_scheduler.CosineAnnealingLR, torch.optim.lr_scheduler.LinearLR, torch.optim.lr_scheduler.SequentialLR, torch.optim.lr_scheduler.LambdaLR, torch.optim.lr_scheduler.CosineAnnealingWarmRestarts, 소스 torch/optim/adam.py v2.11.0). 웹 문서, 2026년 12월 확인. https://docs.pytorch.org/docs/2.11/generated/torch.optim.Adam.html
+- **@PyTorch2026g** · PyTorch Contributors. 「PyTorch 2.11 documentation」(torch.nn.Dropout, torch.nn.BatchNorm1d, torch.nn.BatchNorm2d, torch.nn.LayerNorm, torch.nn.GroupNorm). 웹 문서, 2026년 12월 확인. https://docs.pytorch.org/docs/2.11/generated/torch.nn.Dropout.html
+- **@PyTorch2026h** · PyTorch Contributors. 「PyTorch 2.11 documentation」(torch.nn.init, torch.nn.utils.clip_grad_norm_, torch.nn.utils.clip_grad_value_, 소스 torch/nn/modules/linear.py·torch/nn/init.py·torch/nn/utils/clip_grad.py v2.11.0). 웹 문서, 2026년 12월 확인. https://docs.pytorch.org/docs/2.11/nn.init.html
+- **@PyTorch2026i** · PyTorch Contributors. 「PyTorch 2.11 documentation」(torch.utils.checkpoint, Automatic Mixed Precision examples, torch.cuda.memory.memory_allocated, torch.cuda.memory.memory_reserved, torch.cuda.memory.max_memory_allocated, torch.cuda.memory.memory_summary, torch.cuda.OutOfMemoryError, torch.Tensor.element_size, torch.numel, torch.mps.current_allocated_memory, torch.mps.driver_allocated_memory, torch.mps.recommended_max_memory, 소스 torch/amp/grad_scaler.py·torch/optim/optimizer.py v2.11.0, torch.optim.lr_scheduler.ReduceLROnPlateau). 웹 문서, 2026년 12월 확인. https://docs.pytorch.org/docs/2.11/checkpoint.html
+- **@PyTorch2026j** · PyTorch Contributors. 「PyTorch 2.11 documentation」(torch.load, Serialization semantics, torch.get_rng_state, torch.set_rng_state, torch.Generator, torch.optim.Optimizer.state_dict, torch.optim.Optimizer.load_state_dict, 튜토리얼 Saving and Loading Models). 웹 문서, 2026년 12월 확인. https://docs.pytorch.org/docs/2.11/generated/torch.load.html
+- **@PyTorch2026k** · PyTorch Contributors. 「PyTorch 2.11 documentation」(torch.get_num_threads, torch.set_num_threads, 튜토리얼 Datasets & DataLoaders·Optimizing Model Parameters). 웹 문서, 2026년 12월 확인. https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html
 - **@Radford2018** · Alec Radford 외. 「Improving Language Understanding by Generative Pre-Training」. OpenAI 사전 인쇄본, 2018. https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
 - **@Radford2021** · Alec Radford 외. 「Learning Transferable Visual Models From Natural Language Supervision」. ICML, 2021. https://arxiv.org/abs/2103.00020
 - **@Radford2023** · Alec Radford 외. 「Robust Speech Recognition via Large-Scale Weak Supervision」. ICML, 2023. https://arxiv.org/abs/2212.04356
 - **@Rafailov2023** · Rafael Rafailov 외. 「Direct Preference Optimization: Your Language Model is Secretly a Reward Model」. NeurIPS, 2023. https://arxiv.org/abs/2305.18290
+- **@Rajbhandari2019** · Samyam Rajbhandari, Jeff Rasley, Olatunji Ruwase, Yuxiong He. 「ZeRO: Memory Optimizations Toward Training Trillion Parameter Models」. arXiv, 2019. https://arxiv.org/abs/1910.02054
 - **@Ratner2017** · Alexander Ratner 외. 「Snorkel: Rapid Training Data Creation with Weak Supervision」. Proceedings of the VLDB Endowment, 2017. https://arxiv.org/abs/1711.10160
 - **@Redmon2016** · Joseph Redmon 외. 「You Only Look Once: Unified, Real-Time Object Detection」. CVPR, 2016. https://arxiv.org/abs/1506.02640
 - **@Redmon2017** · Joseph Redmon, Ali Farhadi. 「YOLO9000: Better, Faster, Stronger」. CVPR, 2017. https://arxiv.org/abs/1612.08242
 - **@Ren2020** · Pengzhen Ren 외. 「A Survey of Deep Active Learning」. arXiv, 2020. https://arxiv.org/abs/2009.00236
 - **@Rombach2022** · Robin Rombach 외. 「High-Resolution Image Synthesis with Latent Diffusion Models」. CVPR, 2022. https://arxiv.org/abs/2112.10752
 - **@Ruder2017** · Sebastian Ruder. 「An Overview of Multi-Task Learning in Deep Neural Networks」. arXiv, 2017. https://arxiv.org/abs/1706.05098
+- **@Rumelhart1986** · David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams. 「Learning representations by back-propagating errors」. Nature 323, 1986. https://doi.org/10.1038/323533a0
 - **@Russakovsky2015** · Olga Russakovsky 외. 「ImageNet Large Scale Visual Recognition Challenge」. arXiv, 2015. https://arxiv.org/abs/1409.0575
 - **@Samuel1959** · Arthur L. Samuel. 「Some Studies in Machine Learning Using the Game of Checkers」. IBM Journal of Research and Development 3(3), 1959. https://doi.org/10.1147/rd.33.0210 (재수록본 스캔: https://people.csail.mit.edu/brooks/idocs/Samuel.pdf)
+- **@Santurkar2018** · Shibani Santurkar, Dimitris Tsipras, Andrew Ilyas, Aleksander Mądry. 「How Does Batch Normalization Help Optimization?」. NeurIPS, 2018. https://arxiv.org/abs/1805.11604
 - **@ScikitLearn2026** · scikit-learn developers. 「scikit-learn User Guide」(scikit-learn 1.9.1: Cross-validation: evaluating estimator performance, Common pitfalls and recommended practices, Nearest Neighbors). 웹 문서, 2026년 11월 확인. https://scikit-learn.org/stable/modules/cross_validation.html
 - **@ScikitLearn2026b** · scikit-learn developers. 「scikit-learn User Guide」(scikit-learn 1.9.1: Metrics and scoring: quantifying the quality of predictions). 웹 문서, 2026년 11월 확인. https://scikit-learn.org/stable/modules/model_evaluation.html
 - **@ScikitLearn2026c** · scikit-learn developers. 「scikit-learn API Reference」(scikit-learn 1.9.1: sklearn.metrics.f1_score, sklearn.metrics.precision_recall_fscore_support). 웹 문서, 2026년 12월 확인. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html
 - **@ScikitLearn2026d** · scikit-learn developers. 「scikit-learn User Guide」(scikit-learn 1.9.1: Decision Trees; Ensembles: Gradient boosting, random forests, bagging, voting, stacking). 웹 문서, 2026년 12월 확인. https://scikit-learn.org/stable/modules/tree.html
 - **@ScikitLearn2026e** · scikit-learn developers. 「scikit-learn User Guide」(scikit-learn 1.9.1: Tuning the decision threshold for class prediction; Example: Post-tuning the decision threshold for cost-sensitive learning). 웹 문서, 2026년 12월 확인. https://scikit-learn.org/stable/modules/classification_threshold.html
 - **@ScikitLearn2026f** · scikit-learn developers. 「scikit-learn API Reference」(scikit-learn 1.9.1: sklearn.metrics.roc_curve, sklearn.metrics.precision_recall_curve, sklearn.metrics.average_precision_score, sklearn.metrics.roc_auc_score). 웹 문서, 2026년 12월 확인. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_curve.html
+- **@ScikitLearn2026g** · scikit-learn developers. 「scikit-learn User Guide」(scikit-learn 1.9.1: Validation curves: plotting scores to evaluate models). 웹 문서, 2026년 12월 확인. https://scikit-learn.org/stable/modules/learning_curve.html
 - **@Sculley2015** · D. Sculley 외. 「Hidden Technical Debt in Machine Learning Systems」. NeurIPS, 2015. https://papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html
 - **@Sohn2020** · Kihyuk Sohn 외. 「FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence」. NeurIPS, 2020. https://proceedings.neurips.cc/paper/2020/hash/06964dce9addb1c5cb5d6e3d9838f733-Abstract.html
 - **@Solaiman2023** · Irene Solaiman. 「The Gradient of Generative AI Release: Methods and Considerations」. arXiv, 2023. https://arxiv.org/abs/2302.04844
+- **@Srivastava2014** · Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever, Ruslan Salakhutdinov. 「Dropout: A Simple Way to Prevent Neural Networks from Overfitting」. Journal of Machine Learning Research 15, 2014. https://jmlr.org/papers/v15/srivastava14a.html
 - **@Sun2026** · Yuanyuan Sun 외. 「Defining AI Models and AI Systems: A Framework to Resolve the Boundary Problem」. arXiv, 2026. https://arxiv.org/abs/2603.10023
+- **@Sutskever2013** · Ilya Sutskever, James Martens, George Dahl, Geoffrey Hinton. 「On the importance of initialization and momentum in deep learning」. ICML, 2013. https://proceedings.mlr.press/v28/sutskever13.html
 - **@Sutton1998** · Richard S. Sutton, Andrew G. Barto. 「Reinforcement Learning: An Introduction」(초판). MIT Press, 1998. http://incompleteideas.net/book/first/the-book.html
 - **@Sutton2018** · Richard S. Sutton, Andrew G. Barto. 「Reinforcement Learning: An Introduction」(2판). MIT Press, 2018. http://incompleteideas.net/book/the-book-2nd.html
+- **@Szegedy2016** · Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jon Shlens, Zbigniew Wojna. 「Rethinking the Inception Architecture for Computer Vision」. CVPR, 2016. https://arxiv.org/abs/1512.00567
 - **@Torchvision2026** · Torch Contributors. 「Transforming images, videos, boxes and more」(Torchvision 0.29 문서). 웹 문서, 2026년 11월 확인. https://docs.pytorch.org/vision/stable/transforms.html
 - **@VanEngelen2020** · Jesper E. van Engelen, Holger H. Hoos. 「A survey on semi-supervised learning」. Machine Learning, 2020. https://link.springer.com/article/10.1007/s10994-019-05855-6
 - **@Vaswani2017** · Ashish Vaswani 외. 「Attention Is All You Need」. NeurIPS, 2017. https://arxiv.org/abs/1706.03762
 - **@Wirth2017** · Christian Wirth, Riad Akrour, Gerhard Neumann, Johannes Fürnkranz. 「A Survey of Preference-Based Reinforcement Learning Methods」. Journal of Machine Learning Research 18, 2017. https://jmlr.org/papers/volume18/16-634/16-634.pdf
 - **@Wolf2020** · Thomas Wolf 외. 「Transformers: State-of-the-Art Natural Language Processing」. EMNLP System Demonstrations, 2020. https://aclanthology.org/2020.emnlp-demos.6
+- **@Wu2018** · Yuxin Wu, Kaiming He. 「Group Normalization」. ECCV, 2018. https://openaccess.thecvf.com/content_ECCV_2018/html/Yuxin_Wu_Group_Normalization_ECCV_2018_paper.html
 - **@Yosinski2014** · Jason Yosinski, Jeff Clune, Yoshua Bengio, Hod Lipson. 「How transferable are features in deep neural networks?」. NeurIPS, 2014. https://arxiv.org/abs/1411.1792
 - **@Zhang2017** · Chiyuan Zhang, Samy Bengio, Moritz Hardt, Benjamin Recht, Oriol Vinyals. 「Understanding deep learning requires rethinking generalization」. ICLR, 2017. https://arxiv.org/abs/1611.03530
 - **@Zhao2023** · Wayne Xin Zhao 외. 「A Survey of Large Language Models」. arXiv, 2023. https://arxiv.org/abs/2303.18223

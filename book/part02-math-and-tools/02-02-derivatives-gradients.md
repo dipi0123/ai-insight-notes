@@ -114,7 +114,7 @@ gradient의 반대 방향에서 가장 큰 음수가 나왔다. loss가 가장 �
 
 그림: $L(w_1, w_2) = w_1^2 + 3w_2^2$의 값이 1, 4, 9인 점을 이은 등고선과, 점 $(1, 1)$의 gradient(빨강)와 그 반대 방향(파랑). 파란 화살표 쪽으로 조금 가면 loss가 더 작은 등고선 안쪽으로 들어간다.
 
-이 장은 gradient가 방향을 알려 준다는 데서 멈춘다. 음의 gradient 방향으로 움직여 함수를 줄이는 방법을 steepest descent 또는 gradient descent(경사 하강법)라 하고, 한 번에 얼마나 움직일지를 정하는 양수를 learning rate(학습률)라 한다 [@Goodfellow2016]. gradient descent의 절차는 [3.1장 §3](../part03-ml-basics/03-01-model-loss-optimization.md#3-gradient-descent-내려가는-절차)에서, learning rate와 반복 횟수에 따라 무엇이 달라지는지는 [3.2장](../part03-ml-basics/03-02-build-linear-regression.md#바꿔-보기)과 4.5장에서 본다.
+이 장은 gradient가 방향을 알려 준다는 데서 멈춘다. 음의 gradient 방향으로 움직여 함수를 줄이는 방법을 steepest descent 또는 gradient descent(경사 하강법)라 하고, 한 번에 얼마나 움직일지를 정하는 양수를 learning rate(학습률)라 한다 [@Goodfellow2016]. gradient descent의 절차는 [3.1장 §3](../part03-ml-basics/03-01-model-loss-optimization.md#3-gradient-descent-내려가는-절차)에서, learning rate와 반복 횟수에 따라 무엇이 달라지는지는 [3.2장](../part03-ml-basics/03-02-build-linear-regression.md#바꿔-보기)과 [4.5장](../part04-deep-learning/04-05-optimizers-learning-rate.md)에서 본다.
 
 > **핵심** gradient는 parameter와 같은 shape의 vector이고, 원소마다 그 parameter를 조금 늘릴 때 loss가 얼마나 변하는지 담는다. 전체로는 loss가 가장 빨리 커지는 방향을 가리키므로, loss를 줄이려면 그 반대로 움직인다.
 
@@ -152,7 +152,7 @@ $$\frac{dL}{dw} = \frac{dL}{dr} \cdot \frac{dr}{du} \cdot \frac{du}{dw} = 10 \cd
 
 계산을 이렇게 쪼갠 것을 그림으로 그린 것이 computational graph(계산 그래프)다. graph의 node(노드)는 변수 하나를 나타내고, 그 변수는 scalar·vector·matrix·tensor 무엇이든 될 수 있다 [@Goodfellow2016]. operation(연산)은 변수 하나 이상을 받는 단순한 함수이고, 복잡한 함수는 operation 여럿을 이어 붙여 나타낸다 [@Goodfellow2016]. 변수 $x$에 operation을 적용해 $y$를 얻으면 $x$에서 $y$로 화살표를 긋는다 [@Goodfellow2016].
 
-이번에는 weight 두 개를 차례로 거치는 계산을 보자. 입력 $x$에 $w_1$을 곱해 $h$를 만들고, $h$에 $w_2$를 곱해 예측 $\hat{y}$를 낸다. layer 두 개를 쌓은 모델을 숫자 하나짜리로 줄인 모양이다. 실제 layer 사이에 들어가는 activation function(활성화 함수)은 4.2장에서 보고, 여기서는 뺐다.
+이번에는 weight 두 개를 차례로 거치는 계산을 보자. 입력 $x$에 $w_1$을 곱해 $h$를 만들고, $h$에 $w_2$를 곱해 예측 $\hat{y}$를 낸다. layer 두 개를 쌓은 모델을 숫자 하나짜리로 줄인 모양이다. 실제 layer 사이에 들어가는 activation function(활성화 함수)은 [4.2장 §3](../part04-deep-learning/04-02-neurons-mlp.md#3-activation-function)에서 보고, 여기서는 뺐다.
 
 $$h = w_1x, \qquad \hat{y} = w_2h, \qquad L = (\hat{y} - y)^2$$
 
@@ -196,7 +196,7 @@ $x_i$는 $\mathbf{x}$의 $i$번째 원소, $y_j$는 $\mathbf{y}$의 $j$번째 �
 
 neural network(신경망)는 layer를 쌓은 것이고, 수식으로는 함수를 여러 번 이어 붙인 것이다. loss는 마지막 출력에서 계산되므로, 앞쪽 layer의 weight가 loss에 주는 영향은 뒤의 단계를 모두 거쳐서 전해진다. chain rule은 그 영향을 단계마다의 derivative의 곱으로 나눠 구하게 해 준다. 단계마다 자기 입력이 조금 변할 때 자기 출력이 얼마나 변하는지만 구할 수 있으면, 여러 단계를 쌓은 모델에서도 모든 weight의 gradient를 구할 수 있다.
 
-[1.3장 §3](../part01-big-picture/01-03-model-lifecycle.md#3-학습과-inference)의 backpropagation이 바로 이 계산이다. backpropagation은 chain rule을 매우 효율적인 순서로 계산하는 알고리즘이다 [@Goodfellow2016]. backpropagation이라는 이름은 gradient를 계산하는 방법만을 가리키고, 그 gradient로 학습하는 일은 다른 알고리즘이 한다 [@Goodfellow2016]. gradient의 식을 쓰는 일은 어렵지 않아도, 그 식을 그대로 계산하면 비용이 클 수 있다 [@Goodfellow2016]. backpropagation이 어떤 순서로 계산해 그 비용을 줄이는지, layer와 matrix 단위로 오차가 어떻게 전해지는지는 4.3장에서 본다.
+[1.3장 §3](../part01-big-picture/01-03-model-lifecycle.md#3-학습과-inference)의 backpropagation이 바로 이 계산이다. backpropagation은 chain rule을 매우 효율적인 순서로 계산하는 알고리즘이다 [@Goodfellow2016]. backpropagation이라는 이름은 gradient를 계산하는 방법만을 가리키고, 그 gradient로 학습하는 일은 다른 알고리즘이 한다 [@Goodfellow2016]. gradient의 식을 쓰는 일은 어렵지 않아도, 그 식을 그대로 계산하면 비용이 클 수 있다 [@Goodfellow2016]. backpropagation이 어떤 순서로 계산해 그 비용을 줄이는지, layer와 matrix 단위로 오차가 어떻게 전해지는지는 [4.3장 §4](../part04-deep-learning/04-03-backpropagation.md#4-network-전체-거꾸로-한-번)에서 본다.
 
 > **핵심** 이어 붙인 계산의 derivative는 단계마다의 derivative의 곱이고, 한 값이 여러 경로로 쓰이면 경로마다의 곱을 더한다. backpropagation은 이 곱을 출력 쪽에서부터 차례로 계산해 모든 weight의 gradient를 얻는다.
 
@@ -283,7 +283,7 @@ finite difference는 한 번에 derivative 하나만 구한다 [@Goodfellow2016]
 
 ## 6. (심화) vector를 내는 함수와 Jacobian
 
-이 절은 [2.5장 §4](02-05-pytorch-basics.md#4-autograd)에서 PyTorch의 `backward()`를 쓸 때나 4.3장을 공부할 때 다시 펼쳐 봐도 된다.
+이 절은 [2.5장 §4](02-05-pytorch-basics.md#4-autograd)에서 PyTorch의 `backward()`를 쓸 때나 [4.3장 §4.4](../part04-deep-learning/04-03-backpropagation.md#44-jacobian을-만들지-않는다)를 공부할 때 다시 펼쳐 봐도 된다.
 
 지금까지의 함수는 출력이 scalar 하나였다. layer 하나처럼 vector를 받아 vector를 내는 함수 $\mathbf{f}: \mathbb{R}^m \to \mathbb{R}^n$에는 출력 원소와 입력 원소의 쌍마다 partial derivative가 있다. 이것을 모두 모은 matrix를 Jacobian(야코비 행렬)이라 한다 [@Goodfellow2016]. $\mathbf{J} \in \mathbb{R}^{n \times m}$이고 원소는 다음과 같다 [@Goodfellow2016].
 
@@ -317,10 +317,10 @@ backpropagation은 graph의 operation마다 이런 Jacobian과 gradient의 곱�
 |---|---|
 | derivative와 gradient | derivative는 입력이 하나인 함수에서 출력이 변하는 배율로 숫자 하나다. gradient는 입력이 여럿일 때 partial derivative를 모은 vector이고, parameter와 shape가 같다 |
 | 한국어 「기울기」의 두 뜻 | 용어집에서 기울기는 gradient의 번역어다. §2에서 secant line·tangent line이나 그래프의 기울기라 쓴 것은 선이 기울어진 정도로, 숫자 하나이고 입력이 하나인 함수에서는 derivative와 같다. gradient는 partial derivative를 모은 vector다. 그래서 이 책은 gradient를 영어로 쓴다 |
-| gradient와 gradient descent | gradient는 loss가 가장 빨리 커지는 방향을 담은 vector다. gradient descent는 그 반대 방향으로 weight를 거듭 옮겨 loss를 줄이는 방법이다(절차는 [3.1장 §3](../part03-ml-basics/03-01-model-loss-optimization.md#3-gradient-descent-내려가는-절차), learning rate와 반복 횟수에 따른 차이는 [3.2장](../part03-ml-basics/03-02-build-linear-regression.md#바꿔-보기)과 4.5장) |
+| gradient와 gradient descent | gradient는 loss가 가장 빨리 커지는 방향을 담은 vector다. gradient descent는 그 반대 방향으로 weight를 거듭 옮겨 loss를 줄이는 방법이다(절차는 [3.1장 §3](../part03-ml-basics/03-01-model-loss-optimization.md#3-gradient-descent-내려가는-절차), learning rate와 반복 횟수에 따른 차이는 [3.2장](../part03-ml-basics/03-02-build-linear-regression.md#바꿔-보기)과 [4.5장](../part04-deep-learning/04-05-optimizers-learning-rate.md)) |
 | gradient의 크기와 loss의 크기 | gradient는 loss가 얼마나 빨리 변하는지를 잰다. $L = w^2 + 100$은 $w = 0$에서 loss가 100이지만 derivative는 0이다. loss가 크다고 gradient가 크지는 않다 |
 | finite difference와 automatic differentiation | finite difference는 입력을 조금 바꿔 본 차이로 어림한 근사이고, parameter마다 따로 계산한다. automatic differentiation은 chain rule로 정확한 값을 계산한다([2.5장 §4](02-05-pytorch-basics.md#4-autograd)) |
-| backpropagation과 학습 | backpropagation은 gradient를 계산하는 방법까지다. 그 gradient로 weight를 고치는 것은 다른 알고리즘이 한다([3.1장 §3](../part03-ml-basics/03-01-model-loss-optimization.md#3-gradient-descent-내려가는-절차), 4.5장) |
+| backpropagation과 학습 | backpropagation은 gradient를 계산하는 방법까지다. 그 gradient로 weight를 고치는 것은 다른 알고리즘이 한다([3.1장 §3](../part03-ml-basics/03-01-model-loss-optimization.md#3-gradient-descent-내려가는-절차), [4.5장](../part04-deep-learning/04-05-optimizers-learning-rate.md)) |
 
 ## 정리
 

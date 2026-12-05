@@ -43,7 +43,7 @@
 
 | 이름 | 바꾸는 것 | 자세히 |
 |---|---|---|
-| training from scratch(처음부터 학습) | pre-trained weight 없이, 무작위 값으로 정한 weight에서 시작해 모든 weight를 학습한다 | 4.11, 8.6 |
+| training from scratch(처음부터 학습) | pre-trained weight 없이, 무작위 값으로 정한 weight에서 시작해 모든 weight를 학습한다 | [4.11](../part04-deep-learning/04-11-build-training-loop.md), 8.6 |
 | full fine-tuning(전체 파인튜닝) | pre-trained model의 모든 weight를 고친다 | 9.1 |
 | freezing(층 고정) | 일부 layer(층)는 그대로 두고 나머지만 고친다. 보통 입력에 가까운 앞쪽 layer를 고정하고 출력에 가까운 뒤쪽 layer를 고친다. [1.1장 §3.2](01-01-ai-ml-dl.md#32-deep-learning은-feature를-layer마다-쌓아-배운다)에서 본 대로 앞쪽 layer는 단순한 feature(특징)를, 뒤쪽 layer는 그 위에 쌓인 추상적인 feature를 만든다. 이미지 모델의 실험에서 맨 앞 layer의 feature는 여러 데이터와 task에 두루 쓸 수 있었고, 뒤쪽 layer로 갈수록 feature가 원래 task에 맞춰졌다 [@Yosinski2014]. 그래서 task가 바뀌면 주로 뒤쪽을 고친다. 예: 모델 맨 끝에서 최종 출력을 만드는 head만 학습 | 9.1 |
 | parameter-efficient fine-tuning(PEFT, 효율적 파인튜닝) | full fine-tuning보다 훨씬 적은 parameter(파라미터)만 학습한다. 예: LoRA는 원래 weight를 모두 고정하고, 작게 덧붙인 weight만 학습한다 [@Hu2021]. 학습하는 parameter가 적으니 학습에 드는 GPU(그래픽 처리 장치) 메모리가 줄고, task마다 덧붙인 작은 weight만 따로 저장하면 된다 [@Hu2021] | 9.4 |

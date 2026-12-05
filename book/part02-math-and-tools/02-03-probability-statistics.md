@@ -68,7 +68,7 @@ $$\mathcal{N}(x; \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac
 
 $\exp(a)$는 $e^a$이고 §6에서 본다. $\mu$는 종 모양 곡선의 봉우리 위치이자 평균이고, $\sigma$는 곡선의 폭을 정하는 standard deviation(표준편차), $\sigma^2$는 variance다 [@Goodfellow2016]. 두 말은 §4에서 정의한다. $\mu = 0$, $\sigma = 1$인 normal distribution을 standard normal distribution(표준 정규 분포)이라 한다 [@Goodfellow2016].
 
-normal distribution은 모델 안에서도 쓰인다. neural network(신경망)의 weight는 거의 언제나 Gaussian 또는 uniform distribution에서 무작위로 뽑은 값으로 학습을 시작한다 [@Goodfellow2016]. 초기화는 4.7장에서 본다. normal distribution은 vector 값으로도 넓혀진다 [@Goodfellow2016]. 그 가장 단순한 꼴인 $\mathcal{N}(\mathbf{0}, \mathbf{I})$는 vector의 성분마다 standard normal distribution에서 값을 따로 뽑아 채운 vector의 distribution이다. $\mathbf{0}$은 성분의 평균이 모두 0이라는 뜻이고, $\mathbf{I}$는 [2.1장 §6](02-01-vectors-matrices-tensors.md#6-심화-rank와-low-rank)의 identity matrix(단위 행렬)다. diffusion model(확산 모델)인 DDPM은 이미지를 만들 때 이 distribution에서 뽑은 noise에서 출발한다 [@Ho2020]. 11.5장에서 본다.
+normal distribution은 모델 안에서도 쓰인다. neural network(신경망)의 weight는 거의 언제나 Gaussian 또는 uniform distribution에서 무작위로 뽑은 값으로 학습을 시작한다 [@Goodfellow2016]. 초기화는 [4.7장 §4](../part04-deep-learning/04-07-training-stability.md#4-초기화)에서 본다. normal distribution은 vector 값으로도 넓혀진다 [@Goodfellow2016]. 그 가장 단순한 꼴인 $\mathcal{N}(\mathbf{0}, \mathbf{I})$는 vector의 성분마다 standard normal distribution에서 값을 따로 뽑아 채운 vector의 distribution이다. $\mathbf{0}$은 성분의 평균이 모두 0이라는 뜻이고, $\mathbf{I}$는 [2.1장 §6](02-01-vectors-matrices-tensors.md#6-심화-rank와-low-rank)의 identity matrix(단위 행렬)다. diffusion model(확산 모델)인 DDPM은 이미지를 만들 때 이 distribution에서 뽑은 noise에서 출발한다 [@Ho2020]. 11.5장에서 본다.
 
 ![categorical distribution의 막대와 normal distribution의 곡선](../figures/02-03-categorical-normal.svg)
 
@@ -180,7 +180,7 @@ for D in (4, 64, 1024):
 
 vector 쌍 2만 개의 dot product를 재면 variance가 `D`와 거의 같다. dot product를 $\sqrt{D}$로 나누면 규칙 1에 따라 variance가 $D / (\sqrt{D})^2 = 1$이 되고, 마지막 열이 그것을 보여 준다. Transformer의 attention은 query와 key의 dot product를 이렇게 $\sqrt{d_k}$로 나눠 쓴다 [@Vaswani2017]. $d_k$는 query와 key의 차원이다. 왜 나누는지는 5.5장에서 본다.
 
-layer(층) 하나도 입력 `D`개에 weight를 곱해 더하므로, 같은 셈으로 출력이 얼마나 커지는지 어림할 수 있다. weight의 초기값을 어떤 크기의 distribution에서 뽑느냐가 학습에 큰 영향을 준다 [@Goodfellow2016]. 4.7장에서 본다.
+layer(층) 하나도 입력 `D`개에 weight를 곱해 더하므로, 같은 셈으로 출력이 얼마나 커지는지 어림할 수 있다. weight의 초기값을 어떤 크기의 distribution에서 뽑느냐가 학습에 큰 영향을 준다 [@Goodfellow2016]. [4.7장 §4](../part04-deep-learning/04-07-training-stability.md#4-초기화)에서 본다.
 
 ### 4.5 sample mean: 표본으로 expectation 어림하기
 
@@ -212,7 +212,7 @@ print(np.bincount(draws) / len(draws))       # 뽑힌 비율
 
 10번 던진 평균은 2.8로 expectation 3.5와 꽤 다르고, 10만 번 던진 평균은 3.498이다. 10번 던진 평균을 1만 번 구해 그 standard deviation을 재면 0.539로, $\sigma/\sqrt{10} \approx 0.540$과 거의 같다. categorical distribution에서 10만 번 뽑은 비율도 확률 0.7·0.2·0.1에 가깝다. `p`는 더해서 1이어야 하므로, NumPy 문서는 `p`를 그 합으로 나눠 정규화한 뒤 넘기라고 권한다 [@NumPy2026]. language model이 다음 token의 distribution에서 token 하나를 고르는 방법은 7.3장에서 본다.
 
-모델을 평가할 때도 같은 생각을 쓴다. test set(테스트 세트)에서 잰 평균 오차는 test 예제들의 sample mean이라, 예제 수가 그 어림이 얼마나 정확한지를 정한다 [@Goodfellow2016]. 실험 결과를 seed 여러 개로 돌려 평균과 standard deviation을 함께 적는 것도 한 번의 결과가 표본 하나일 뿐이기 때문이다. 실험 기록은 12.2장에서 본다. 데이터에서 sample mean을 빼고 standard deviation으로 나눠 평균 0, standard deviation 1로 맞추는 standardization(표준화)도 이 장의 두 통계량을 쓴다. 입력을 이렇게 맞추는 일은 4.6장과 6.1장에서 본다.
+모델을 평가할 때도 같은 생각을 쓴다. test set(테스트 세트)에서 잰 평균 오차는 test 예제들의 sample mean이라, 예제 수가 그 어림이 얼마나 정확한지를 정한다 [@Goodfellow2016]. 실험 결과를 seed 여러 개로 돌려 평균과 standard deviation을 함께 적는 것도 한 번의 결과가 표본 하나일 뿐이기 때문이다. 실험 기록은 12.2장에서 본다. 데이터에서 sample mean을 빼고 standard deviation으로 나눠 평균 0, standard deviation 1로 맞추는 standardization(표준화)도 이 장의 두 통계량을 쓴다. 입력을 이렇게 맞추는 일은 [4.6장 §1.2](../part04-deep-learning/04-06-regularization-normalization.md#12-입력-normalization은-모델-밖에서-한다)과 6.1장에서 본다.
 
 ## 5. conditional probability와 independence
 
@@ -434,7 +434,7 @@ logit을 어떤 수 $T$로 나눈 뒤 softmax를 하기도 한다. $T$를 temper
 
 ### 9.1 수학적으로는 probability distribution이다
 
-softmax의 출력은 모두 0과 1 사이이고 더하면 1이다. §2.2의 PMF 조건을 채우므로, 수학적으로 categorical distribution이다. regularization(규제)은 학습 데이터에서의 오차가 아니라 학습에 쓰지 않은 데이터에서의 오차를 줄이려고 학습 방법에 더하는 수정으로, 정의와 첫 실험은 [3.5장 §5.2](../part03-ml-basics/03-05-overfitting-generalization.md#52-regularization과-weight-decay)에서, 여러 기법은 4.6장에서 다룬다. regularization 없이 maximum likelihood로 학습하면, 모델이 그 distribution을 표현할 수 있을 때 softmax는 학습 데이터에서 관측한 각 결과의 빈도 비율을 예측하도록 parameter를 배운다 [@Goodfellow2016]. §7.2의 동전에서 maximum likelihood의 답이 관측 비율 $7/10$이었던 것과 같다. 다만 실제 모델은 capacity(용량), 곧 맞출 수 있는 함수의 폭과 최적화의 한계 때문에 이 비율을 근사할 뿐이다 [@Goodfellow2016]. 또 맞추는 대상은 학습 데이터의 빈도다. 그래서 학습에 쓰지 않은 데이터에서 출력이 정답률과 맞는다는 보장은 없다.
+softmax의 출력은 모두 0과 1 사이이고 더하면 1이다. §2.2의 PMF 조건을 채우므로, 수학적으로 categorical distribution이다. regularization(규제)은 학습 데이터에서의 오차가 아니라 학습에 쓰지 않은 데이터에서의 오차를 줄이려고 학습 방법에 더하는 수정으로, 정의와 첫 실험은 [3.5장 §5.2](../part03-ml-basics/03-05-overfitting-generalization.md#52-regularization과-weight-decay)에서, 여러 기법은 [4.6장](../part04-deep-learning/04-06-regularization-normalization.md)에서 다룬다. regularization 없이 maximum likelihood로 학습하면, 모델이 그 distribution을 표현할 수 있을 때 softmax는 학습 데이터에서 관측한 각 결과의 빈도 비율을 예측하도록 parameter를 배운다 [@Goodfellow2016]. §7.2의 동전에서 maximum likelihood의 답이 관측 비율 $7/10$이었던 것과 같다. 다만 실제 모델은 capacity(용량), 곧 맞출 수 있는 함수의 폭과 최적화의 한계 때문에 이 비율을 근사할 뿐이다 [@Goodfellow2016]. 또 맞추는 대상은 학습 데이터의 빈도다. 그래서 학습에 쓰지 않은 데이터에서 출력이 정답률과 맞는다는 보장은 없다.
 
 ### 9.2 calibration: 0.9라고 하면 90% 맞나
 

@@ -101,7 +101,7 @@ test accuracy 0.852, F1 0.850
 
 ### 2.5 class가 여럿이면
 
-class가 $K$개면 class마다 linear function $a_k = \mathbf{w}_k^\top\mathbf{x} + b_k$를 두고 [2.3장 §8](../part02-math-and-tools/02-03-probability-statistics.md#8-softmax-점수를-distribution으로)의 softmax(소프트맥스)를 씌워 class별 확률을 낸다 [@Bishop2006]. Bishop은 이것을 multiclass logistic regression이라 부른다. weight를 곱해 더한 점수에 함수 하나를 씌우는 이 모양은 4.2장의 neuron에서 다시 만난다.
+class가 $K$개면 class마다 linear function $a_k = \mathbf{w}_k^\top\mathbf{x} + b_k$를 두고 [2.3장 §8](../part02-math-and-tools/02-03-probability-statistics.md#8-softmax-점수를-distribution으로)의 softmax(소프트맥스)를 씌워 class별 확률을 낸다 [@Bishop2006]. Bishop은 이것을 multiclass logistic regression이라 부른다. weight를 곱해 더한 점수에 함수 하나를 씌우는 이 모양은 [4.2장 §1](../part04-deep-learning/04-02-neurons-mlp.md#1-neuron-하나)의 neuron에서 다시 만난다.
 
 ## 3. 선이 못 가르는 데이터와 feature engineering
 
@@ -135,7 +135,7 @@ test accuracy 0.988, w [  0.01   0.02 -16.33]
 
 원래 feature만 쓰면 0.637이다. 같은 설정을 seed 0~4로 돌리면 0.453에서 0.637 사이였고, test의 class 1 비율은 0.490에서 0.533이었다. 그래서 모두 class 1로 답해도 0.49에서 0.53이 나온다. 그보다 조금 나은 seed도, 못한 seed도 있어서, 곱 feature를 더한 결과와 비교하면 직선 하나로는 이 데이터의 규칙을 거의 배우지 못한 셈이다. 곱 feature를 더하자 0.988이 되었고, seed 0~4에서도 0.944에서 0.988이었다.
 
-학습한 weight가 까닭을 보여 준다. $x_1x_2$의 weight가 −16.33이고 나머지 둘은 0에 가깝다. 점수가 거의 $-16.33\,x_1x_2$라서 $x_1x_2 < 0$일 때 양수가 된다. feature 공간 $(x_1, x_2, x_1x_2)$에서 경계는 여전히 평면 하나다. 모델은 그대로 logistic regression이고, 바뀐 것은 모델에 준 feature다. 원래 평면 $(x_1, x_2)$로 돌아와 보면 그 경계는 두 좌표축이라 직선 하나가 아니다. Goodfellow 등도 XOR의 한 가지 해법으로, linear model이 해를 표현할 수 있는 다른 feature space를 배우는 모델을 쓰는 방법을 든다 [@Goodfellow2016]. 그 모델이 4.2장의 neural network(신경망)다.
+학습한 weight가 까닭을 보여 준다. $x_1x_2$의 weight가 −16.33이고 나머지 둘은 0에 가깝다. 점수가 거의 $-16.33\,x_1x_2$라서 $x_1x_2 < 0$일 때 양수가 된다. feature 공간 $(x_1, x_2, x_1x_2)$에서 경계는 여전히 평면 하나다. 모델은 그대로 logistic regression이고, 바뀐 것은 모델에 준 feature다. 원래 평면 $(x_1, x_2)$로 돌아와 보면 그 경계는 두 좌표축이라 직선 하나가 아니다. Goodfellow 등도 XOR의 한 가지 해법으로, linear model이 해를 표현할 수 있는 다른 feature space를 배우는 모델을 쓰는 방법을 든다 [@Goodfellow2016]. 그 모델이 [4.2장 §4](../part04-deep-learning/04-02-neurons-mlp.md#4-쌓기-multilayer-perceptron)의 neural network(신경망)다.
 
 > **주의** 곱 feature를 더한 학습 데이터는 $x_1x_2 = 0$이라는 평면으로 완전히 갈린다. 이렇게 학습 데이터가 linearly separable하면 maximum likelihood 해에서 weight의 크기가 무한대로 가고 심한 overfitting(과적합)이 생길 수 있다 [@Bishop2006]. 같은 설정에서 반복을 500번, 2000번, 8000번, 32000번으로 늘리자 $x_1x_2$의 weight가 −8.85, −16.33, −28.61, −48.98로 계속 커졌다. loss에 penalty를 더하는 regularization(규제)을 쓰면 이것을 피할 수 있다 [@Bishop2006]. regularization은 [3.5장 §5.2](03-05-overfitting-generalization.md#52-regularization과-weight-decay)에서 보았다.
 
@@ -471,7 +471,7 @@ tabular data에서는 결과가 다르다. §1의 Grinsztajn 등의 benchmark는
 - 중간 크기를 보려고 큰 dataset의 학습 데이터를 1만 개로 잘랐다 [@Grinsztajn2022]. missing data는 모두 지웠고, class가 여럿이면 가장 많은 두 class만 남겨 binary로 바꾸고 두 class를 반씩 맞췄다 [@Grinsztajn2022].
 - 성능은 classification에서 test set accuracy, regression에서 [3.6장 §7.2](03-06-evaluation-design.md#72-regression과-loss의-baseline)의 $R^2$ score로 쟀다 [@Grinsztajn2022].
 
-tree 기반 모델로는 scikit-learn의 RandomForest와 GradientBoostingTrees, 그리고 XGBoost를, deep 모델로는 multilayer perceptron(MLP, 다층 퍼셉트론)·Resnet·FT_Transformer·SAINT를 비교했다 [@Grinsztajn2022]. MLP는 가장 기본적인 neural network 구조로, 4.2장에서 다룬다. 이 benchmark의 Resnet은 이름이 같은 image 모델이 아니라 MLP를 조금 바꾼 모델이고, FT_Transformer와 SAINT는 Transformer를 바탕으로 한 tabular용 모델이다 [@Grinsztajn2022]. hyperparameter를 tuning해도 neural network가 앞서지 못했고, hyperparameter 조합을 무작위로 골라 시험하는 random search를 몇 번 돌리든 tree 기반 모델이 앞섰다 [@Grinsztajn2022]. 가장 좋은 방법들은 bagging인 random forest와 boosting인 XGBoost·gradient boosted tree였고, 그 안의 weak learner가 decision tree라는 공통점이 있었다 [@Grinsztajn2022].
+tree 기반 모델로는 scikit-learn의 RandomForest와 GradientBoostingTrees, 그리고 XGBoost를, deep 모델로는 multilayer perceptron(MLP, 다층 퍼셉트론)·Resnet·FT_Transformer·SAINT를 비교했다 [@Grinsztajn2022]. MLP는 가장 기본적인 neural network 구조로, [4.2장 §4.1](../part04-deep-learning/04-02-neurons-mlp.md#41-식과-이름)에서 다룬다. 이 benchmark의 Resnet은 이름이 같은 image 모델이 아니라 MLP를 조금 바꾼 모델이고, FT_Transformer와 SAINT는 Transformer를 바탕으로 한 tabular용 모델이다 [@Grinsztajn2022]. hyperparameter를 tuning해도 neural network가 앞서지 못했고, hyperparameter 조합을 무작위로 골라 시험하는 random search를 몇 번 돌리든 tree 기반 모델이 앞섰다 [@Grinsztajn2022]. 가장 좋은 방법들은 bagging인 random forest와 boosting인 XGBoost·gradient boosted tree였고, 그 안의 weak learner가 decision tree라는 공통점이 있었다 [@Grinsztajn2022].
 
 저자들은 까닭을 데이터의 성질에서 찾았다. 이 분석은 수치 feature만 쓰는 classification task와 중간 크기 dataset으로 범위를 좁혀서 했다 [@Grinsztajn2022]. 한 실험에서는 학습 데이터의 target을 Gaussian kernel smoother로 매끄럽게 만들어, 모델이 target 함수의 불규칙한 패턴을 배울 수 없게 했다 [@Grinsztajn2022]. kernel의 length-scale(폭)이 작아 조금만 매끄럽게 했을 때도 tree 기반 모델의 accuracy는 크게 떨어졌고, neural network의 accuracy는 거의 그대로였다 [@Grinsztajn2022]. 저자들은 이것을 target 함수가 매끄럽지 않고, neural network가 그런 불규칙한 함수를 tree 기반 모델보다 잘 맞추지 못한다는 뜻으로 읽었다 [@Grinsztajn2022]. 정보가 없는 feature를 빼면 MLP와 tree 모델의 차이가 줄고 더하면 벌어져, MLP 계열이 정보 없는 feature에 덜 강건했다 [@Grinsztajn2022]. 또 MLP의 학습 절차는 feature를 회전해도 결과가 같은 rotation invariance를 갖지만, tree 기반 모델은 feature를 하나씩 따로 보므로 그렇지 않다 [@Grinsztajn2022]. §4.5에서 본 축에 평행한 split이 여기서는 열마다 뜻이 다른 표에 맞는 성질이 된다. 결론에서 저자들은 이 benchmark의 데이터에서 tree 기반 모델이 훨씬 적은 계산 비용으로 좋은 예측을 더 쉽게 냈다고 정리한다 [@Grinsztajn2022].
 

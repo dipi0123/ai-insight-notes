@@ -54,17 +54,17 @@
 ## 4부. neural network 학습의 기초
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |
 |---|---|---|---|---|---|---|
-| 4.1 | batch·step·epoch: training loop의 단위 | L2 | 3.2 | batch·step·iteration·epoch는 어떻게 다른가? 학습 진행률과 로그는 어떻게 읽나? | `book/part04-deep-learning/04-01-batch-step-epoch.md` | 계획 |
-| 4.2 | neuron과 multilayer perceptron | L3 | 2.1, 3.2 | 층·가중치·편향·활성화 함수는 무엇인가? 층을 쌓으면 무엇이 좋아지나? | `book/part04-deep-learning/04-02-neurons-mlp.md` | 계획 |
-| 4.3 | backpropagation | L3 | 2.2, 4.2 | 오차는 어떻게 각 가중치까지 전달되나? 자동 미분은 이 계산을 어떻게 대신하나? | `book/part04-deep-learning/04-03-backpropagation.md` | 계획 |
-| 4.4 | loss function | L3 | 2.4, 4.2 | 회귀와 분류에서는 각각 무엇을 최소화하나? 손실 값의 크기는 무엇을 뜻하나? 여러 손실을 더해 쓰는 이유는? | `book/part04-deep-learning/04-04-loss-functions.md` | 계획 |
-| 4.5 | optimizer와 learning rate | L3 | 4.1, 4.3 | SGD·모멘텀·Adam·AdamW는 무엇이 다른가? warmup과 학습률 스케줄은 왜 쓰나? | `book/part04-deep-learning/04-05-optimizers-learning-rate.md` | 계획 |
-| 4.6 | regularization과 normalization | L3 | 3.5, 4.5 | dropout·weight decay·데이터 증강은 과적합을 어떻게 줄이나? BatchNorm과 LayerNorm은 무엇이 다른가? 규제(regularization)와 정규화(normalization)는 어떻게 다른가? | `book/part04-deep-learning/04-06-regularization-normalization.md` | 계획 |
-| 4.7 | 학습 안정성과 문제 진단 | L3 | 4.5 | loss가 발산하거나 멈추는 원인은? 기울기 소실·폭주, 초기화, 기울기 클리핑은 무엇인가? | `book/part04-deep-learning/04-07-training-stability.md` | 계획 |
-| 4.8 | GPU 메모리와 학습 자원 | L3 | 2.5, 4.1 | 메모리 부족(OOM)은 왜 생기나? 혼합 정밀도·gradient accumulation·activation checkpointing은 무엇을 아끼나? | `book/part04-deep-learning/04-08-gpu-memory.md` | 계획 |
-| 4.9 | learning curve 읽기 | L3 | 3.5, 4.7 | train loss와 dev 지표의 곡선은 어떻게 읽나? dev 지표가 epoch마다 오르내리는 것은 문제인가? 곡선의 모양은 각각 무엇을 뜻하나? | `book/part04-deep-learning/04-09-learning-curves.md` | 계획 |
-| 4.10 | checkpoint와 model selection | L3 | 3.7, 4.9 | best checkpoint는 어떤 지표로 고르나? early stopping은 언제 쓰나? 여러 지표를 평균해 선택 지표로 쓸 때 주의할 점은? | `book/part04-deep-learning/04-10-checkpoints-selection.md` | 계획 |
-| 4.11 | 직접 만들기: training loop와 숫자 classifier | L3 | 2.5, 4.5, 4.10 | 데이터 로딩·모델·손실·옵티마이저·평가·체크포인트로 이어지는 학습 루프를 PyTorch로 처음부터 짜면 어떤 모양인가? 손글씨 숫자 분류기는 어떻게 만드나? | `book/part04-deep-learning/04-11-build-training-loop.md` | 계획 |
+| 4.1 | batch·step·epoch: training loop의 단위 | L2 | 3.2 | batch·step·iteration·epoch는 어떻게 다른가? 학습 진행률과 로그는 어떻게 읽나? | `book/part04-deep-learning/04-01-batch-step-epoch.md` | 초고 · Claude |
+| 4.2 | neuron과 multilayer perceptron | L3 | 2.1, 3.2 | 층·가중치·편향·활성화 함수는 무엇인가? 층을 쌓으면 무엇이 좋아지나? | `book/part04-deep-learning/04-02-neurons-mlp.md` | 초고 · Claude |
+| 4.3 | backpropagation | L3 | 2.2, 4.2 | 오차는 어떻게 각 가중치까지 전달되나? 자동 미분은 이 계산을 어떻게 대신하나? | `book/part04-deep-learning/04-03-backpropagation.md` | 초고 · Claude |
+| 4.4 | loss function | L3 | 2.4, 4.1, 4.2, 4.3 | 회귀와 분류에서는 각각 무엇을 최소화하나? 손실 값의 크기는 무엇을 뜻하나? 여러 손실을 더해 쓰는 이유는? class 비율이 크게 다르면 손실을 어떻게 바꾸나? | `book/part04-deep-learning/04-04-loss-functions.md` | 초고 · Claude |
+| 4.5 | optimizer와 learning rate | L3 | 4.1, 4.3 | SGD·모멘텀·Adam·AdamW는 무엇이 다른가? warmup과 학습률 스케줄은 왜 쓰나? | `book/part04-deep-learning/04-05-optimizers-learning-rate.md` | 초고 · Claude |
+| 4.6 | regularization과 normalization | L3 | 3.5, 4.5 | dropout·weight decay·데이터 증강은 과적합을 어떻게 줄이나? BatchNorm과 LayerNorm은 무엇이 다른가? 규제(regularization)와 정규화(normalization)는 어떻게 다른가? | `book/part04-deep-learning/04-06-regularization-normalization.md` | 초고 · Claude |
+| 4.7 | 학습 안정성과 문제 진단 | L3 | 4.4, 4.5, 4.6 | loss가 발산하거나 멈추는 원인은? 기울기 소실·폭주, 초기화, 기울기 클리핑은 무엇인가? | `book/part04-deep-learning/04-07-training-stability.md` | 초고 · Claude |
+| 4.8 | GPU 메모리와 학습 자원 | L3 | 2.5, 4.1, 4.3, 4.4, 4.5, 4.6 | 메모리 부족(OOM)은 왜 생기나? 혼합 정밀도·gradient accumulation·activation checkpointing은 무엇을 아끼나? | `book/part04-deep-learning/04-08-gpu-memory.md` | 초고 · Claude |
+| 4.9 | learning curve 읽기 | L3 | 3.5, 4.6, 4.7 | train loss와 dev 지표의 곡선은 어떻게 읽나? dev 지표가 epoch마다 오르내리는 것은 문제인가? 곡선의 모양은 각각 무엇을 뜻하나? | `book/part04-deep-learning/04-09-learning-curves.md` | 초고 · Claude |
+| 4.10 | checkpoint와 model selection | L3 | 3.7, 4.9 | best checkpoint는 어떤 지표로 고르나? early stopping은 언제 쓰나? 여러 지표를 평균해 선택 지표로 쓸 때 주의할 점은? | `book/part04-deep-learning/04-10-checkpoints-selection.md` | 초고 · Claude |
+| 4.11 | 직접 만들기: training loop와 숫자 classifier | L3 | 2.5, 4.4, 4.5, 4.10 | 데이터 로딩·모델·손실·옵티마이저·평가·체크포인트로 이어지는 학습 루프를 PyTorch로 처음부터 짜면 어떤 모양인가? 손글씨 숫자 분류기는 어떻게 만드나? | `book/part04-deep-learning/04-11-build-training-loop.md` | 초고 · Claude |
 
 ## 5부. neural network 구조의 기본 블록
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |
@@ -86,7 +86,7 @@
 | 6.2 | 직접 만들기: CNN image classifier | L3 | 4.11, 5.2, 6.1 | 작은 CNN 분류기를 처음부터 학습하면 어떤 정확도가 나오고, 증강과 구조를 바꾸면 무엇이 달라지나? | `book/part06-computer-vision/06-02-build-cnn-classifier.md` | 계획 |
 | 6.3 | Vision Transformer와 Swin Transformer | L3 | 5.6 | 이미지를 패치로 잘라 Transformer에 넣으면 무엇이 좋고 무엇이 어렵나? Swin의 윈도 attention은 무엇을 바꾸나? | `book/part06-computer-vision/06-03-vit-swin.md` | 계획 |
 | 6.4 | backbone·neck·head | L3 | 5.2, 6.3 | 비전 모델은 어떤 부품으로 조립되나? 같은 backbone에 head만 바꿔 다른 과제를 푸는 것은 어떻게 가능한가? FPN은 크기가 다른 물체를 어떻게 다루나? | `book/part06-computer-vision/06-04-backbone-neck-head.md` | 계획 |
-| 6.5 | object detection I: box·IoU·anchor·NMS | L3 | 6.4 | 검출 모델은 무엇을 출력하나? 두 box가 얼마나 겹치는지는 IoU로 어떻게 재나? R-CNN 계열과 YOLO는 어떻게 다르고, anchor와 NMS는 무엇인가? | `book/part06-computer-vision/06-05-detection-classic.md` | 계획 |
+| 6.5 | object detection I: box·IoU·anchor·NMS | L3 | 6.4 | 검출 모델은 무엇을 출력하나? 두 box가 얼마나 겹치는지는 IoU로 어떻게 재나? R-CNN 계열과 YOLO는 어떻게 다르고, anchor와 NMS는 무엇인가? 검출 모델의 loss(위치 loss·class loss, focal loss)는 어떻게 짜나? | `book/part06-computer-vision/06-05-detection-classic.md` | 계획 |
 | 6.6 | detection 평가: 예측-정답 matching과 AP·mAP | L3 | 3.8, 6.5 | 검출 결과가 "맞았다"는 기준은 무엇인가? IoU 0.5는 어디서 왔나? AP·mAP·AP50은 어떻게 계산되며, 문턱을 정해 낸 F1과 왜 직접 비교하면 안 되나? | `book/part06-computer-vision/06-06-detection-evaluation.md` | 계획 |
 | 6.7 | image segmentation | L3 | 6.5 | semantic·instance·panoptic 분할은 어떻게 다른가? Mask R-CNN과 SAM은 mask를 어떻게 내나? | `book/part06-computer-vision/06-07-segmentation.md` | 계획 |
 | 6.8 | segmentation 평가: mask IoU·mIoU·Dice·PQ | L3 | 6.6, 6.7 | mask IoU·mIoU·Dice·PQ는 각각 무엇을 재나? 검출 평가와 무엇이 같고 무엇이 다른가? | `book/part06-computer-vision/06-08-segmentation-evaluation.md` | 계획 |

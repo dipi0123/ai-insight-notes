@@ -54,7 +54,7 @@ flowchart TD
 
 ### 2.2 예제 하나의 loss와 평균 $J$
 
-이 장부터 3부는 다음 표기를 쓴다. 예제 수는 $m$이고, $i$번째 예제의 입력·정답·예측은 $\mathbf{x}^{(i)}$, $y^{(i)}$, $\hat{y}^{(i)}$다. 3부는 데이터 전체를 한 번에 쓰므로 배열의 맨 앞 축이 예제 수 `m`이다. 4.1장부터는 그 자리에 batch(배치) 크기 `B`를 쓴다. feature 수는 `D`이고, 입력을 행마다 예제 하나씩 쌓은 matrix(행렬) $\mathbf{X}$의 shape는 `(m, D)`다.
+이 장부터 3부는 다음 표기를 쓴다. 예제 수는 $m$이고, $i$번째 예제의 입력·정답·예측은 $\mathbf{x}^{(i)}$, $y^{(i)}$, $\hat{y}^{(i)}$다. 3부는 데이터 전체를 한 번에 쓰므로 배열의 맨 앞 축이 예제 수 `m`이다. [4.1장 §2.1](../part04-deep-learning/04-01-batch-step-epoch.md#21-batch-한-번에-함께-계산하는-예제-묶음)부터는 그 자리에 batch(배치) 크기 `B`를 쓴다. feature 수는 `D`이고, 입력을 행마다 예제 하나씩 쌓은 matrix(행렬) $\mathbf{X}$의 shape는 `(m, D)`다.
 
 loss는 둘로 나눠 적는다. 예제 하나에서 예측이 정답과 얼마나 다른지를 잰 값이 예제별 loss $L$이다. 학습이 실제로 줄이는 값은 학습 데이터 전체에 대한 그 평균이다. cost function은 보통 학습 데이터의 예제별 loss를 평균한 값으로 쓸 수 있다 [@Goodfellow2016].
 
@@ -175,11 +175,11 @@ gradient가 0인 자리를 찾는 것이 목표라면, $\nabla J = 0$을 식으�
 
 모델을 nonlinear로 바꾸면 사정이 달라진다. 대부분의 cost function을 closed form으로 풀 수 없게 되어, gradient descent 같은 반복 수치 optimization을 써야 한다 [@Goodfellow2016]. neural network(신경망)가 그렇다. 그래서 deep learning의 학습은 반복법이다.
 
-반복법으로 찾은 바닥이 가장 낮은 바닥인지도 따져야 한다. convex function(볼록 함수)은 그래프 위 두 점을 잇는 선분이 그 두 점 사이에서 언제나 그래프보다 아래로 내려가지 않는 함수다 [@Deisenroth2020]. 이 장의 $L(w) = (3w - 1)^2$ 같은 포물선이 그렇다. local minimum(지역 최솟값)은 가까운 주변의 모든 점보다 함수 값이 낮은 점이고, global minimum(전역 최솟값)은 전체에서 함수 값이 가장 낮은 점이다. convex function에서는 모든 local minimum이 global minimum이다 [@Goodfellow2016]. 곧 convex인 loss에서는 local minimum까지 내려가기만 하면 그곳이 가장 낮은 곳이다. learning rate가 너무 크거나(§3.2) 반복을 일찍 멈추면(§3.3) 거기까지 가지 못할 수 있다. 여기서 convex인지 따지는 대상은 parameter의 함수로 본 loss $J(\boldsymbol{\theta})$이고, 그 모양은 loss의 식과 모델이 함께 정한다. linear regression 같은 linear model은 closed form으로 풀거나, convex function을 최소로 하는 optimization 기법으로 효율적이고 안정적으로 학습할 수 있다 [@Goodfellow2016]. 반면 neural network는 nonlinearity 때문에 흔히 쓰는 loss 대부분이 parameter에 대해 convex가 아니게 된다 [@Goodfellow2016]. neural network의 loss에는 local minimum이 여럿 있을 수 있다 [@Goodfellow2016]. 이것이 학습에 어떤 문제를 일으키는지는 4.7장에서 본다.
+반복법으로 찾은 바닥이 가장 낮은 바닥인지도 따져야 한다. convex function(볼록 함수)은 그래프 위 두 점을 잇는 선분이 그 두 점 사이에서 언제나 그래프보다 아래로 내려가지 않는 함수다 [@Deisenroth2020]. 이 장의 $L(w) = (3w - 1)^2$ 같은 포물선이 그렇다. local minimum(지역 최솟값)은 가까운 주변의 모든 점보다 함수 값이 낮은 점이고, global minimum(전역 최솟값)은 전체에서 함수 값이 가장 낮은 점이다. convex function에서는 모든 local minimum이 global minimum이다 [@Goodfellow2016]. 곧 convex인 loss에서는 local minimum까지 내려가기만 하면 그곳이 가장 낮은 곳이다. learning rate가 너무 크거나(§3.2) 반복을 일찍 멈추면(§3.3) 거기까지 가지 못할 수 있다. 여기서 convex인지 따지는 대상은 parameter의 함수로 본 loss $J(\boldsymbol{\theta})$이고, 그 모양은 loss의 식과 모델이 함께 정한다. linear regression 같은 linear model은 closed form으로 풀거나, convex function을 최소로 하는 optimization 기법으로 효율적이고 안정적으로 학습할 수 있다 [@Goodfellow2016]. 반면 neural network는 nonlinearity 때문에 흔히 쓰는 loss 대부분이 parameter에 대해 convex가 아니게 된다 [@Goodfellow2016]. neural network의 loss에는 local minimum이 여럿 있을 수 있다 [@Goodfellow2016]. 이것이 학습에 어떤 문제를 일으키는지는 [4.7장 §6](../part04-deep-learning/04-07-training-stability.md#6-local-minimumsaddle-pointplateau)에서 본다.
 
 ### 3.5 이 절이 다루지 않는 것
 
-이 장의 gradient descent는 학습 데이터 전체로 gradient를 구해 한 걸음을 간다. 데이터가 많을 때 gradient를 구하는 단위(mini-batch·step·epoch)는 4.1장에서, 걸음을 정하는 여러 방법(stochastic gradient descent(SGD, 확률적 경사 하강법), Adam 등)은 4.5장에서 본다. 코드에서 update rule을 담은 객체가 optimizer(옵티마이저)다([2.5장 §4.4](../part02-math-and-tools/02-05-pytorch-basics.md#44-grad는-더해진다)).
+이 장의 gradient descent는 학습 데이터 전체로 gradient를 구해 한 걸음을 간다. 데이터가 많을 때 gradient를 구하는 단위(mini-batch·step·epoch)는 [4.1장](../part04-deep-learning/04-01-batch-step-epoch.md)에서, 걸음을 정하는 여러 방법(stochastic gradient descent(SGD, 확률적 경사 하강법), Adam 등)은 [4.5장](../part04-deep-learning/04-05-optimizers-learning-rate.md)에서 본다. 코드에서 update rule을 담은 객체가 optimizer(옵티마이저)다([2.5장 §4.4](../part02-math-and-tools/02-05-pytorch-basics.md#44-grad는-더해진다)).
 
 > **핵심** gradient descent의 한 걸음은 $\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \eta\nabla J$다. 방향은 gradient가 정하고, 걸음 크기는 learning rate와 gradient의 크기가 함께 정한다. learning rate가 너무 크면 바닥을 넘어가 loss가 커질 수 있다.
 
@@ -196,7 +196,7 @@ gradient가 0인 자리를 찾는 것이 목표라면, $\nabla J = 0$을 식으�
 | 예 | weight, bias | learning rate, 반복 횟수, layer 수, 다항식 모델의 차수 |
 | 학습이 끝나면 | 모델 파일에 남는다(§5) | 구조 설정은 설정 파일에 남고, learning rate 같은 학습 설정은 따로 기록하지 않으면 사라질 수 있다(§5) |
 
-표의 예 가운데 다항식 모델의 차수는 Goodfellow 등의 교과서가 드는 예다 [@Goodfellow2016]. layer 수는 학습이 바꾸지 않는 모델 구조의 설정이므로 정의대로 hyperparameter다. [1.2장 §2.6](../part01-big-picture/01-02-naming-axes.md#26-규모와-활용-얼마나-크고-어떻게-쓰나)의 「8B」 같은 숫자는 parameter의 개수다. 그 개수는 layer 수나 hidden 크기 같은 구조 설정이 정하고, 학습은 parameter의 개수가 아니라 값을 바꾼다. batch 크기는 4.1장, decision tree(결정 트리)의 깊이는 [3.9장 §4.4](03-09-classical-ml.md#44-깊이는-hyperparameter다)에서 hyperparameter로 다시 만난다.
+표의 예 가운데 다항식 모델의 차수는 Goodfellow 등의 교과서가 드는 예다 [@Goodfellow2016]. layer 수는 학습이 바꾸지 않는 모델 구조의 설정이므로 정의대로 hyperparameter다. [1.2장 §2.6](../part01-big-picture/01-02-naming-axes.md#26-규모와-활용-얼마나-크고-어떻게-쓰나)의 「8B」 같은 숫자는 parameter의 개수다. 그 개수는 layer 수나 hidden 크기 같은 구조 설정이 정하고, 학습은 parameter의 개수가 아니라 값을 바꾼다. batch 크기는 [4.1장 §2.3](../part04-deep-learning/04-01-batch-step-epoch.md#23-batch-크기는-hyperparameter다), decision tree(결정 트리)의 깊이는 [3.9장 §4.4](03-09-classical-ml.md#44-깊이는-hyperparameter다)에서 hyperparameter로 다시 만난다.
 
 hyperparameter라고 해서 원리상 학습할 수 없는 것은 아니다. 다른 학습 알고리즘이 hyperparameter를 배우게 하는 중첩된 절차를 짤 수도 있다 [@Goodfellow2016]. 핵심은 「이 학습 알고리즘이 고치지 않는다」는 것이다.
 
@@ -251,7 +251,7 @@ $\hat{y}^{(i)}$는 $i$번째 예제의 예측이고, $\sigma$는 정답이 예�
 | classification(class 둘) | Bernoulli distribution(베르누이 분포) | binary cross-entropy(이진 교차 엔트로피) |
 | classification(class 여럿) | categorical distribution(범주형 분포) | cross-entropy |
 
-같은 원리의 두 경우라는 것은 실용적인 뜻이 있다. 출력에 맞는 distribution을 하나 정하면 loss는 그 distribution의 NLL로 따라 나온다. 반대로 MSE를 maximum likelihood로 읽으면, 정답이 어느 입력에서나 같은 variance로 예측을 중심으로 종 모양으로 흩어진다고 가정한 것이다. 이 가정이 데이터와 맞지 않을 때 다른 loss를 고르는 법은 4.4장에서 본다. 넓은 뜻에서 MSE도 cross-entropy라고 부를 수 있다는 것은 [2.4장 §5.3](../part02-math-and-tools/02-04-information-theory.md#53-class가-둘이면-binary-cross-entropy)의 「표준과 관례」에서 보았다.
+같은 원리의 두 경우라는 것은 실용적인 뜻이 있다. 출력에 맞는 distribution을 하나 정하면 loss는 그 distribution의 NLL로 따라 나온다. 반대로 MSE를 maximum likelihood로 읽으면, 정답이 어느 입력에서나 같은 variance로 예측을 중심으로 종 모양으로 흩어진다고 가정한 것이다. 이 가정이 데이터와 맞지 않을 때 다른 loss를 고르는 법은 [4.4장 §2](../part04-deep-learning/04-04-loss-functions.md#2-regression-msemaehuber)에서 본다. 넓은 뜻에서 MSE도 cross-entropy라고 부를 수 있다는 것은 [2.4장 §5.3](../part02-math-and-tools/02-04-information-theory.md#53-class가-둘이면-binary-cross-entropy)의 「표준과 관례」에서 보았다.
 
 ## 헷갈리기 쉬운 점
 
@@ -261,7 +261,7 @@ $\hat{y}^{(i)}$는 $i$번째 예제의 예측이고, $\sigma$는 정답이 예�
 | parameter의 값과 parameter의 개수 | 학습은 값을 바꾼다. 개수는 사람이 정한 구조가 정하고, 학습하는 동안 그대로다 |
 | loss와 평가 점수 | loss는 학습이 gradient를 구해 줄이는 값이다. accuracy(정확도)처럼 사람이 성능을 읽는 점수는 [3.6장 §2](03-06-evaluation-design.md#2-loss와-metric은-다르다)에서 본다. 둘은 다를 수 있다. 맞힘·틀림만 세는 0-1 loss(0-1 손실)는 쓸모 있는 derivative가 없어 gradient descent로 직접 줄이기 어렵다 [@Goodfellow2016] |
 | 학습 데이터의 loss와 새 데이터의 loss | 학습이 줄이는 것은 학습 데이터의 평균 loss(ERM)다. 바라는 것은 새 데이터의 loss(risk)가 작은 것이다. 둘의 차이는 [3.4장](03-04-data-splits.md#2-고르면-점수가-부풀려진다)과 [3.5장](03-05-overfitting-generalization.md#1-generalization-새-데이터에서의-성능)에서 잰다 |
-| gradient descent와 optimizer | gradient descent는 $\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \eta\nabla J$라는 절차다. optimizer는 update rule을 구현한 코드 객체이고, gradient descent 말고도 여러 규칙이 있다(4.5장) |
+| gradient descent와 optimizer | gradient descent는 $\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \eta\nabla J$라는 절차다. optimizer는 update rule을 구현한 코드 객체이고, gradient descent 말고도 여러 규칙이 있다([4.5장](../part04-deep-learning/04-05-optimizers-learning-rate.md)) |
 | 학습과 inference(추론) | 학습은 parameter 값을 바꾼다. inference는 정해진 parameter로 출력만 계산한다([1.3장 §3](../part01-big-picture/01-03-model-lifecycle.md#3-학습과-inference)) |
 
 ## 정리

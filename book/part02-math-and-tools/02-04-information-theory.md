@@ -294,7 +294,7 @@ $$E = -\sum_{n=1}^{N} \left\{ y_n \log q_n + (1 - y_n) \log (1 - q_n) \right\}$$
 
 $y_n$은 $n$번째 예제의 정답(0 또는 1), $q_n$은 모델이 그 예제의 label을 1로 본 확률이다. $y_n = 1$이면 $-\log q_n$만, $y_n = 0$이면 $-\log(1 - q_n)$만 남는다. distribution $[y_n, 1 - y_n]$과 $[q_n, 1 - q_n]$ 사이의 cross-entropy이므로, §5.1의 식에서 `K = 2`인 경우와 같다. PyTorch는 이 loss를 Binary Cross Entropy라 부른다 [@PyTorch2026].
 
-[2.3장 §8.4](02-03-probability-statistics.md#84-class가-둘이면-sigmoid)에서 스팸 점수 1.5에 sigmoid를 씌운 값은 0.818이었다. 네 자리로 쓰면 0.8176이다. 정말 스팸이면($y = 1$) loss는 $-\log 0.8176 \approx 0.201$이고, 스팸이 아니면($y = 0$) $-\log(1 - 0.8176) = -\log 0.1824 \approx 1.702$이다. PyTorch에서 어떤 loss 함수를 고르고 무엇을 입력으로 넘기는지, mean squared error(평균 제곱 오차) 같은 다른 loss와 어떻게 비교하는지는 4.4장에서 본다.
+[2.3장 §8.4](02-03-probability-statistics.md#84-class가-둘이면-sigmoid)에서 스팸 점수 1.5에 sigmoid를 씌운 값은 0.818이었다. 네 자리로 쓰면 0.8176이다. 정말 스팸이면($y = 1$) loss는 $-\log 0.8176 \approx 0.201$이고, 스팸이 아니면($y = 0$) $-\log(1 - 0.8176) = -\log 0.1824 \approx 1.702$이다. PyTorch에서 어떤 loss 함수를 고르고 무엇을 입력으로 넘기는지, mean squared error(평균 제곱 오차) 같은 다른 loss와 어떻게 비교하는지는 [4.4장 §3](../part04-deep-learning/04-04-loss-functions.md#3-classification-logit을-받는-loss)과 [§2](../part04-deep-learning/04-04-loss-functions.md#2-regression-msemaehuber)에서 본다.
 
 > **표준과 관례** cross-entropy라는 말은 넓은 뜻과 좁은 뜻으로 쓰인다. 흔히 Bernoulli distribution이나 softmax distribution의 negative log-likelihood만 cross-entropy라 부르는데, Goodfellow 외의 교과서는 이것을 잘못 붙인 이름으로 보고 negative log-likelihood로 된 loss는 모두 학습 데이터의 empirical distribution과 모델 distribution 사이의 cross-entropy라고 적었다 [@Goodfellow2016]. 그 넓은 뜻으로는 mean squared error도 empirical distribution과 Gaussian 모델, 곧 normal distribution(정규 분포, 2.3장)을 쓰는 모델 사이의 cross-entropy다 [@Goodfellow2016]. 이 책에서 cross-entropy loss라고 하면 분류의 좁은 뜻, 곧 §5.1과 §5.3의 loss를 가리킨다.
 
@@ -306,7 +306,7 @@ cross-entropy와 KL divergence는 뒤의 여러 장에서 이름 그대로 다�
 |---|---|---|
 | distillation(증류) | 큰 모델이 낸 class 확률을 soft target으로 삼아 작은 모델을 학습한다 [@Hinton2015]. 정답 label이 있으면 soft target과의 cross-entropy와 정답 label과의 cross-entropy를 가중 평균해 줄인다 [@Hinton2015]. soft target은 temperature(온도)를 높인 softmax로 만든다 [@Hinton2015] | 9.6장, [1.4장 §3](../part01-big-picture/01-04-training-methods-map.md#3-학습-한-번에-붙는-여러-이름) |
 | RLHF·DPO | InstructGPT는 reward model(보상 모델)에 과하게 맞추는 것을 줄이려고 token마다 supervised fine-tuning(SFT, 지도 파인튜닝) 모델로부터의 KL penalty를 더한다 [@Ouyang2022]. direct preference optimization(DPO) 논문은 이 목표를 reward(보상)의 expectation에서 $\beta \cdot D_{\mathrm{KL}}(\pi_\theta \Vert \pi_{\text{ref}})$를 뺀 것으로 정리한다 [@Rafailov2023]. $\pi_\theta$는 학습 중인 모델, $\pi_{\text{ref}}$는 처음의 SFT 모델이고, $\beta$가 벗어나는 정도를 조절한다 [@Rafailov2023] | 10.4·10.5·10.8장, [1.4장 §5](../part01-big-picture/01-04-training-methods-map.md#5-reinforcement-learning과-preference-learning은-왜-함께-묶이나) |
-| variational autoencoder(VAE, 변분 오토인코더) | VAE의 loss에 든 KL divergence 항이 regularizer(규제 항)로 작용한다 [@Kingma2013]. regularizer는 cost function에 더하는 penalty 항이고, [3.5장 §5.2](../part03-ml-basics/03-05-overfitting-generalization.md#52-regularization과-weight-decay)와 4.6장에서 본다 [@Goodfellow2016] | 11.4장 |
+| variational autoencoder(VAE, 변분 오토인코더) | VAE의 loss에 든 KL divergence 항이 regularizer(규제 항)로 작용한다 [@Kingma2013]. regularizer는 cost function에 더하는 penalty 항이고, [3.5장 §5.2](../part03-ml-basics/03-05-overfitting-generalization.md#52-regularization과-weight-decay)와 [4.6장](../part04-deep-learning/04-06-regularization-normalization.md)에서 본다 [@Goodfellow2016] | 11.4장 |
 
 [1.4장 §5](../part01-big-picture/01-04-training-methods-map.md#5-reinforcement-learning과-preference-learning은-왜-함께-묶이나)의 「원래 모델에서 너무 멀어지지 않게」가 이 KL 항이다. reward model은 특정 distribution의 답에서 정확하다 [@Rafailov2023]. KL 제약은 학습 중인 모델이 그 distribution에서 너무 멀리 벗어나지 않게 한다 [@Rafailov2023]. 생성의 다양성을 지키는 것도 이 제약의 몫이다 [@Rafailov2023]. §4에서 본 대로 여기서는 학습 중인 모델이 KL의 앞에 놓인다.
 
@@ -329,7 +329,7 @@ perplexity는 7.4장에서 본다.
 - entropy $H(p) = -\sum_k p_k \log p_k$는 distribution의 평균 놀람이다. 한 값에 몰리면 0, `K`개 값에 고르게 퍼지면 최대 $\log K$다.
 - cross-entropy $H(p, q) = -\sum_k p_k \log q_k$는 $p$에서 나온 결과를 $q$로 놀랄 때의 평균이다. $H(p, q) = H(p) + D_{\mathrm{KL}}(p \Vert q)$이고, KL divergence는 0 이상이며 $q = p$일 때만 0이다. KL은 순서를 바꾸면 값이 달라질 수 있다(대칭이 아니다).
 - 정답이 one-hot이면 cross-entropy = KL = $-\log q_y$ = 예제 하나의 negative log-likelihood다. 데이터 전체의 cross-entropy를 줄이는 것은 maximum likelihood이고, 데이터 distribution과의 KL을 줄이는 것이다.
-- class가 둘이면 같은 loss가 binary cross-entropy $-[y \log q + (1 - y) \log(1 - q)]$가 된다. loss 고르기와 PyTorch의 loss 함수는 4.4장에서 본다.
+- class가 둘이면 같은 loss가 binary cross-entropy $-[y \log q + (1 - y) \log(1 - q)]$가 된다. loss 고르기와 PyTorch의 loss 함수는 [4.4장](../part04-deep-learning/04-04-loss-functions.md)에서 본다.
 
 ## 확인 문제
 

@@ -27,7 +27,7 @@ flowchart TB
 | 문제 정의 | 무엇을 입력받아 무엇을 출력할지, 곧 task(과제)를 정한다. 몇 점이면 쓸 만한지 성공 기준도 정한다 | task와 목표 점수 | 1.2, [3.6](../part03-ml-basics/03-06-evaluation-design.md#1-평가를-이루는-다섯-부품) |
 | 데이터 수집 | 서비스에서 만날 입력과 닮은 데이터를 모으고, 깨지거나 잘못된 것을 걸러 낸다 | 원본 데이터 | 8.4 |
 | labeling | 데이터마다 정답인 label(라벨)을 붙인다 | label이 붙은 dataset(데이터셋) | 6.9 |
-| 학습 | 데이터로 weight를 정한다 | weight를 담은 파일 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md), 4.11 |
+| 학습 | 데이터로 weight를 정한다 | weight를 담은 파일 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md), [4.11](../part04-deep-learning/04-11-build-training-loop.md) |
 | 평가 | 학습에 쓰지 않은 데이터로 성능을 재고 목표와 비교한다 | 점수와 틀린 사례 | [3.6](../part03-ml-basics/03-06-evaluation-design.md#1-평가를-이루는-다섯-부품), [3.7](../part03-ml-basics/03-07-precision-recall-f1.md#1-confusion-matrix) |
 | 배포 | 모델을 서비스에 올려 inference를 하게 한다 | 동작하는 서비스 | 13.1, 13.2 |
 | 모니터링 | 서비스 중에 들어오는 입력과 성능을 지켜본다 | 새 데이터, 다시 학습할지에 대한 판단 | 13.6 |
@@ -134,7 +134,7 @@ inference를 언제 하느냐에 따라 두 방식이 있다 [@Google2026].
 | 결과 | weight 파일 | 예측 |
 | 소프트웨어에 빗대면 | 빌드 | 실행 |
 
-§2.4의 학습 반복에서 1단계가 forward pass이고, 3단계에서 weight마다 고칠 방향을 구하는 계산이 backpropagation이다. language model이 답을 쓸 때는 token(토큰)을 하나씩 만들므로 답 하나에 forward pass를 여러 번 한다(7.2). backpropagation의 원리는 4.3에서 다룬다.
+§2.4의 학습 반복에서 1단계가 forward pass이고, 3단계에서 weight마다 고칠 방향을 구하는 계산이 backpropagation이다. language model이 답을 쓸 때는 token(토큰)을 하나씩 만들므로 답 하나에 forward pass를 여러 번 한다(7.2). backpropagation의 원리는 [4.3장](../part04-deep-learning/04-03-backpropagation.md)에서 다룬다.
 
 학습은 큰 계산을 한 번에 몰아서 한다. inference는 한 번은 작아도 서비스하는 내내 쌓인다. Google이 2019·2020·2021년 4월의 한 주씩 machine learning에 쓴 에너지를 재 보니, 세 해 모두 약 5분의 3이 inference, 5분의 2가 학습이었다. 연구·개발·테스트·서비스를 모두 합친 수치다 [@Patterson2022]. 그래서 모델을 설계할 때는 학습 비용과 함께 inference 비용도 따진다(14.1).
 

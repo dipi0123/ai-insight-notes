@@ -23,19 +23,19 @@
 | 무엇 | parameter 하나에 드는 바이트 | 조건 |
 |---|---|---|
 | weight | 6 | mixed precision(혼합 정밀도) 학습에서 16비트 사본과 32비트 사본을 함께 둘 때 [@HuggingFace2026e] |
-| optimizer 상태 | 8 | Adam(널리 쓰는 optimizer의 하나로, 4.5장에서 본다)처럼 parameter마다 32비트 값 두 개를 더 저장할 때 [@HuggingFace2026e] |
+| optimizer 상태 | 8 | Adam(널리 쓰는 optimizer의 하나로, [4.5장 §3.3](../part04-deep-learning/04-05-optimizers-learning-rate.md#33-adam-momentum과-rmsprop을-합친다)에서 본다)처럼 parameter마다 32비트 값 두 개를 더 저장할 때 [@HuggingFace2026e] |
 | gradient | 4 | 32비트로 둘 때 [@HuggingFace2026e] |
 | activation | parameter 수로 정해지지 않는다 | batch(배치) 크기, sequence 길이(문장 하나의 길이, 2.1장의 `T`), 모델 깊이, hidden 크기(위치 하나에 붙는 숫자의 개수, 2.1장의 `D`)에 따라 커진다 [@HuggingFace2026e] |
 
 mixed precision은 계산량이 많은 forward·backward 계산은 16비트로 하고, weight를 고칠 때 쓰는 32비트 사본은 따로 두는 방식이다([§1.2](#12-처리량-내가-쓸-dtype에서-얼마나-빠른가), 4.8장) [@HuggingFace2026e].
 
-activation은 backward 계산에 쓰려고 저장해 둔다 [@HuggingFace2026e]. 그래서 weight가 GPU memory에 들어가도 batch나 sequence 길이 때문에 메모리가 모자랄 수 있다 [@HuggingFace2026e]. 같은 문서는 parameter 40억 개 모델을 mixed precision으로 batch 16에서 학습하려면 GPU memory가 대략 85GB 든다고 어림한다 [@HuggingFace2026e]. 표의 세 항목을 더하면 parameter당 6 + 8 + 4 = 18바이트이고, 40억 × 18바이트 = 72GB다. 85GB와의 차이는 parameter 수로 정해지지 않는 몫이다. 같은 문서는 그런 몫으로 activation과, matrix multiplication 같은 연산 중에 잠깐 생겼다 사라지는 임시 결과를 든다 [@HuggingFace2026e]. 같은 모델의 weight만 16비트로 담으면 40억 × 2바이트 = 8GB이니, 학습에는 그 열 배 넘게 필요한 셈이다. 메모리가 모자랄 때 무엇을 줄이는지는 4.8장, 가진 GPU로 학습할 수 있는 크기를 어림하는 법은 14.1장에서 본다.
+activation은 backward 계산에 쓰려고 저장해 둔다 [@HuggingFace2026e]. 그래서 weight가 GPU memory에 들어가도 batch나 sequence 길이 때문에 메모리가 모자랄 수 있다 [@HuggingFace2026e]. 같은 문서는 parameter 40억 개 모델을 mixed precision으로 batch 16에서 학습하려면 GPU memory가 대략 85GB 든다고 어림한다 [@HuggingFace2026e]. 표의 세 항목을 더하면 parameter당 6 + 8 + 4 = 18바이트이고, 40억 × 18바이트 = 72GB다. 85GB와의 차이는 parameter 수로 정해지지 않는 몫이다. 같은 문서는 그런 몫으로 activation과, matrix multiplication 같은 연산 중에 잠깐 생겼다 사라지는 임시 결과를 든다 [@HuggingFace2026e]. 같은 모델의 weight만 16비트로 담으면 40억 × 2바이트 = 8GB이니, 학습에는 그 열 배 넘게 필요한 셈이다. 메모리가 모자랄 때 무엇을 줄이는지는 [4.8장 §4.4](../part04-deep-learning/04-08-gpu-memory.md#44-무엇을-줄일-수-있나), 가진 GPU로 학습할 수 있는 크기를 어림하는 법은 14.1장에서 본다.
 
 ### 1.2 처리량: 내가 쓸 dtype에서 얼마나 빠른가
 
 같은 GPU라도 숫자를 어떤 dtype으로 계산하느냐에 따라 속도가 다르다. dtype마다 원소 하나가 차지하는 바이트는 [2.5장 §3.2](02-05-pytorch-basics.md#32-dtype과-메모리)에서 보았다. PyTorch의 자동 mixed precision 문서는 linear layer(선형 층)와 convolution(합성곱) 같은 연산이 float16·bfloat16에서 훨씬 빠르다고 쓴다 [@PyTorch2026b]. 반면 합을 구하는 reduction 같은 연산은 float32의 범위가 필요할 때가 많다 [@PyTorch2026b]. §1.1에서 본 mixed precision은 이 차이를 이용해 forward와 backward를 float16이나 bfloat16으로 계산한다 [@HuggingFace2026e]. 모든 것을 32비트로 저장하고 계산하는 학습과 비교하면 계산이 빨라지고 activation의 메모리가 준다 [@HuggingFace2026e]. weight는 32비트 사본을 함께 두므로, §1.1 표처럼 parameter당 6바이트가 든다.
 
-NVIDIA Ampere 이후 GPU에는 TF32(TensorFloat-32)라는 연산 형식이 있다. float32로 하는 matrix multiplication과 convolution을 빠르게 하려고 입력을 더 낮은 정밀도로 반올림해 계산하는 방식이다 [@PyTorch2026]. PyTorch 문서는 TF32가 float32 그대로 계산할 때보다 빠른 정도가 GPU 세대와 모델마다 다르다고 쓴다 [@PyTorch2026]. 값을 읽는 속도인 memory bandwidth([§1.3](#13-memory-bandwidth-값을-얼마나-빨리-읽고-쓰나))에 비해 연산이 얼마나 빠른지가 세대마다 다르기 때문이다 [@PyTorch2026]. 문서의 예에서 A100은 10240×10240 matrix multiplication을 TF32로 할 때 float32보다 약 7배 빨랐다 [@PyTorch2026]. 그래서 GPU의 처리량은 한 숫자로 비교하지 않고, 내가 학습에 쓸 dtype에서의 값을 본다. 어느 dtype으로 학습할지는 4.8장에서 정한다.
+NVIDIA Ampere 이후 GPU에는 TF32(TensorFloat-32)라는 연산 형식이 있다. float32로 하는 matrix multiplication과 convolution을 빠르게 하려고 입력을 더 낮은 정밀도로 반올림해 계산하는 방식이다 [@PyTorch2026]. PyTorch 문서는 TF32가 float32 그대로 계산할 때보다 빠른 정도가 GPU 세대와 모델마다 다르다고 쓴다 [@PyTorch2026]. 값을 읽는 속도인 memory bandwidth([§1.3](#13-memory-bandwidth-값을-얼마나-빨리-읽고-쓰나))에 비해 연산이 얼마나 빠른지가 세대마다 다르기 때문이다 [@PyTorch2026]. 문서의 예에서 A100은 10240×10240 matrix multiplication을 TF32로 할 때 float32보다 약 7배 빨랐다 [@PyTorch2026]. 그래서 GPU의 처리량은 한 숫자로 비교하지 않고, 내가 학습에 쓸 dtype에서의 값을 본다. 어느 dtype으로 학습할지는 [4.8장 §5.4](../part04-deep-learning/04-08-gpu-memory.md#54-어느-dtype을-고르나)에서 정한다.
 
 ### 1.3 memory bandwidth: 값을 얼마나 빨리 읽고 쓰나
 
@@ -49,8 +49,8 @@ NVIDIA Ampere 이후 GPU에는 TF32(TensorFloat-32)라는 연산 형식이 있�
 
 | 무엇을 보나 | 왜 | 자세히 |
 |---|---|---|
-| GPU memory 용량 | weight, gradient, optimizer 상태, activation이 모두 들어가야 학습이 돈다 | §1.1, 4.8장, 14.1장 |
-| 쓸 dtype의 처리량 | 같은 GPU도 dtype마다 속도가 다르고, TF32처럼 빨라지는 정도가 GPU 세대마다 다른 연산 형식도 있다 | §1.2, 4.8장 |
+| GPU memory 용량 | weight, gradient, optimizer 상태, activation이 모두 들어가야 학습이 돈다 | §1.1, [4.8장 §1](../part04-deep-learning/04-08-gpu-memory.md#1-무엇이-메모리를-차지하나), 14.1장 |
+| 쓸 dtype의 처리량 | 같은 GPU도 dtype마다 속도가 다르고, TF32처럼 빨라지는 정도가 GPU 세대마다 다른 연산 형식도 있다 | §1.2, [4.8장 §5](../part04-deep-learning/04-08-gpu-memory.md#5-mixed-precision) |
 | memory bandwidth | 큰 버퍼를 읽고 쓰는 속도가 계산을 막는 경우가 많다 | §1.3, 13.2장 |
 | 여러 장 연결 | 한 장에 들어가지 않으면 나눠야 한다 | 12.7장 |
 
@@ -73,7 +73,7 @@ GPU를 사지 않고 클라우드에서 필요한 동안만 빌릴 수 있다. �
 
 spot VM은 클라우드의 남는 용량을 크게 할인된 값에 빌려 쓰는 방식이다 [@Microsoft2026]. 대신 사업자가 그 용량을 되찾아야 하면 언제든 회수(evict)된다 [@Microsoft2026]. Azure는 회수 30초 전에 알리고, 가용성 보장(SLA)을 주지 않는다 [@Microsoft2026]. 다른 일반 요금(pay-as-you-go) 작업에 용량이 필요해지거나, spot 가격이 내가 정한 최대 가격을 넘으면 멈출 수 있다 [@Microsoft2026]. 기본 회수 정책에서는 VM이 할당 해제된 상태가 되어 다시 배포할 수 있지만, 할당은 보장되지 않고 디스크 요금은 계속 나간다 [@Microsoft2026]. 그래서 Azure는 spot VM을 batch 처리나 개발·시험 환경처럼 중단을 견딜 수 있는 작업에 맞는다고 쓴다 [@Microsoft2026].
 
-학습을 spot VM에서 돌리면 중간에 끊겨도 이어 갈 수 있어야 한다. [1.3장 §2.4](../part01-big-picture/01-03-model-lifecycle.md#24-학습-데이터로-weight를-정한다)의 checkpoint를 일정한 간격으로 VM 밖의 저장소에 남기고, 다시 시작할 때 마지막 checkpoint에서 이어 학습한다. 30초 알림 안에 큰 checkpoint를 다 쓰기는 어려울 수 있으므로, 알림을 받은 뒤에 저장하는 방식에 기대지 않는다. checkpoint에 무엇을 담는지는 4.10장·4.11장에서 본다.
+학습을 spot VM에서 돌리면 중간에 끊겨도 이어 갈 수 있어야 한다. [1.3장 §2.4](../part01-big-picture/01-03-model-lifecycle.md#24-학습-데이터로-weight를-정한다)의 checkpoint를 일정한 간격으로 VM 밖의 저장소에 남기고, 다시 시작할 때 마지막 checkpoint에서 이어 학습한다. 30초 알림 안에 큰 checkpoint를 다 쓰기는 어려울 수 있으므로, 알림을 받은 뒤에 저장하는 방식에 기대지 않는다. checkpoint에 무엇을 담는지는 [4.10장 §1](../part04-deep-learning/04-10-checkpoints-selection.md#1-checkpoint에-담는-것)·[4.11장 §6.1](../part04-deep-learning/04-11-build-training-loop.md#61-validation-accuracy가-가장-높은-epoch를-저장한다)에서 본다.
 
 ## 3. 소프트웨어 층 맞추기
 
@@ -224,7 +224,7 @@ embedding(임베딩) weight `model.embed_tokens.weight`는 shape가 `(49152, 576
 
 마지막 줄은 shape의 원소 수를 모두 더한 parameter 수 134,515,008이다. 백만 단위로 반올림하면 이름의 「135M」이 된다([1.2장 §2.6](../part01-big-picture/01-02-naming-axes.md#26-규모와-활용-얼마나-크고-어떻게-쓰나)). 그중 embedding 하나가 28,311,552개로 전체의 21%다. 이 tensor의 크기는 vocabulary 크기 × hidden 크기로만 정해지고 layer 수와는 상관없다. 파일 크기도 맞춰 볼 수 있다. 8바이트 + header 30,528바이트 + 134,515,008 × 2바이트 = 269,060,552바이트로, §4.1 목록의 `model.safetensors` 크기와 같다. safetensors 파일은 header 뒤에 숫자만 늘어놓은 것이다.
 
-tensor 272개는 layer 30개에 9개씩인 270개와, layer 밖의 embedding과 마지막 normalization(정규화) weight 2개다. 여기서 normalization은 모델 안의 layer가 하는 normalization으로, [2.1장 §3.1](02-01-vectors-matrices-tensors.md#31-사진-높이너비channel)의 입력 전처리와 다르다(4.6장). 출력 layer의 weight는 파일에 없다. `config.json`의 `tie_word_embeddings`가 true라서, 입력 embedding과 출력 layer가 weight를 함께 쓰기 때문이다 [@HuggingFace2025].
+tensor 272개는 layer 30개에 9개씩인 270개와, layer 밖의 embedding과 마지막 normalization(정규화) weight 2개다. 여기서 normalization은 모델 안의 layer가 하는 normalization으로, [2.1장 §3.1](02-01-vectors-matrices-tensors.md#31-사진-높이너비channel)의 입력 전처리와 다르다([4.6장 §1.2](../part04-deep-learning/04-06-regularization-normalization.md#12-입력-normalization은-모델-밖에서-한다)). 출력 layer의 weight는 파일에 없다. `config.json`의 `tie_word_embeddings`가 true라서, 입력 embedding과 출력 layer가 weight를 함께 쓰기 때문이다 [@HuggingFace2025].
 
 이 블록은 header만 읽고 weight 숫자는 메모리에 올리지 않았다. safetensors는 파일 전체를 불러오지 않고 살펴보거나 일부 tensor만 불러오는 lazy loading을 지원한다 [@HuggingFace2026g]. 라이브러리로는 `safe_open`으로 파일을 열고 `keys()`로 tensor 이름을, `get_tensor()`로 tensor를 읽는다 [@HuggingFace2026g].
 
@@ -313,7 +313,7 @@ Dataset 10000
 
 `load_dataset()`은 split을 주면 `Dataset`을, 주지 않으면 split마다 `Dataset`을 묶은 `DatasetDict`를 돌려준다 [@HuggingFace2026f]. `revision`으로 tag, branch, commit hash를 지정해 dataset의 버전을 고정한다 [@HuggingFace2026f]. test split은 dataset card의 10,000장과 같은 10,000행이다. 예시 하나는 `image`와 `label` 열로 되어 있고, label(라벨)은 0부터 9까지의 class다 [@LeCun2024]. 첫 예시의 label은 7이다.
 
-`image` 열은 읽을 때 이미지 객체로 풀린다. 이렇게 풀려면 Pillow 패키지가 있어야 해서, 위 블록은 `decode=False`로 바꿔 이미지의 바이트(254바이트)를 그대로 봤다. 이미지를 모델 입력 tensor로 바꾸는 일은 6.1장에서 본다.
+`image` 열은 읽을 때 이미지 객체로 풀린다. 위 블록은 이미지 파일의 바이트(254바이트)를 그대로 보려고 `decode=False`로 바꿨다. 이미지를 풀어 MLP 입력 tensor로 바꾸는 최소 절차는 [4.11장 §1.2](../part04-deep-learning/04-11-build-training-loop.md#12-받아서-tensor로-바꾸기)에서, 해상도·channel·정규화 값은 6.1장에서 본다.
 
 내려받은 원본 파일은 `~/.cache/huggingface/hub`에, datasets가 Arrow로 바꾼 데이터는 기본으로 `~/.cache/huggingface/datasets`에 둔다 [@HuggingFace2026f]. Hub 캐시가 있으므로 다음 실행에서는 다시 내려받지 않는다 [@HuggingFace2026f]. 이 실행에서는 `split="test"`만 요청했는데 train Parquet 파일까지 캐시에 받아졌다. dataset을 받을 때 드는 디스크와 시간은 요청한 split만이 아니라 저장소의 파일 크기로 어림한다.
 
@@ -340,7 +340,7 @@ flowchart TD
 |---|---|---|---|
 | huggingface_hub | 파일 목록, 내려받기, revision별 캐시 | 캐시의 위치와 모양 | §4 |
 | transformers | 설정에서 구조 만들기, weight 채우기, tokenizer 불러오기 | tokenizer 규칙, 구조의 세부, dtype 같은 기본 설정값 | 5.8장, 7.1장 |
-| datasets | dataset 내려받기, Arrow 캐시, split 나누기 | 원본 파일 형식, 저장소에서 받는 파일의 범위 | 6.1장, 4.11장 |
+| datasets | dataset 내려받기, Arrow 캐시, split 나누기 | 원본 파일 형식, 저장소에서 받는 파일의 범위 | 6.1장, [4.11장 §1.2](../part04-deep-learning/04-11-build-training-loop.md#12-받아서-tensor로-바꾸기) |
 
 `from_pretrained` 한 줄 뒤에는 이 장에서 따로 열어 본 일들이 모두 들어 있다. 남이 만든 모델을 빨리 써 볼 때는 이 편리함이 크다. 하지만 모델 안에서 무슨 계산이 일어나는지 배우려면 가려진 부분을 직접 짜 봐야 한다. 그래서 이 책은 5.8장에서 Transformer를 고수준 라이브러리 없이 짜고, 8.6장과 14.3장에서 작은 language model을 직접 학습한다. Hub와 라이브러리는 그 결과를 공개 모델과 비교하거나, 공개 weight에서 출발해 fine-tuning(파인튜닝)할 때 쓴다.
 
@@ -379,7 +379,7 @@ flowchart TD
 <details>
 <summary>답</summary>
 
-1. 학습에는 weight 말고도 gradient, optimizer 상태, activation이 GPU memory에 올라간다. Adam이면 parameter마다 32비트 값 두 개가 더 든다. activation은 batch 크기와 sequence 길이에 따라 커지므로, batch 크기를 줄이면 activation 메모리가 준다. weight·gradient·optimizer 상태는 parameter 수로 정해져 batch를 줄여도 그대로다. 더 줄이는 방법은 4.8장에서 본다.
+1. 학습에는 weight 말고도 gradient, optimizer 상태, activation이 GPU memory에 올라간다. Adam이면 parameter마다 32비트 값 두 개가 더 든다. activation은 batch 크기와 sequence 길이에 따라 커지므로, batch 크기를 줄이면 activation 메모리가 준다. weight·gradient·optimizer 상태는 parameter 수로 정해져 batch를 줄여도 그대로다. 더 줄이는 방법은 [4.8장 §4.4](../part04-deep-learning/04-08-gpu-memory.md#44-무엇을-줄일-수-있나)에서 본다.
 2. spot VM은 언제든 회수될 수 있고, Azure는 회수 30초 전에야 알린다. checkpoint를 일정한 간격으로 VM 밖의 저장소에 남기고, 마지막 checkpoint에서 이어 학습하는 코드를 준비한다. 할당된 채로 꺼 둔 Stopped(Allocated) 상태에서는 instance 요금이 계속 나간다. Deallocated 상태로 둬야 instance 요금이 멈추고, 그때도 디스크 요금은 나간다.
 3. 아래 층부터 본다. GPU driver가 설치됐는지 먼저 확인하고, 다음으로 PyTorch가 CPU 전용 빌드로 설치되지 않았는지 본다. CPU 전용이면 설치 안내에서 그 기계에 맞는 CUDA 버전의 빌드를 골라 다시 설치한다.
 4. model card 맨 위 메타데이터의 라이선스를 확인하고, 의도한 쓰임과 한계, 학습 데이터, 평가 결과도 읽는다. 코드에는 `revision`을 전체 길이의 commit hash로 고정해 저장소가 바뀌어도 같은 파일을 받게 한다. `trust_remote_code=True`는 저장소의 코드를 내 기계에서 실행하므로, 그 코드를 읽어 보고 commit hash로 고정해 불러온다. weight가 pickle 형식이면 불러올 때 코드가 실행될 수 있으니 safetensors 파일이 있는지도 본다.

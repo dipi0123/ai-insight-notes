@@ -47,7 +47,7 @@ flowchart TD
 
 둘이 다르게 움직이는 것을 숫자로 본다. class가 둘인 classification에서 모델이 정답 class에 준 확률 $q$가 0.6에서 0.9로 올랐다고 하자. loss $-\log q$는 약 0.511에서 약 0.105로 준다. 두 경우 모두 정답 class의 확률이 0.5보다 크므로 예측한 class는 정답이고, 이 예제의 accuracy는 둘 다 1이다. loss는 확신의 정도까지 반영해 연속으로 움직이고, accuracy는 맞힘과 틀림이 바뀔 때만 움직인다.
 
-그래서 학습을 surrogate loss로 해도 metric이 계속 좋아질 수 있다. log-likelihood(로그 가능도) surrogate로 학습하면 training set(학습 세트)의 0-1 loss가 0이 된 뒤에도 test set의 0-1 loss가 오랫동안 계속 줄어드는 경우가 많다 [@Goodfellow2016]. 학습은 보통 surrogate loss를 최소화하되, validation set(검증 세트)에서 잰 진짜 loss, 예컨대 0-1 loss를 기준으로 학습을 멈춘다 [@Goodfellow2016]. 이렇게 멈추는 early stopping(조기 종료)은 4.10장에서 본다.
+그래서 학습을 surrogate loss로 해도 metric이 계속 좋아질 수 있다. log-likelihood(로그 가능도) surrogate로 학습하면 training set(학습 세트)의 0-1 loss가 0이 된 뒤에도 test set의 0-1 loss가 오랫동안 계속 줄어드는 경우가 많다 [@Goodfellow2016]. 학습은 보통 surrogate loss를 최소화하되, validation set(검증 세트)에서 잰 진짜 loss, 예컨대 0-1 loss를 기준으로 학습을 멈춘다 [@Goodfellow2016]. 이렇게 멈추는 early stopping(조기 종료)은 [4.10장 §3](../part04-deep-learning/04-10-checkpoints-selection.md#3-early-stopping)에서 본다.
 
 > **핵심** loss는 학습이 gradient(기울기)를 구해 줄이는 값이고, metric은 사람이 성능을 읽는 값이다. 학습은 loss로, 판단은 metric으로 한다.
 

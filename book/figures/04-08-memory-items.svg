@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 442" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">학습 한 step의 메모리 항목(CPU에서 센 바이트)</title>
+  <desc id="d">hidden block 8개(폭 512)인 MLP를 batch 256으로 학습할 때 CPU에서 센 항목별 바이트를 조건마다 가로로 쌓았다. weight·gradient·Adam 상태는 다섯 조건에서 같고(8.4·8.4·16.9 MB), 저장한 activation만 달라진다. fp32의 저장 activation은 4.73 MB, bfloat16 autocast는 activation 2.37 MB에 weight 사본 3.68 MB, checkpoint 구간 2·4 block은 2.63·1.59 MB다.</desc>
+  <rect width="360" height="442" fill="#ffffff"/>
+  <line x1="14.0" y1="32" x2="14.0" y2="312" stroke="#e5e7eb"/>
+  <text x="14.0" y="330" font-size="14" fill="#374151" text-anchor="start">0</text>
+  <line x1="97.0" y1="32" x2="97.0" y2="312" stroke="#e5e7eb"/>
+  <text x="97.0" y="330" font-size="14" fill="#374151" text-anchor="middle">10</text>
+  <line x1="180.0" y1="32" x2="180.0" y2="312" stroke="#e5e7eb"/>
+  <text x="180.0" y="330" font-size="14" fill="#374151" text-anchor="middle">20</text>
+  <line x1="263.0" y1="32" x2="263.0" y2="312" stroke="#e5e7eb"/>
+  <text x="263.0" y="330" font-size="14" fill="#374151" text-anchor="middle">30</text>
+  <line x1="346.0" y1="32" x2="346.0" y2="312" stroke="#e5e7eb"/>
+  <text x="346.0" y="330" font-size="14" fill="#374151" text-anchor="end">40</text>
+  <text x="346" y="24" font-size="14" fill="#1f2937" text-anchor="end">MB (10⁶바이트)</text>
+  <text x="14" y="50" font-size="14" fill="#1f2937">fp32 · 38.4</text>
+  <rect x="14.00" y="56" width="69.93" height="22" fill="#2563eb"/>
+  <rect x="83.93" y="56" width="69.93" height="22" fill="#16a34a"/>
+  <rect x="153.86" y="56" width="139.86" height="22" fill="#f59e0b"/>
+  <rect x="293.73" y="56" width="39.27" height="22" fill="#9333ea"/>
+  <text x="14" y="108" font-size="14" fill="#1f2937">bfloat16 autocast · 39.8</text>
+  <rect x="14.00" y="114" width="69.93" height="22" fill="#2563eb"/>
+  <rect x="83.93" y="114" width="69.93" height="22" fill="#16a34a"/>
+  <rect x="153.86" y="114" width="139.86" height="22" fill="#f59e0b"/>
+  <rect x="293.73" y="114" width="19.68" height="22" fill="#9333ea"/>
+  <rect x="313.41" y="114" width="30.55" height="22" fill="#9ca3af"/>
+  <text x="14" y="166" font-size="14" fill="#1f2937">checkpoint(구간 2 block) · 36.3</text>
+  <rect x="14.00" y="172" width="69.93" height="22" fill="#2563eb"/>
+  <rect x="83.93" y="172" width="69.93" height="22" fill="#16a34a"/>
+  <rect x="153.86" y="172" width="139.86" height="22" fill="#f59e0b"/>
+  <rect x="293.73" y="172" width="21.86" height="22" fill="#9333ea"/>
+  <text x="14" y="224" font-size="14" fill="#1f2937">checkpoint(구간 4 block) · 35.3</text>
+  <rect x="14.00" y="230" width="69.93" height="22" fill="#2563eb"/>
+  <rect x="83.93" y="230" width="69.93" height="22" fill="#16a34a"/>
+  <rect x="153.86" y="230" width="139.86" height="22" fill="#f59e0b"/>
+  <rect x="293.73" y="230" width="13.16" height="22" fill="#9333ea"/>
+  <text x="14" y="282" font-size="14" fill="#1f2937">autocast + checkpoint(구간 2) · 35.3</text>
+  <rect x="14.00" y="288" width="69.93" height="22" fill="#2563eb"/>
+  <rect x="83.93" y="288" width="69.93" height="22" fill="#16a34a"/>
+  <rect x="153.86" y="288" width="139.86" height="22" fill="#f59e0b"/>
+  <rect x="293.73" y="288" width="13.16" height="22" fill="#9333ea"/>
+  <rect x="306.88" y="288" width="0.08" height="22" fill="#9ca3af"/>
+  <line x1="14" y1="32" x2="14" y2="312" stroke="#6b7280" stroke-width="1.2"/>
+  <rect x="14" y="346" width="16" height="14" fill="#2563eb"/>
+  <text x="36" y="358" font-size="14" fill="#1f2937">weight</text>
+  <rect x="184" y="346" width="16" height="14" fill="#16a34a"/>
+  <text x="206" y="358" font-size="14" fill="#1f2937">gradient</text>
+  <rect x="14" y="370" width="16" height="14" fill="#f59e0b"/>
+  <text x="36" y="382" font-size="14" fill="#1f2937">Adam 상태</text>
+  <rect x="184" y="370" width="16" height="14" fill="#9333ea"/>
+  <text x="206" y="382" font-size="14" fill="#1f2937">저장 activation</text>
+  <rect x="14" y="394" width="16" height="14" fill="#9ca3af"/>
+  <text x="36" y="406" font-size="14" fill="#1f2937">저장 weight 사본</text>
+</svg>

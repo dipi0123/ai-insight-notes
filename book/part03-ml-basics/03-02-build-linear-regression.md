@@ -33,7 +33,7 @@ closed-form       w = 2.9673  b = 1.9963  loss = 0.2350
 | 환경 | Python 3.14.6, NumPy 2.5.5. PyTorch 2.11.0은 §4.3의 검산 블록 하나에만 쓴다. 설치는 [예제 코드 안내](../code/README.md)를 따른다 |
 | 하드웨어 | CPU. GPU(그래픽 처리 장치)는 쓰지 않는다 |
 | 실행 시간 | Apple M5 Pro CPU에서 `linear_regression.py` 약 0.1초, `lr_sweep.py` 약 0.4초 |
-| 데이터 | 코드 안에서 seed로 만드는 synthetic data. 내려받지 않는다. 실제 데이터는 4.11장의 MNIST부터 쓴다 |
+| 데이터 | 코드 안에서 seed로 만드는 synthetic data. 내려받지 않는다. 실제 데이터는 [4.11장 §1.1](../part04-deep-learning/04-11-build-training-loop.md#11-mnist)의 MNIST부터 쓴다 |
 | 코드 | [book/code/part03/03-02-build-linear-regression/](../code/part03/03-02-build-linear-regression/README.md)의 `linear_regression.py`, `lr_sweep.py` |
 
 본문의 코드 블록은 각각 혼자 돌아간다. 스크립트의 함수와 같은 계산을 블록 안에 다시 적었기 때문이다. 적어 둔 출력은 모두 위 환경에서 돌린 결과다.
@@ -243,7 +243,7 @@ for it in range(1001):
 
 loss가 멈춘 뒤에도 parameter는 움직였다. 반복 100에서 $w = 2.9607$이던 것이 1000에서 2.9673이 됐다. loss 바닥 근처에서는 parameter를 조금 옮겨도 loss가 거의 변하지 않기 때문이다. Google의 용어집은 반복마다 loss가 거의 또는 전혀 바뀌지 않는 상태를 convergence라 부른다 [@Google2026]. 이 실행처럼 loss만 보면 parameter가 아직 움직이는 중에도 수렴했다고 읽을 수 있다. 그래서 이 장은 수렴을 loss가 아니라 parameter로 판정한다(「실행 결과」).
 
-이 루프의 한 반복은 데이터 100개를 모두 써서 gradient 하나를 만든다. 학습 데이터 전체를 한 번 도는 것을 epoch이라 하고, 반복 한 번에 함께 쓰는 예제 묶음을 batch(배치)라 하면 한 epoch은 (데이터 수 / batch 크기)번의 반복이다 [@Google2026]. batch가 데이터 전체이니 이 장에서는 한 반복이 곧 한 epoch이다. 데이터를 나눠 반복하는 경우는 4.1장에서 본다.
+이 루프의 한 반복은 데이터 100개를 모두 써서 gradient 하나를 만든다. 학습 데이터 전체를 한 번 도는 것을 epoch이라 하고, 반복 한 번에 함께 쓰는 예제 묶음을 batch(배치)라 하면 한 epoch은 (데이터 수 / batch 크기)번의 반복이다 [@Google2026]. batch가 데이터 전체이니 이 장에서는 한 반복이 곧 한 epoch이다. 데이터를 나눠 반복하는 경우는 [4.1장 §3.2](../part04-deep-learning/04-01-batch-step-epoch.md#32-epoch-데이터-전체를-한-번)에서 본다.
 
 스크립트의 `train` 함수는 이 루프에 발산 판정을 더했다. 판정은 「실행 결과」에서 본다.
 
@@ -418,7 +418,7 @@ Goodfellow 등은 Hessian의 condition number가 나쁘면 gradient descent가 �
 
 standardization하면 반대가 된다. 두 eigenvalue가 모두 2가 되어 condition number가 1이고, 경계가 1로 커졌다. 평균이 0이면 $\tilde{\mathbf{X}}^\top\tilde{\mathbf{X}}$에서 $x$와 1을 곱한 원소가 0이 되고, standard deviation이 1이면 $x$끼리 곱한 원소가 $m$이 되어 $\mathbf{H} = 2\mathbf{I}$이기 때문이다. 원래 feature에서 느리던 0.01이 수렴했고, 발산하던 0.5도 수렴했다. 경계의 1.1배는 여전히 발산했으니 경계식도 그대로 맞는다. feature 값의 범위를 표준 범위로 바꾸는 일을 normalization(정규화)이라 하고, standardization은 그 한 방법이다 [@Google2026]. Google의 Machine Learning Crash Course 자료는 feature마다 범위가 다르면 gradient descent가 튀어 수렴이 느려지므로 normalization이 학습을 빨리 수렴하게 돕는다고 설명한다 [@Google2026b]. 범위 차이가 아주 큰 feature를 normalize하지 않으면 학습이 훨씬 오래 걸리거나 아예 수렴하지 못할 수 있다고도 한다 [@Google2026b].
 
-학습 때 feature를 normalize했으면 예측할 때도 같은 변환을 해야 한다 [@Google2026b]. 그래서 학습 데이터에서 구한 평균과 standard deviation을 저장해 두고 새 입력에도 그 값으로 변환한다. 평균과 standard deviation을 어느 데이터에서 구해야 하는지는 [3.4장 §6.5](03-04-data-splits.md#65-막는-규칙)에서, 입력을 normalization하는 기법은 4.6장과 6.1장에서 본다.
+학습 때 feature를 normalize했으면 예측할 때도 같은 변환을 해야 한다 [@Google2026b]. 그래서 학습 데이터에서 구한 평균과 standard deviation을 저장해 두고 새 입력에도 그 값으로 변환한다. 평균과 standard deviation을 어느 데이터에서 구해야 하는지는 [3.4장 §6.5](03-04-data-splits.md#65-막는-규칙)에서, 입력을 normalization하는 기법은 [4.6장 §1.2](../part04-deep-learning/04-06-regularization-normalization.md#12-입력-normalization은-모델-밖에서-한다)과 6.1장에서 본다.
 
 **4. noise와 예제 수.** `make_data`의 `noise`를 0.1과 1.0으로, `m`을 10과 1000으로 바꿔 closed-form 해와 참값의 차이가 어떻게 달라지는지 본다. seed를 0~4로 바꿔 가며 closed-form 해가 seed마다 얼마나 흔들리는지도 함께 본다. 이 흔들림을 재는 법은 [3.5장 §4.1](03-05-overfitting-generalization.md#41-estimator의-bias와-variance)에서 본다.
 
@@ -426,7 +426,7 @@ standardization하면 반대가 된다. 두 eigenvalue가 모두 2가 되어 con
 
 | 헷갈리는 개념 | 차이 |
 |---|---|
-| 반복과 epoch | 반복은 parameter를 한 번 고치는 것이고, epoch은 학습 데이터 전체를 한 번 도는 것이다. 이 장은 반복마다 데이터 전체를 쓰므로 둘이 같다. 데이터를 나눠 쓰면 한 epoch이 여러 반복이다(4.1장) |
+| 반복과 epoch | 반복은 parameter를 한 번 고치는 것이고, epoch은 학습 데이터 전체를 한 번 도는 것이다. 이 장은 반복마다 데이터 전체를 쓰므로 둘이 같다. 데이터를 나눠 쓰면 한 epoch이 여러 반복이다([4.1장 §3](../part04-deep-learning/04-01-batch-step-epoch.md#3-stepiterationepoch)) |
 | 평균 MSE와 제곱합 | 같은 parameter에서 가장 작다. gradient의 크기는 $m$배 다르고 $\frac{1}{2}$을 붙이면 또 2배 달라, 같은 learning rate가 다른 걸음이 된다 |
 | gradient descent 해와 closed-form 해 | 수렴하면 같은 해다(이 장에서 $10^{-14}$ 안). closed-form은 linear regression처럼 식으로 풀리는 모델에만 있고, neural network(신경망)에는 없어 반복법을 쓴다([3.1장 §3.4](03-01-model-loss-optimization.md#34-왜-한-번에-풀지-않고-반복하나)) |
 | closed-form 해와 참값 | closed-form 해는 학습 데이터의 MSE를 가장 작게 하는 해다. noise 때문에 참값과 다르고, 학습 데이터에서는 참값보다 MSE가 작다 |

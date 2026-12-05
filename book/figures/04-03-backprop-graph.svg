@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 828" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">2-2-1 network의 computational graph와 forward·backward 값</title>
+  <desc id="d">입력 x = [1, 2]에서 hidden layer 두 unit(ReLU), 출력 logit 하나, y = 1의 binary cross-entropy까지 위에서 아래로 forward 값을 계산하고, loss에서 위로 거슬러 올라가며 backward 값을 계산한다. z⁽¹⁾ = [−0.5, 0.5]라 첫 unit은 ReLU에서 0이 되고, 그 unit의 δ와 weight gradient도 0이다. δ⁽²⁾ = q − y = −0.5, ∂J/∂h⁽¹⁾ = [−0.5, −1], δ⁽¹⁾ = [0, −1], ∂J/∂W⁽¹⁾ = [[0, 0], [−1, −2]], ∂J/∂x = [−0.5, −0.5]이다.</desc>
+  <rect width="360" height="828" fill="#ffffff"/>
+  <defs><marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker><marker id="au" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs>
+  <text x="16" y="28" font-size="15" fill="#374151">W⁽¹⁾ = [[1, −1], [0.5, 0.5]], b⁽¹⁾ = [0.5, −1]</text>
+  <text x="16" y="52" font-size="15" fill="#374151">W⁽²⁾ = [[1, 2]], b⁽²⁾ = −1, y = 1</text>
+  <text x="16" y="88" font-size="15" fill="#1f2937">검정: forward 값(위에서 아래로)</text>
+  <text x="16" y="112" font-size="15" fill="#c2410c">주황: backward 값(아래에서 위로)</text>
+  <rect x="34" y="150" width="292" height="86" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
+  <text x="44" y="172" font-size="14" font-weight="600" fill="#6b7280">입력</text>
+  <text x="44" y="190" font-size="14" fill="#1f2937">x = [1, 2]</text>
+  <text x="44" y="212" font-size="14" fill="#c2410c">∂J/∂x = W⁽¹⁾ᵀδ⁽¹⁾ = [−0.5, −0.5]</text>
+  <rect x="34" y="266" width="292" height="130" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
+  <text x="44" y="288" font-size="14" font-weight="600" fill="#6b7280">hidden layer의 pre-activation</text>
+  <text x="44" y="306" font-size="14" fill="#1f2937">z⁽¹⁾ = W⁽¹⁾x + b⁽¹⁾ = [−0.5, 0.5]</text>
+  <text x="44" y="328" font-size="14" fill="#c2410c">δ⁽¹⁾ = ∂J/∂h⁽¹⁾ ⊙ ReLU′(z⁽¹⁾) = [0, −1]</text>
+  <text x="44" y="350" font-size="14" fill="#c2410c">∂J/∂W⁽¹⁾ = δ⁽¹⁾xᵀ = [[0, 0], [−1, −2]]</text>
+  <text x="44" y="372" font-size="14" fill="#c2410c">∂J/∂b⁽¹⁾ = δ⁽¹⁾ = [0, −1]</text>
+  <rect x="34" y="426" width="292" height="86" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
+  <text x="44" y="448" font-size="14" font-weight="600" fill="#6b7280">hidden layer의 activation</text>
+  <text x="44" y="466" font-size="14" fill="#1f2937">h⁽¹⁾ = ReLU(z⁽¹⁾) = [0, 0.5]</text>
+  <text x="44" y="488" font-size="14" fill="#c2410c">∂J/∂h⁽¹⁾ = W⁽²⁾ᵀδ⁽²⁾ = [−0.5, −1]</text>
+  <rect x="34" y="542" width="292" height="130" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
+  <text x="44" y="564" font-size="14" font-weight="600" fill="#6b7280">output layer의 logit</text>
+  <text x="44" y="582" font-size="14" fill="#1f2937">z⁽²⁾ = W⁽²⁾h⁽¹⁾ + b⁽²⁾ = 0</text>
+  <text x="44" y="604" font-size="14" fill="#c2410c">δ⁽²⁾ = q − y = −0.5</text>
+  <text x="44" y="626" font-size="14" fill="#c2410c">∂J/∂W⁽²⁾ = δ⁽²⁾h⁽¹⁾ᵀ = [[0, −0.25]]</text>
+  <text x="44" y="648" font-size="14" fill="#c2410c">∂J/∂b⁽²⁾ = δ⁽²⁾ = −0.5</text>
+  <rect x="34" y="702" width="292" height="86" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
+  <text x="44" y="724" font-size="14" font-weight="600" fill="#6b7280">loss</text>
+  <text x="44" y="742" font-size="14" fill="#1f2937">q = σ(z⁽²⁾) = 0.5, y = 1</text>
+  <text x="44" y="764" font-size="14" fill="#1f2937">J = −log q = 0.693</text>
+  <line x1="74" y1="238" x2="74" y2="263" stroke="#6b7280" stroke-width="1.8" marker-end="url(#ad)"/>
+  <line x1="286" y1="264" x2="286" y2="239" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#au)"/>
+  <line x1="74" y1="398" x2="74" y2="423" stroke="#6b7280" stroke-width="1.8" marker-end="url(#ad)"/>
+  <line x1="286" y1="424" x2="286" y2="399" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#au)"/>
+  <line x1="74" y1="514" x2="74" y2="539" stroke="#6b7280" stroke-width="1.8" marker-end="url(#ad)"/>
+  <line x1="286" y1="540" x2="286" y2="515" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#au)"/>
+  <line x1="74" y1="674" x2="74" y2="699" stroke="#6b7280" stroke-width="1.8" marker-end="url(#ad)"/>
+  <line x1="286" y1="700" x2="286" y2="675" stroke="#c2410c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#au)"/>
+</svg>

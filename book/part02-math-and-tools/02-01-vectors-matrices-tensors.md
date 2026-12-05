@@ -93,7 +93,7 @@ shape는 `(H, W)` = `(4, 4)`이고, `H`는 높이, `W`는 너비다. PyTorch의 
 
 그림: 2×2 컬러 이미지의 `(H, W, C)` 배열을 channel마다 `(H, W)` 배열 하나씩, `(C, H, W)` 배열로 다시 늘어놓았다. 숫자는 그대로이고 axis 순서만 다르다.
 
-구현은 흔히 이미지를 한 장씩이 아니라 여러 장씩 묶어 계산한다. 이렇게 한 번에 계산하려고 묶은 입력을 batch(배치)라 하며, 구현은 batch를 위한 axis를 하나 더 붙여 axis가 4개인 tensor를 쓴다 [@Goodfellow2016]. 이미지 batch는 `(N, C, H, W)`이고 [@Torchvision2026], 이미지를 받는 PyTorch의 `nn.Conv2d`도 입력을 `(N, C, H, W)`로 받는다 [@PyTorch2026]. 여기서 `N`은 batch 크기다 [@PyTorch2026]. 이 책은 batch 크기를 `B`로 써서 `(B, C, H, W)`로 적는다. batch는 4.1장에서 자세히 본다.
+구현은 흔히 이미지를 한 장씩이 아니라 여러 장씩 묶어 계산한다. 이렇게 한 번에 계산하려고 묶은 입력을 batch(배치)라 하며, 구현은 batch를 위한 axis를 하나 더 붙여 axis가 4개인 tensor를 쓴다 [@Goodfellow2016]. 이미지 batch는 `(N, C, H, W)`이고 [@Torchvision2026], 이미지를 받는 PyTorch의 `nn.Conv2d`도 입력을 `(N, C, H, W)`로 받는다 [@PyTorch2026]. 여기서 `N`은 batch 크기다 [@PyTorch2026]. 이 책은 batch 크기를 `B`로 써서 `(B, C, H, W)`로 적는다. batch는 [4.1장 §2](../part04-deep-learning/04-01-batch-step-epoch.md#2-batch와-mini-batch)에서 자세히 본다.
 
 ```python
 import numpy as np
@@ -184,7 +184,7 @@ $$\text{score} = \mathbf{w}^\top\mathbf{x} + b$$
 
 $\mathbf{w}$는 weight vector, $\mathbf{x}$는 feature vector, $b$는 1.1장의 $w_0$이다. '무료'가 있고 링크가 3개인 메일은 $\mathbf{x} = [1, 3]$이고, 1.1장의 weight로 $2 \cdot 1 + 0.5 \cdot 3 + (-2) = 1.5$다.
 
-이런 식에서 $b$를 흔히 bias(편향)라 부른다 [@Goodfellow2016]. $\mathbf{x}$에 언제나 1인 원소를 하나 덧붙이면 그 원소에 곱하는 weight가 bias 역할을 한다 [@Goodfellow2016]. $w_0$을 weight의 하나로 셌던 1.1장의 식이 이 모양이다. 실제로 $[-2, 2, 0.5]$와 $[1, 1, 3]$의 dot product도 $-2 + 2 + 1.5 = 1.5$다. bias는 4.2장에서 다시 본다.
+이런 식에서 $b$를 흔히 bias(편향)라 부른다 [@Goodfellow2016]. $\mathbf{x}$에 언제나 1인 원소를 하나 덧붙이면 그 원소에 곱하는 weight가 bias 역할을 한다 [@Goodfellow2016]. $w_0$을 weight의 하나로 셌던 1.1장의 식이 이 모양이다. 실제로 $[-2, 2, 0.5]$와 $[1, 1, 3]$의 dot product도 $-2 + 2 + 1.5 = 1.5$다. bias는 [4.2장 §1.1](../part04-deep-learning/04-02-neurons-mlp.md#11-weight와-bias)에서 다시 본다.
 
 ```python
 import numpy as np
@@ -277,7 +277,7 @@ matrix multiplication은 분배법칙과 결합법칙이 성립하지만, 교환
 
 ### 4.6 layer 하나: 수식의 $\mathbf{W}\mathbf{x}$와 코드의 `X @ W.T`
 
-`nn.Linear` 같은 layer 하나는 입력 vector에 weight matrix를 곱하고 bias를 더한다. 대부분의 neural network(신경망)는 이 계산 뒤에 고정된 nonlinear(비선형) 함수를 한 번 더 거친다 [@Goodfellow2016]. 1.6장 §3에서 「간단한 함수」라 한 것이 이 함수로, activation function(활성화 함수)이라 하고 4.2장에서 본다. 같은 계산이 세 가지 모양으로 적힌다.
+`nn.Linear` 같은 layer 하나는 입력 vector에 weight matrix를 곱하고 bias를 더한다. 대부분의 neural network(신경망)는 이 계산 뒤에 고정된 nonlinear(비선형) 함수를 한 번 더 거친다 [@Goodfellow2016]. 1.6장 §3에서 「간단한 함수」라 한 것이 이 함수로, activation function(활성화 함수)이라 하고 [4.2장 §3](../part04-deep-learning/04-02-neurons-mlp.md#3-activation-function)에서 본다. 같은 계산이 세 가지 모양으로 적힌다.
 
 | 어디서 | 쓰는 모양 | weight의 shape | 입력의 모양 |
 |---|---|---|---|

@@ -90,17 +90,17 @@
 
 ### 4부. neural network 학습의 기초
 
-- 4.1 batch·step·epoch: training loop의 단위 · L2
-- 4.2 neuron과 multilayer perceptron · L3
-- 4.3 backpropagation · L3
-- 4.4 loss function · L3
-- 4.5 optimizer와 learning rate · L3
-- 4.6 regularization과 normalization · L3
-- 4.7 학습 안정성과 문제 진단 · L3
-- 4.8 GPU 메모리와 학습 자원 · L3
-- 4.9 learning curve 읽기 · L3
-- 4.10 checkpoint와 model selection · L3
-- 4.11 직접 만들기: training loop와 숫자 classifier · L3
+- [4.1 batch·step·epoch: training loop의 단위](part04-deep-learning/04-01-batch-step-epoch.md) · L2
+- [4.2 neuron과 multilayer perceptron](part04-deep-learning/04-02-neurons-mlp.md) · L3
+- [4.3 backpropagation](part04-deep-learning/04-03-backpropagation.md) · L3
+- [4.4 loss function](part04-deep-learning/04-04-loss-functions.md) · L3
+- [4.5 optimizer와 learning rate](part04-deep-learning/04-05-optimizers-learning-rate.md) · L3
+- [4.6 regularization과 normalization](part04-deep-learning/04-06-regularization-normalization.md) · L3
+- [4.7 학습 안정성과 문제 진단](part04-deep-learning/04-07-training-stability.md) · L3
+- [4.8 GPU 메모리와 학습 자원](part04-deep-learning/04-08-gpu-memory.md) · L3
+- [4.9 learning curve 읽기](part04-deep-learning/04-09-learning-curves.md) · L3
+- [4.10 checkpoint와 model selection](part04-deep-learning/04-10-checkpoints-selection.md) · L3
+- [4.11 직접 만들기: training loop와 숫자 classifier](part04-deep-learning/04-11-build-training-loop.md) · L3
 
 ### 5부. neural network 구조의 기본 블록
 

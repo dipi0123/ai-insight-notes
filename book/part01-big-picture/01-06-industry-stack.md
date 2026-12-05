@@ -55,7 +55,7 @@ neural network도 행렬 곱셈을 아주 많이 한다. [1.1장 §1.3](01-01-ai
 
 Google의 TPU가 그런 칩의 한 예다. 2017년 논문이 다룬 첫 TPU는 2015년부터 Google 데이터센터에 배치된 맞춤 칩으로, neural network의 inference를 가속하도록 설계됐다 [@Jouppi2017]. Google은 inference용으로는 이 칩을 만들기로 했고, 학습용으로는 시판 GPU를 샀다 [@Jouppi2017]. 첫 TPU의 중심은 곱하고 더하는 작은 계산 단위 65,536개를 나란히 둔 행렬 곱셈 장치다 [@Jouppi2017]. 논문이 잰 데이터센터 inference 작업 여섯 개에서, 첫 TPU는 같은 데이터센터에 배치된 당시의 K80 GPU와 Haswell CPU보다 약 15~30배 빨랐다 [@Jouppi2017].
 
-칩의 메모리는 돌릴 수 있는 모델의 크기도 제한한다. foundation model은 흔히 accelerator 하나의 주 메모리에 다 들어가지 않을 만큼 크다(2021년 보고서 기준) [@Bommasani2021]. 크기를 어림해 보자. parameter(파라미터) 하나를 16비트, 곧 2바이트로 담으면 parameter 130억 개의 weight는 130억 × 2바이트 = 260억 바이트, 약 26GB다. §6에서 볼 vLLM의 논문은 parameter 130억 개의 모델을 NVIDIA A100 40GB GPU에서 serving할 때 메모리의 약 65%인 26GB가 weight에 쓰이고, 30% 가까이는 요청마다 달라지는 상태를 담는 데 쓰인다고 적는다 [@Kwon2023]. 26 ÷ 40 = 0.65이므로 위의 어림과 맞는다. weight 65%에 상태 30% 가까이를 더하면, 130억 개짜리 모델도 GPU 하나의 메모리가 거의 찬다. 같은 어림으로 parameter 1,750억 개의 GPT-3(§5)는 weight만 1,750억 × 2바이트 = 3,500억 바이트, 약 350GB라서 40GB GPU 하나에 들어가지 않는다. 메모리를 자세히 계산하는 법은 4.8장과 14.1장에서 본다.
+칩의 메모리는 돌릴 수 있는 모델의 크기도 제한한다. foundation model은 흔히 accelerator 하나의 주 메모리에 다 들어가지 않을 만큼 크다(2021년 보고서 기준) [@Bommasani2021]. 크기를 어림해 보자. parameter(파라미터) 하나를 16비트, 곧 2바이트로 담으면 parameter 130억 개의 weight는 130억 × 2바이트 = 260억 바이트, 약 26GB다. §6에서 볼 vLLM의 논문은 parameter 130억 개의 모델을 NVIDIA A100 40GB GPU에서 serving할 때 메모리의 약 65%인 26GB가 weight에 쓰이고, 30% 가까이는 요청마다 달라지는 상태를 담는 데 쓰인다고 적는다 [@Kwon2023]. 26 ÷ 40 = 0.65이므로 위의 어림과 맞는다. weight 65%에 상태 30% 가까이를 더하면, 130억 개짜리 모델도 GPU 하나의 메모리가 거의 찬다. 같은 어림으로 parameter 1,750억 개의 GPT-3(§5)는 weight만 1,750억 × 2바이트 = 3,500억 바이트, 약 350GB라서 40GB GPU 하나에 들어가지 않는다. 메모리를 자세히 계산하는 법은 [4.8장 §2](../part04-deep-learning/04-08-gpu-memory.md#2-손으로-세기)과 14.1장에서 본다.
 
 ## 4. 프레임워크: PyTorch·JAX·TensorFlow
 

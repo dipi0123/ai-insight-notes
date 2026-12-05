@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">BatchNorm1d·BatchNorm2d·LayerNorm이 평균 하나를 구하는 값</title>
+  <desc id="d">세 panel에서 주황 칸이 평균과 variance 하나를 함께 구하는 값의 묶음이다. ① BatchNorm1d, 입력 (B, D) = (4, 6): feature 한 열의 B = 4개 값으로 평균 하나를 구하고, feature마다 따로 구해 평균은 D개다. ② BatchNorm2d, 입력 (B, C, H, W) = (3, 3, 3, 3): channel 하나에 대해 모든 예제의 모든 위치, 곧 B·H·W = 27개 값으로 평균 하나를 구한다. 평균은 C개다. ③ LayerNorm, 입력 (B, T, D) = (2, 3, 6): 예제 하나의 위치 하나에서 D = 6개 값으로 평균 하나를 구한다. 평균은 B·T개이고 batch의 다른 예제와 상관없다.</desc>
+  <rect width="360" height="740" fill="#ffffff"/>
+  <text x="16" y="28" font-size="16" fill="#1f2937" text-anchor="start" font-weight="600">① BatchNorm1d, (B, D)</text>
+  <text x="182" y="52" font-size="14" fill="#374151" text-anchor="middle">D (feature)</text>
+  <text x="80" y="127" font-size="14" fill="#374151" text-anchor="end">B</text>
+  <rect x="92" y="62" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="122" y="62" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="152" y="62" width="30" height="30" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="182" y="62" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="212" y="62" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="242" y="62" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="92" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="122" y="92" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="152" y="92" width="30" height="30" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="182" y="92" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="212" y="92" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="242" y="92" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="122" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="122" y="122" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="152" y="122" width="30" height="30" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="182" y="122" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="212" y="122" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="242" y="122" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="152" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="122" y="152" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="152" y="152" width="30" height="30" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="182" y="152" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="212" y="152" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="242" y="152" width="30" height="30" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <text x="16" y="212" font-size="14" fill="#374151" text-anchor="start">feature마다 B개 값으로 평균 하나 → 평균 D개</text>
+  <text x="16" y="252" font-size="16" fill="#1f2937" text-anchor="start" font-weight="600">② BatchNorm2d, (B, C, H, W)</text>
+  <text x="110.0" y="280" font-size="14" fill="#374151" text-anchor="middle">예제 1</text>
+  <rect x="92" y="292" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="104" y="292" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="116" y="292" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="304" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="104" y="304" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="116" y="304" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="316" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="104" y="316" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="116" y="316" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="338" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="104" y="338" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="116" y="338" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="350" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="104" y="350" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="116" y="350" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="362" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="104" y="362" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="116" y="362" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="384" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="104" y="384" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="116" y="384" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="396" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="104" y="396" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="116" y="396" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="408" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="104" y="408" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="116" y="408" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <text x="172.0" y="280" font-size="14" fill="#374151" text-anchor="middle">예제 2</text>
+  <rect x="154" y="292" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="166" y="292" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="178" y="292" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="154" y="304" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="166" y="304" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="178" y="304" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="154" y="316" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="166" y="316" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="178" y="316" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="154" y="338" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="166" y="338" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="178" y="338" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="154" y="350" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="166" y="350" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="178" y="350" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="154" y="362" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="166" y="362" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="178" y="362" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="154" y="384" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="166" y="384" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="178" y="384" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="154" y="396" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="166" y="396" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="178" y="396" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="154" y="408" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="166" y="408" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="178" y="408" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <text x="234.0" y="280" font-size="14" fill="#374151" text-anchor="middle">예제 3</text>
+  <rect x="216" y="292" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="228" y="292" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="240" y="292" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="216" y="304" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="228" y="304" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="240" y="304" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="216" y="316" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="228" y="316" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="240" y="316" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="216" y="338" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="228" y="338" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="240" y="338" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="216" y="350" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="228" y="350" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="240" y="350" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="216" y="362" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="228" y="362" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="240" y="362" width="12" height="12" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="216" y="384" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="228" y="384" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="240" y="384" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="216" y="396" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="228" y="396" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="240" y="396" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="216" y="408" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="228" y="408" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="240" y="408" width="12" height="12" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <text x="80" y="315.0" font-size="14" fill="#374151" text-anchor="end">c1</text>
+  <text x="80" y="361.0" font-size="14" fill="#374151" text-anchor="end">c2</text>
+  <text x="80" y="407.0" font-size="14" fill="#374151" text-anchor="end">c3</text>
+  <text x="16" y="452" font-size="14" fill="#374151" text-anchor="start">channel마다 B·H·W개 값으로 평균 하나</text>
+  <text x="16" y="474" font-size="14" fill="#374151" text-anchor="start">→ 평균 C개</text>
+  <text x="16" y="526" font-size="16" fill="#1f2937" text-anchor="start" font-weight="600">③ LayerNorm, (B, T, D)</text>
+  <text x="158" y="554" font-size="14" fill="#374151" text-anchor="middle">예제 1</text>
+  <rect x="92" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="114" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="136" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="158" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="180" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="202" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="588" width="22" height="22" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="114" y="588" width="22" height="22" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="136" y="588" width="22" height="22" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="158" y="588" width="22" height="22" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="180" y="588" width="22" height="22" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="202" y="588" width="22" height="22" fill="#fdba74" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="92" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="114" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="136" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="158" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="180" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="202" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <text x="306" y="554" font-size="14" fill="#374151" text-anchor="middle">예제 2</text>
+  <rect x="240" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="262" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="284" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="306" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="328" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="350" y="566" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="240" y="588" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="262" y="588" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="284" y="588" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="306" y="588" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="328" y="588" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="350" y="588" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="240" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="262" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="284" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="306" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="328" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <rect x="350" y="610" width="22" height="22" fill="#f3f4f6" stroke="#6b7280" stroke-width="0.8"/>
+  <text x="80" y="604.0" font-size="14" fill="#374151" text-anchor="end">T</text>
+  <text x="158" y="654" font-size="14" fill="#374151" text-anchor="middle">D</text>
+  <text x="16" y="684" font-size="14" fill="#374151" text-anchor="start">예제·위치마다 D개 값으로 평균 하나</text>
+  <text x="16" y="706" font-size="14" fill="#374151" text-anchor="start">→ 평균 B·T개. 다른 예제와 상관없다</text>
+</svg>

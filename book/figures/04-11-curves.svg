@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 408" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">MNIST 학습의 epoch별 train loss와 val accuracy</title>
+  <desc id="d">seed 0, Adam learning rate 0.001, batch 64. 위는 epoch 평균 train loss, 아래는 epoch 끝 val 5,000개의 accuracy다. MLP train loss는 epoch 1~10에 0.2621, 0.1155, 0.0803, 0.0595, 0.0475, 0.0396, 0.0313, 0.0256, 0.0226, 0.0187, linear는 0.4044, 0.2962, 0.2833, 0.2771, 0.2722, 0.2686, 0.2648, 0.2624, 0.2619, 0.2596. MLP val accuracy는 0.9536, 0.9600, 0.9698, 0.9692, 0.9708, 0.9758, 0.9732, 0.9724, 0.9736, 0.9704, linear는 0.9060, 0.9188, 0.9168, 0.9252, 0.9218, 0.9230, 0.9238, 0.9214, 0.9216, 0.9278. 동그라미는 val accuracy로 고른 epoch(MLP 6, linear 10)다.</desc>
+  <rect width="360" height="408" fill="#ffffff"/>
+  <line x1="56" y1="14" x2="76" y2="14" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="82" y="19" font-size="14" fill="#374151">MLP 784-128-10</text>
+  <line x1="216" y1="14" x2="236" y2="14" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <text x="242" y="19" font-size="14" fill="#374151">linear 784-10</text>
+  <text x="8" y="50" font-size="15" font-weight="600" fill="#1f2937">epoch 평균 train loss</text>
+  <line x1="56" y1="180.0" x2="344" y2="180.0" stroke="#e5e7eb"/>
+  <text x="50" y="185.0" font-size="14" fill="#374151" text-anchor="end">0</text>
+  <line x1="56" y1="153.3" x2="344" y2="153.3" stroke="#e5e7eb"/>
+  <text x="50" y="158.3" font-size="14" fill="#374151" text-anchor="end">0.1</text>
+  <line x1="56" y1="126.7" x2="344" y2="126.7" stroke="#e5e7eb"/>
+  <text x="50" y="131.7" font-size="14" fill="#374151" text-anchor="end">0.2</text>
+  <line x1="56" y1="100.0" x2="344" y2="100.0" stroke="#e5e7eb"/>
+  <text x="50" y="105.0" font-size="14" fill="#374151" text-anchor="end">0.3</text>
+  <line x1="56" y1="73.3" x2="344" y2="73.3" stroke="#e5e7eb"/>
+  <text x="50" y="78.3" font-size="14" fill="#374151" text-anchor="end">0.4</text>
+  <text x="56.0" y="199" font-size="14" fill="#374151" text-anchor="middle">1</text>
+  <text x="152.0" y="199" font-size="14" fill="#374151" text-anchor="middle">4</text>
+  <text x="248.0" y="199" font-size="14" fill="#374151" text-anchor="middle">7</text>
+  <text x="344.0" y="199" font-size="14" fill="#374151" text-anchor="middle">10</text>
+  <text x="344" y="218" font-size="14" fill="#374151" text-anchor="end">epoch</text>
+  <rect x="56" y="60" width="288" height="120" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+  <polyline points="56.0,72.2 88.0,101.0 120.0,104.5 152.0,106.1 184.0,107.4 216.0,108.4 248.0,109.4 280.0,110.0 312.0,110.2 344.0,110.8" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <polyline points="56.0,110.1 88.0,149.2 120.0,158.6 152.0,164.1 184.0,167.3 216.0,169.4 248.0,171.6 280.0,173.2 312.0,174.0 344.0,175.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="8" y="234" font-size="15" font-weight="600" fill="#1f2937">val accuracy</text>
+  <line x1="56" y1="364.0" x2="344" y2="364.0" stroke="#e5e7eb"/>
+  <text x="50" y="369.0" font-size="14" fill="#374151" text-anchor="end">0.9</text>
+  <line x1="56" y1="334.0" x2="344" y2="334.0" stroke="#e5e7eb"/>
+  <text x="50" y="339.0" font-size="14" fill="#374151" text-anchor="end">0.92</text>
+  <line x1="56" y1="304.0" x2="344" y2="304.0" stroke="#e5e7eb"/>
+  <text x="50" y="309.0" font-size="14" fill="#374151" text-anchor="end">0.94</text>
+  <line x1="56" y1="274.0" x2="344" y2="274.0" stroke="#e5e7eb"/>
+  <text x="50" y="279.0" font-size="14" fill="#374151" text-anchor="end">0.96</text>
+  <line x1="56" y1="244.0" x2="344" y2="244.0" stroke="#e5e7eb"/>
+  <text x="50" y="249.0" font-size="14" fill="#374151" text-anchor="end">0.98</text>
+  <text x="56.0" y="383" font-size="14" fill="#374151" text-anchor="middle">1</text>
+  <text x="152.0" y="383" font-size="14" fill="#374151" text-anchor="middle">4</text>
+  <text x="248.0" y="383" font-size="14" fill="#374151" text-anchor="middle">7</text>
+  <text x="344.0" y="383" font-size="14" fill="#374151" text-anchor="middle">10</text>
+  <text x="344" y="402" font-size="14" fill="#374151" text-anchor="end">epoch</text>
+  <rect x="56" y="244" width="288" height="120" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+  <polyline points="56.0,355.0 88.0,335.8 120.0,338.8 152.0,326.2 184.0,331.3 216.0,329.5 248.0,328.3 280.0,331.9 312.0,331.6 344.0,322.3" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <circle cx="344.0" cy="322.3" r="5.5" fill="#ffffff" stroke="#ea580c" stroke-width="2.5"/>
+  <polyline points="56.0,283.6 88.0,274.0 120.0,259.3 152.0,260.2 184.0,257.8 216.0,250.3 248.0,254.2 280.0,255.4 312.0,253.6 344.0,258.4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="216.0" cy="250.3" r="5.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 408" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">early stopping이 멈추는 epoch와 고르는 epoch</title>
+  <desc id="d">4.9장 설정 B(seed 0)의 dev 5,000개로 잰 dev loss와 dev accuracy를 epoch 1부터 40까지 그렸다. dev loss는 epoch 9에 가장 낮고, patience 3이면 epoch 12, patience 10이면 epoch 19에 멈추며 둘 다 epoch 9를 고른다. dev accuracy를 지켜보면 patience 3은 epoch 19에 멈춰 epoch 16을, patience 10은 epoch 31에 멈춰 epoch 21을 고른다. 옅은 주황 띠는 patience 10에서 고른 epoch 뒤에 기다린 구간이다. dev loss 패널의 세로축은 0.45~0.8이고 epoch 1·2의 1.10·0.814는 위 끝에, dev accuracy 패널의 세로축은 0.74~0.82이고 epoch 1·2의 0.585·0.694는 아래 끝에 붙여 그렸다.</desc>
+  <rect width="360" height="408" fill="#ffffff"/>
+  <text x="8" y="16" font-size="15" font-weight="600" fill="#1f2937">dev loss를 지켜볼 때 (seed 0)</text>
+  <line x1="52" y1="139.4" x2="344" y2="139.4" stroke="#e5e7eb"/>
+  <text x="46" y="144.4" font-size="14" fill="#374151" text-anchor="end">0.5</text>
+  <line x1="52" y1="102.3" x2="344" y2="102.3" stroke="#e5e7eb"/>
+  <text x="46" y="107.3" font-size="14" fill="#374151" text-anchor="end">0.6</text>
+  <line x1="52" y1="65.1" x2="344" y2="65.1" stroke="#e5e7eb"/>
+  <text x="46" y="70.1" font-size="14" fill="#374151" text-anchor="end">0.7</text>
+  <line x1="52" y1="28.0" x2="344" y2="28.0" stroke="#e5e7eb"/>
+  <text x="46" y="33.0" font-size="14" fill="#374151" text-anchor="end">0.8</text>
+  <text x="52.0" y="177" font-size="14" fill="#374151" text-anchor="middle">1</text>
+  <text x="119.4" y="177" font-size="14" fill="#374151" text-anchor="middle">10</text>
+  <text x="194.3" y="177" font-size="14" fill="#374151" text-anchor="middle">20</text>
+  <text x="269.1" y="177" font-size="14" fill="#374151" text-anchor="middle">30</text>
+  <text x="344.0" y="177" font-size="14" fill="#374151" text-anchor="middle">40</text>
+  <rect x="111.9" y="28" width="74.9" height="130" fill="#fde7d6"/>
+  <polyline points="52.0,28.0 59.5,28.0 67.0,75.7 74.5,87.3 81.9,105.7 89.4,108.1 96.9,120.2 104.4,123.2 111.9,133.4 119.4,119.3 126.9,125.2 134.4,122.4 141.8,131.7 149.3,131.0 156.8,121.9 164.3,125.7 171.8,113.1 179.3,117.8 186.8,109.8 194.3,107.7 201.7,107.5 209.2,101.7 216.7,92.2 224.2,94.5 231.7,89.0 239.2,88.5 246.7,86.2 254.2,79.9 261.6,81.0 269.1,75.5 276.6,74.0 284.1,71.3 291.6,69.0 299.1,67.1 306.6,63.4 314.1,61.7 321.5,60.6 329.0,57.9 336.5,56.2 344.0,52.1" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+  <line x1="134.4" y1="28" x2="134.4" y2="158" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="137.4" y="44" font-size="14" fill="#374151">p3</text>
+  <line x1="186.8" y1="28" x2="186.8" y2="158" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="189.8" y="44" font-size="14" fill="#374151">p10</text>
+  <circle cx="111.9" cy="133.4" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+  <rect x="52" y="28" width="292" height="130" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="8" y="218" font-size="15" font-weight="600" fill="#1f2937">dev accuracy를 지켜볼 때 (seed 0)</text>
+  <line x1="52" y1="343.8" x2="344" y2="343.8" stroke="#e5e7eb"/>
+  <text x="46" y="348.8" font-size="14" fill="#374151" text-anchor="end">0.75</text>
+  <line x1="52" y1="295.0" x2="344" y2="295.0" stroke="#e5e7eb"/>
+  <text x="46" y="300.0" font-size="14" fill="#374151" text-anchor="end">0.78</text>
+  <line x1="52" y1="246.2" x2="344" y2="246.2" stroke="#e5e7eb"/>
+  <text x="46" y="251.2" font-size="14" fill="#374151" text-anchor="end">0.81</text>
+  <text x="52.0" y="379" font-size="14" fill="#374151" text-anchor="middle">1</text>
+  <text x="119.4" y="379" font-size="14" fill="#374151" text-anchor="middle">10</text>
+  <text x="194.3" y="379" font-size="14" fill="#374151" text-anchor="middle">20</text>
+  <text x="269.1" y="379" font-size="14" fill="#374151" text-anchor="middle">30</text>
+  <text x="344.0" y="379" font-size="14" fill="#374151" text-anchor="middle">40</text>
+  <rect x="201.7" y="230" width="74.9" height="130" fill="#fde7d6"/>
+  <polyline points="52.0,360.0 59.5,360.0 67.0,358.7 74.5,350.3 81.9,323.3 89.4,317.8 96.9,287.2 104.4,279.1 111.9,272.2 119.4,281.0 126.9,268.7 134.4,267.7 141.8,256.6 149.3,252.1 156.8,257.6 164.3,247.9 171.8,256.0 179.3,250.5 186.8,249.5 194.3,259.9 201.7,244.9 209.2,251.1 216.7,260.6 224.2,249.2 231.7,253.7 239.2,246.9 246.7,250.1 254.2,254.1 261.6,248.9 269.1,251.4 276.6,251.8 284.1,250.5 291.6,247.9 299.1,248.9 306.6,247.6 314.1,251.1 321.5,249.2 329.0,250.1 336.5,249.2 344.0,248.2" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <line x1="186.8" y1="230" x2="186.8" y2="360" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="189.8" y="352" font-size="14" fill="#374151">p3</text>
+  <line x1="276.6" y1="230" x2="276.6" y2="360" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="279.6" y="352" font-size="14" fill="#374151">p10</text>
+  <circle cx="164.3" cy="247.9" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+  <circle cx="201.7" cy="244.9" r="5" fill="#2563eb" stroke="#ffffff" stroke-width="1.4"/>
+  <rect x="52" y="230" width="292" height="130" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="198" y="404" font-size="14" fill="#374151" text-anchor="middle">epoch</text>
+</svg>
