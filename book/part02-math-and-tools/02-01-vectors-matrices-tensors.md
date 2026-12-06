@@ -153,7 +153,7 @@ print(E[ids])                                  # 같은 행을 index로 바로 �
  [0.5 0.6]]
 ```
 
-`@`는 §4.5의 matrix multiplication이다. one-hot vector에서 1인 자리가 embedding matrix의 그 행 하나만 남기므로, 두 결과가 같다. 그래서 실제 구현은 큰 matrix multiplication 대신 index로 행을 바로 꺼낸다. embedding matrix의 값을 어떻게 배우는지, embedding 사이의 거리가 무엇을 뜻하는지는 5.4장에서 본다.
+`@`는 §4.5의 matrix multiplication이다. one-hot vector에서 1인 자리가 embedding matrix의 그 행 하나만 남기므로, 두 결과가 같다. 그래서 실제 구현은 큰 matrix multiplication 대신 index로 행을 바로 꺼낸다. embedding matrix의 값을 어떻게 배우는지, embedding 사이의 거리가 무엇을 뜻하는지는 [5.4장](../part05-architectures/05-04-embeddings-tokens.md)에서 본다.
 
 ```mermaid
 flowchart LR
@@ -224,7 +224,7 @@ dot product는 norm으로 다시 쓸 수 있다 [@Goodfellow2016].
 
 $$\mathbf{x}^\top\mathbf{y} = \lVert\mathbf{x}\rVert_2 \lVert\mathbf{y}\rVert_2 \cos\theta$$
 
-$\theta$는 두 vector 사이의 각이다. 양변을 두 norm으로 나눈 $\cos\theta$는 길이와 상관없이 방향이 얼마나 같은지만 남긴다. 이 값을 cosine similarity(코사인 유사도)라 부른다. $\cos\theta$이므로 값은 −1에서 1 사이다. 위 코드에서 $[3, 4]$와 같은 방향인 $[6, 8]$은 길이가 두 배여도 1.0, 직각인 $[-4, 3]$은 0.0, 반대 방향인 $[-3, -4]$는 −1.0이 나왔다. cosine similarity는 5.4장과 11.1장에서 embedding을 비교할 때 다시 나온다.
+$\theta$는 두 vector 사이의 각이다. 양변을 두 norm으로 나눈 $\cos\theta$는 길이와 상관없이 방향이 얼마나 같은지만 남긴다. 이 값을 cosine similarity(코사인 유사도)라 부른다. $\cos\theta$이므로 값은 −1에서 1 사이다. 위 코드에서 $[3, 4]$와 같은 방향인 $[6, 8]$은 길이가 두 배여도 1.0, 직각인 $[-4, 3]$은 0.0, 반대 방향인 $[-3, -4]$는 −1.0이 나왔다. cosine similarity는 [5.4장](../part05-architectures/05-04-embeddings-tokens.md#41-비슷함을-재는-법)과 11.1장에서 embedding을 비교할 때 다시 나온다.
 
 ### 4.4 transpose
 
@@ -273,7 +273,7 @@ print((A @ B).shape, (B @ A).shape)
 
 matrix multiplication은 분배법칙과 결합법칙이 성립하지만, 교환법칙은 성립하지 않아 $\mathbf{A}\mathbf{B} = \mathbf{B}\mathbf{A}$가 늘 성립하지는 않는다 [@Goodfellow2016]. 위 예에서는 shape부터 `(2, 2)`와 `(3, 3)`으로 다르다. 두 vector의 dot product는 순서를 바꿔도 같다 [@Goodfellow2016].
 
-**곱셈 수 세기.** 결과 원소 하나는 곱 $n$개를 더한 것이고, 결과 원소는 $m \cdot p$개다. 그래서 `(m, n)`과 `(n, p)`의 matrix multiplication에는 곱셈이 $m \cdot n \cdot p$번, 덧셈이 $m \cdot p \cdot (n - 1)$번 든다. 위 예는 곱셈 $2 \cdot 3 \cdot 2 = 12$번, 덧셈 $2 \cdot 2 \cdot 2 = 8$번이다. 1.6장 §3이 「곱하고 더하기가 아주 많이 반복된다」고 한 것을 이제 셀 수 있다. 입력 512개를 받아 출력 256개를 내는 layer라면 입력 하나에 곱셈 $512 \cdot 256 = 131{,}072$번이고, 입력 32개를 한 batch로 계산하면 $32 \cdot 512 \cdot 256 = 4{,}194{,}304$번이다. 이런 계산량을 부르는 이름과 세는 관례, 그리고 입력 길이에 따라 계산량이 어떻게 늘어나는지는 5.5장과 14.1장에서 본다.
+**곱셈 수 세기.** 결과 원소 하나는 곱 $n$개를 더한 것이고, 결과 원소는 $m \cdot p$개다. 그래서 `(m, n)`과 `(n, p)`의 matrix multiplication에는 곱셈이 $m \cdot n \cdot p$번, 덧셈이 $m \cdot p \cdot (n - 1)$번 든다. 위 예는 곱셈 $2 \cdot 3 \cdot 2 = 12$번, 덧셈 $2 \cdot 2 \cdot 2 = 8$번이다. 1.6장 §3이 「곱하고 더하기가 아주 많이 반복된다」고 한 것을 이제 셀 수 있다. 입력 512개를 받아 출력 256개를 내는 layer라면 입력 하나에 곱셈 $512 \cdot 256 = 131{,}072$번이고, 입력 32개를 한 batch로 계산하면 $32 \cdot 512 \cdot 256 = 4{,}194{,}304$번이다. 이런 계산량을 부르는 이름과 세는 관례, 그리고 입력 길이에 따라 계산량이 어떻게 늘어나는지는 [5.5장 §7](../part05-architectures/05-05-attention.md#7-길이에-따른-계산량과-메모리)과 14.1장에서 본다.
 
 ### 4.6 layer 하나: 수식의 $\mathbf{W}\mathbf{x}$와 코드의 `X @ W.T`
 

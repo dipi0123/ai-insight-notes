@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 472" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">손 계산 예의 attention weight와 causal mask</title>
+  <desc id="d">§2 손 계산의 attention weight 두 가지를 3×3 칸으로 그렸다. 행은 query 위치 0~2, 열은 key 위치 0~2이고, 칸이 진할수록 weight가 크다. ① mask 없이 계산한 weight는 행마다 0.673 0.164 0.164; 0.164 0.673 0.164; 0.446 0.446 0.108이다. ② 같은 score에 causal mask를 걸어 대각선 위 칸을 막은 weight는 1.000 0.000 0.000; 0.196 0.804 0.000; 0.446 0.446 0.108이다. 막은 칸은 0이고 빗금으로 표시했다. 두 그림 모두 행마다 합이 1이다.</desc>
+  <rect width="360" height="472" fill="#ffffff"/>
+  <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#9ca3af" stroke-width="2"/></pattern></defs>
+  <text x="12" y="24" font-size="15" font-weight="600" fill="#1f2937">attention weight (행: query, 열: key)</text>
+  <text x="12" y="58" font-size="15" font-weight="600" fill="#1f2937">① mask 없음</text>
+  <text x="164" y="82" font-size="14" fill="#374151" text-anchor="middle">key 0</text>
+  <text x="236" y="82" font-size="14" fill="#374151" text-anchor="middle">key 1</text>
+  <text x="308" y="82" font-size="14" fill="#374151" text-anchor="middle">key 2</text>
+  <text x="118" y="118" font-size="14" fill="#374151" text-anchor="end">query 0</text>
+  <rect x="128" y="90" width="72" height="46" fill="#6788e5" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="164" y="118" font-size="14" fill="#ffffff" text-anchor="middle">0.673</text>
+  <rect x="200" y="90" width="72" height="46" fill="#dae2f9" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="236" y="118" font-size="14" fill="#1f2937" text-anchor="middle">0.164</text>
+  <rect x="272" y="90" width="72" height="46" fill="#dae2f9" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="308" y="118" font-size="14" fill="#1f2937" text-anchor="middle">0.164</text>
+  <text x="118" y="164" font-size="14" fill="#374151" text-anchor="end">query 1</text>
+  <rect x="128" y="136" width="72" height="46" fill="#dae2f9" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="164" y="164" font-size="14" fill="#1f2937" text-anchor="middle">0.164</text>
+  <rect x="200" y="136" width="72" height="46" fill="#6788e5" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="236" y="164" font-size="14" fill="#ffffff" text-anchor="middle">0.673</text>
+  <rect x="272" y="136" width="72" height="46" fill="#dae2f9" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="308" y="164" font-size="14" fill="#1f2937" text-anchor="middle">0.164</text>
+  <text x="118" y="210" font-size="14" fill="#374151" text-anchor="end">query 2</text>
+  <rect x="128" y="182" width="72" height="46" fill="#9ab0ee" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="164" y="210" font-size="14" fill="#1f2937" text-anchor="middle">0.446</text>
+  <rect x="200" y="182" width="72" height="46" fill="#9ab0ee" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="236" y="210" font-size="14" fill="#1f2937" text-anchor="middle">0.446</text>
+  <rect x="272" y="182" width="72" height="46" fill="#e7ecfb" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="308" y="210" font-size="14" fill="#1f2937" text-anchor="middle">0.108</text>
+  <text x="12" y="274" font-size="15" font-weight="600" fill="#1f2937">② causal mask</text>
+  <text x="164" y="298" font-size="14" fill="#374151" text-anchor="middle">key 0</text>
+  <text x="236" y="298" font-size="14" fill="#374151" text-anchor="middle">key 1</text>
+  <text x="308" y="298" font-size="14" fill="#374151" text-anchor="middle">key 2</text>
+  <text x="118" y="334" font-size="14" fill="#374151" text-anchor="end">query 0</text>
+  <rect x="128" y="306" width="72" height="46" fill="#1d4ed8" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="164" y="334" font-size="14" fill="#ffffff" text-anchor="middle">1.000</text>
+  <rect x="200" y="306" width="72" height="46" fill="url(#hatch)" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="236" y="334" font-size="14" fill="#1f2937" text-anchor="middle">막음</text>
+  <rect x="272" y="306" width="72" height="46" fill="url(#hatch)" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="308" y="334" font-size="14" fill="#1f2937" text-anchor="middle">막음</text>
+  <text x="118" y="380" font-size="14" fill="#374151" text-anchor="end">query 1</text>
+  <rect x="128" y="352" width="72" height="46" fill="#d3dcf7" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="164" y="380" font-size="14" fill="#1f2937" text-anchor="middle">0.196</text>
+  <rect x="200" y="352" width="72" height="46" fill="#4971e0" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="236" y="380" font-size="14" fill="#ffffff" text-anchor="middle">0.804</text>
+  <rect x="272" y="352" width="72" height="46" fill="url(#hatch)" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="308" y="380" font-size="14" fill="#1f2937" text-anchor="middle">막음</text>
+  <text x="118" y="426" font-size="14" fill="#374151" text-anchor="end">query 2</text>
+  <rect x="128" y="398" width="72" height="46" fill="#9ab0ee" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="164" y="426" font-size="14" fill="#1f2937" text-anchor="middle">0.446</text>
+  <rect x="200" y="398" width="72" height="46" fill="#9ab0ee" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="236" y="426" font-size="14" fill="#1f2937" text-anchor="middle">0.446</text>
+  <rect x="272" y="398" width="72" height="46" fill="#e7ecfb" stroke="#ffffff" stroke-width="2" shape-rendering="crispEdges"/>
+  <text x="308" y="426" font-size="14" fill="#1f2937" text-anchor="middle">0.108</text>
+</svg>

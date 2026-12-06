@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 600" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">3×3 convolution 두 층의 receptive field</title>
+  <desc id="d">padding 없는 3×3 convolution 두 층. 입력 7×7 → 중간 5×5 → 출력 3×3이다. 출력 가운데 한 칸은 중간의 3×3을 보고, 그 3×3은 입력의 5×5를 본다. 입력 칸의 숫자는 그 칸에서 출력 칸까지 가는 경로 수로, weight를 모두 1로 둔 network에서 출력 한 칸을 backward한 입력 gradient와 같다. 행마다 [[1, 2, 3, 2, 1], [2, 4, 6, 4, 2], [3, 6, 9, 6, 3], [2, 4, 6, 4, 2], [1, 2, 3, 2, 1]]. 가운데 칸이 9로 가장 크다.</desc>
+  <rect width="360" height="600" fill="#ffffff"/>
+  <g shape-rendering="crispEdges">
+  <text x="12" y="22" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start">출력 한 칸이 보는 입력 영역</text>
+  <text x="12" y="76" font-size="14" fill="#374151" text-anchor="start">출력 3×3</text>
+  <rect x="141.0" y="56" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="167.0" y="56" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="193.0" y="56" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="141.0" y="82" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="167.0" y="82" width="26" height="26" fill="#fdba74" stroke="#6b7280"/>
+  <rect x="193.0" y="82" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="141.0" y="108" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="167.0" y="108" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="193.0" y="108" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <text x="12" y="200" font-size="14" fill="#374151" text-anchor="start">중간 5×5</text>
+  <rect x="115.0" y="180" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="141.0" y="180" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="167.0" y="180" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="193.0" y="180" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="219.0" y="180" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="115.0" y="206" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="141.0" y="206" width="26" height="26" fill="#fed7aa" stroke="#6b7280"/>
+  <rect x="167.0" y="206" width="26" height="26" fill="#fed7aa" stroke="#6b7280"/>
+  <rect x="193.0" y="206" width="26" height="26" fill="#fed7aa" stroke="#6b7280"/>
+  <rect x="219.0" y="206" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="115.0" y="232" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="141.0" y="232" width="26" height="26" fill="#fed7aa" stroke="#6b7280"/>
+  <rect x="167.0" y="232" width="26" height="26" fill="#fed7aa" stroke="#6b7280"/>
+  <rect x="193.0" y="232" width="26" height="26" fill="#fed7aa" stroke="#6b7280"/>
+  <rect x="219.0" y="232" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="115.0" y="258" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="141.0" y="258" width="26" height="26" fill="#fed7aa" stroke="#6b7280"/>
+  <rect x="167.0" y="258" width="26" height="26" fill="#fed7aa" stroke="#6b7280"/>
+  <rect x="193.0" y="258" width="26" height="26" fill="#fed7aa" stroke="#6b7280"/>
+  <rect x="219.0" y="258" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="115.0" y="284" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="141.0" y="284" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="167.0" y="284" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="193.0" y="284" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="219.0" y="284" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <text x="12" y="220" font-size="14" fill="#374151" text-anchor="start">칠한 곳 3×3</text>
+  <text x="12" y="376" font-size="14" fill="#374151" text-anchor="start">입력 7×7</text>
+  <rect x="89.0" y="356" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="115.0" y="356" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="141.0" y="356" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="167.0" y="356" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="193.0" y="356" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="219.0" y="356" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="245.0" y="356" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="89.0" y="382" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="115.0" y="382" width="26" height="26" fill="rgb(255,224,193)" stroke="#6b7280"/>
+  <text x="128.0" y="400.0" font-size="14" fill="#1f2937" text-anchor="middle">1</text>
+  <rect x="141.0" y="382" width="26" height="26" fill="rgb(255,210,173)" stroke="#6b7280"/>
+  <text x="154.0" y="400.0" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+  <rect x="167.0" y="382" width="26" height="26" fill="rgb(255,197,153)" stroke="#6b7280"/>
+  <text x="180.0" y="400.0" font-size="14" fill="#1f2937" text-anchor="middle">3</text>
+  <rect x="193.0" y="382" width="26" height="26" fill="rgb(255,210,173)" stroke="#6b7280"/>
+  <text x="206.0" y="400.0" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+  <rect x="219.0" y="382" width="26" height="26" fill="rgb(255,224,193)" stroke="#6b7280"/>
+  <text x="232.0" y="400.0" font-size="14" fill="#1f2937" text-anchor="middle">1</text>
+  <rect x="245.0" y="382" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="89.0" y="408" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="115.0" y="408" width="26" height="26" fill="rgb(255,210,173)" stroke="#6b7280"/>
+  <text x="128.0" y="426.0" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+  <rect x="141.0" y="408" width="26" height="26" fill="rgb(255,184,133)" stroke="#6b7280"/>
+  <text x="154.0" y="426.0" font-size="14" fill="#1f2937" text-anchor="middle">4</text>
+  <rect x="167.0" y="408" width="26" height="26" fill="rgb(255,157,93)" stroke="#6b7280"/>
+  <text x="180.0" y="426.0" font-size="14" fill="#1f2937" text-anchor="middle">6</text>
+  <rect x="193.0" y="408" width="26" height="26" fill="rgb(255,184,133)" stroke="#6b7280"/>
+  <text x="206.0" y="426.0" font-size="14" fill="#1f2937" text-anchor="middle">4</text>
+  <rect x="219.0" y="408" width="26" height="26" fill="rgb(255,210,173)" stroke="#6b7280"/>
+  <text x="232.0" y="426.0" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+  <rect x="245.0" y="408" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="89.0" y="434" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="115.0" y="434" width="26" height="26" fill="rgb(255,197,153)" stroke="#6b7280"/>
+  <text x="128.0" y="452.0" font-size="14" fill="#1f2937" text-anchor="middle">3</text>
+  <rect x="141.0" y="434" width="26" height="26" fill="rgb(255,157,93)" stroke="#6b7280"/>
+  <text x="154.0" y="452.0" font-size="14" fill="#1f2937" text-anchor="middle">6</text>
+  <rect x="167.0" y="434" width="26" height="26" fill="rgb(255,117,33)" stroke="#6b7280"/>
+  <text x="180.0" y="452.0" font-size="14" fill="#1f2937" text-anchor="middle">9</text>
+  <rect x="193.0" y="434" width="26" height="26" fill="rgb(255,157,93)" stroke="#6b7280"/>
+  <text x="206.0" y="452.0" font-size="14" fill="#1f2937" text-anchor="middle">6</text>
+  <rect x="219.0" y="434" width="26" height="26" fill="rgb(255,197,153)" stroke="#6b7280"/>
+  <text x="232.0" y="452.0" font-size="14" fill="#1f2937" text-anchor="middle">3</text>
+  <rect x="245.0" y="434" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="89.0" y="460" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="115.0" y="460" width="26" height="26" fill="rgb(255,210,173)" stroke="#6b7280"/>
+  <text x="128.0" y="478.0" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+  <rect x="141.0" y="460" width="26" height="26" fill="rgb(255,184,133)" stroke="#6b7280"/>
+  <text x="154.0" y="478.0" font-size="14" fill="#1f2937" text-anchor="middle">4</text>
+  <rect x="167.0" y="460" width="26" height="26" fill="rgb(255,157,93)" stroke="#6b7280"/>
+  <text x="180.0" y="478.0" font-size="14" fill="#1f2937" text-anchor="middle">6</text>
+  <rect x="193.0" y="460" width="26" height="26" fill="rgb(255,184,133)" stroke="#6b7280"/>
+  <text x="206.0" y="478.0" font-size="14" fill="#1f2937" text-anchor="middle">4</text>
+  <rect x="219.0" y="460" width="26" height="26" fill="rgb(255,210,173)" stroke="#6b7280"/>
+  <text x="232.0" y="478.0" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+  <rect x="245.0" y="460" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="89.0" y="486" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="115.0" y="486" width="26" height="26" fill="rgb(255,224,193)" stroke="#6b7280"/>
+  <text x="128.0" y="504.0" font-size="14" fill="#1f2937" text-anchor="middle">1</text>
+  <rect x="141.0" y="486" width="26" height="26" fill="rgb(255,210,173)" stroke="#6b7280"/>
+  <text x="154.0" y="504.0" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+  <rect x="167.0" y="486" width="26" height="26" fill="rgb(255,197,153)" stroke="#6b7280"/>
+  <text x="180.0" y="504.0" font-size="14" fill="#1f2937" text-anchor="middle">3</text>
+  <rect x="193.0" y="486" width="26" height="26" fill="rgb(255,210,173)" stroke="#6b7280"/>
+  <text x="206.0" y="504.0" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+  <rect x="219.0" y="486" width="26" height="26" fill="rgb(255,224,193)" stroke="#6b7280"/>
+  <text x="232.0" y="504.0" font-size="14" fill="#1f2937" text-anchor="middle">1</text>
+  <rect x="245.0" y="486" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="89.0" y="512" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="115.0" y="512" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="141.0" y="512" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="167.0" y="512" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="193.0" y="512" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="219.0" y="512" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <rect x="245.0" y="512" width="26" height="26" fill="#ffffff" stroke="#6b7280"/>
+  <text x="12" y="396" font-size="14" fill="#374151" text-anchor="start">칠한 곳 5×5</text>
+  <line x1="180.0" y1="138" x2="180.0" y2="176" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="180.0" y1="314" x2="180.0" y2="352" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="12" y="568" font-size="14" fill="#374151" text-anchor="start">숫자: 그 입력 칸에서 출력 칸까지의 경로 수</text>
+  </g>
+</svg>

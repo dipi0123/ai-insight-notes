@@ -104,15 +104,15 @@
 
 ### 5부. neural network 구조의 기본 블록
 
-- 5.1 convolutional neural network(CNN) · L3
-- 5.2 대표 CNN: VGG에서 ResNet까지 · L3
-- 5.3 recurrent neural network(RNN)과 sequence · L3
-- 5.4 embedding과 token · L3
-- 5.5 attention · L3
-- 5.6 Transformer block · L3
-- 5.7 encoder·decoder·encoder-decoder · L3
-- 5.8 직접 만들기: Transformer를 처음부터 · L3
-- 5.9 그 밖의 구조: graph neural network와 state space model · L4
+- [5.1 convolutional neural network(CNN)](part05-architectures/05-01-cnn.md) · L3
+- [5.2 대표 CNN: VGG에서 ResNet까지](part05-architectures/05-02-vgg-resnet.md) · L3
+- [5.3 recurrent neural network(RNN)과 sequence](part05-architectures/05-03-rnn.md) · L3
+- [5.4 embedding과 token](part05-architectures/05-04-embeddings-tokens.md) · L3
+- [5.5 attention](part05-architectures/05-05-attention.md) · L3
+- [5.6 Transformer block](part05-architectures/05-06-transformer.md) · L3
+- [5.7 encoder·decoder·encoder-decoder](part05-architectures/05-07-encoder-decoder.md) · L3
+- [5.8 직접 만들기: Transformer를 처음부터](part05-architectures/05-08-build-transformer.md) · L3
+- [5.9 그 밖의 구조: graph neural network와 state space model](part05-architectures/05-09-other-architectures.md) · L4
 
 ### 6부. computer vision 모델과 평가
 

@@ -41,3 +41,8 @@
 | OQ-033 | 「dead ReLU」(dying ReLU)라는 이름과 그 정의(학습 데이터 전체에서 출력이 0인 ReLU unit)를 둔 1차 출처. 4.7 §3.3은 Goodfellow 등 §11.5의 「always off」를 따라 「꺼진 unit」이라는 서술로만 쓰고 용어집 행을 두지 않았다 | 4.7 | 허용 목록 안에서 이 이름을 정의하거나 처음 쓴 문헌(ReLU 변형을 다룬 논문 등)을 받아 정의와 조건을 확인한다 |
 | OQ-034 | 학습 중 loss가 갑자기 튀는 현상(loss spike)의 일반 원인과 대처를 다룬 1차 출처. 4.7 §2·§5는 Goodfellow 등의 cliff 서술과 실행 관찰(정답 하나가 틀린 batch)로만 썼다 | 4.7 | 허용 목록 안에서 대규모 학습의 loss spike를 분석한 논문이나 공식 문서를 받아 원인과 조건을 확인한다 |
 | OQ-035 | MNIST 원 배포처의 이용 조건(라이선스). 4.11은 Hugging Face dataset card의 MIT 표시만 확인했고 원 배포처 조건은 확인하지 못했다고 적었다 | 4.11 | 원 배포 페이지(yann.lecun.com)는 허용 목록 밖이다(U8). 목록을 넓히거나 원 배포처의 조건을 적은 다른 1차 출처를 받아 확인한다 |
+| OQ-036 | receptive field 점화식 r_ℓ = r_{ℓ−1} + (k_ℓ − 1)·∏_{i<ℓ} s_i를 적은 1차 출처. 5.1은 유도·손 계산·backward 측정으로만 받친다 | 5.1 | convolution arithmetic·receptive field 계산을 다룬 논문이나 교재에서 식과 위치를 찾는다(허용 목록 밖 호스트면 사용자 결정) |
+| OQ-037 | translation equivariance의 자리 잡은 한국어 번역어(5.1은 한국어를 달지 않았다) | 5.1 | 한국어 교재·공식 번역 문서에서 equivariance의 번역어가 하나로 쓰이는지 본다 |
+| OQ-038 | Krizhevsky 등(2012)의 network를 AlexNet이라 부르는 이름의 출처. 5.2는 이름 없이 「Krizhevsky 등의 network」로 썼다 | 5.2 | Howard 등(2017) §1의 「since AlexNet [19] popularized」 같은 문장을 근거 대장 사실로 더하면 §1 제목과 본문에 AlexNet을 쓸 수 있다 |
+| OQ-039 | Lin 등 「Network In Network」의 학회 판(ICLR 2014) 여부. 지금 참고문헌은 arXiv 2013(키 Lin2013) | 5.2 | ICLR 2014 proceedings나 OpenReview에서 채택 기록을 확인하고, 확인되면 키를 Lin2014·학회 ICLR로 바꾼다 |
+| OQ-040 | Mamba(Gu·Dao) 논문의 학회판(COLM 2024) 서지. 확인되면 참고문헌 키 Gu2023(arXiv, 2023)을 학회 연도 키로 바꿀지 정한다 | 5.9 | openreview.net의 COLM 2024 판 PDF나 학회 proceedings 쪽을 받아 판 머리·연도를 확인(조사 패스에서 HTTP 403) |

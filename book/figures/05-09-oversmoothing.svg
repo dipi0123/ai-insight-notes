@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 726" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">layer 수에 따른 over-smoothing</title>
+  <desc id="d">SBM 그래프(node 200개, class 2개)의 가장 큰 connected component에서 잰 node 표현 사이의 평균 cosine similarity, seed 0~4의 평균. 가로축은 layer 수 ℓ(1~32, log 눈금), 세로축은 0~1이다. 위: (가) 학습 전 GCN은 ℓ = 1에서 0.170, ℓ = 2에서 0.614, ℓ = 4에서 0.836, ℓ = 8에서 0.991, ℓ = 16에서 0.998, ℓ = 32에서 1.000, (나) 같은 weight에서 Â만 뺀 MLP는 ℓ = 1에서 0.035, ℓ = 2에서 0.334, ℓ = 4에서 0.515, ℓ = 8에서 0.869, ℓ = 16에서 0.902, ℓ = 32에서 0.987, (다) weight와 ReLU 없이 Â만 거듭 곱한 Â^ℓ X는 ℓ = 1에서 0.188, ℓ = 2에서 0.355, ℓ = 4에서 0.586, ℓ = 8에서 0.805, ℓ = 16에서 0.953, ℓ = 32에서 0.997이다. 아래: (다)를 같은 class 쌍과 다른 class 쌍으로 나눈 평균. 같은 class는 ℓ = 1에서 0.348, ℓ = 2에서 0.595, ℓ = 4에서 0.840, ℓ = 8에서 0.960, ℓ = 16에서 0.993, ℓ = 32에서 1.000, 다른 class는 ℓ = 1에서 0.029, ℓ = 2에서 0.117, ℓ = 4에서 0.335, ℓ = 8에서 0.651, ℓ = 16에서 0.913, ℓ = 32에서 0.994이다. 둘의 차는 ℓ = 3~4 근처에서 가장 크고 ℓ = 32에서는 거의 없다.</desc>
+  <rect width="360" height="726" fill="#ffffff"/>
+  <text x="12" y="22" font-size="15" font-weight="600" fill="#1f2937">① 평균 cosine similarity</text>
+  <text x="12" y="44" font-size="14" fill="#374151">가장 큰 connected component, seed 0~4 평균</text>
+  <line x1="56.0" y1="62" x2="56.0" y2="252" stroke="#e5e7eb"/>
+  <text x="56.0" y="272" font-size="14" fill="#374151" text-anchor="middle">1</text>
+  <line x1="112.8" y1="62" x2="112.8" y2="252" stroke="#e5e7eb"/>
+  <text x="112.8" y="272" font-size="14" fill="#374151" text-anchor="middle">2</text>
+  <line x1="169.6" y1="62" x2="169.6" y2="252" stroke="#e5e7eb"/>
+  <text x="169.6" y="272" font-size="14" fill="#374151" text-anchor="middle">4</text>
+  <line x1="226.4" y1="62" x2="226.4" y2="252" stroke="#e5e7eb"/>
+  <text x="226.4" y="272" font-size="14" fill="#374151" text-anchor="middle">8</text>
+  <line x1="283.2" y1="62" x2="283.2" y2="252" stroke="#e5e7eb"/>
+  <text x="283.2" y="272" font-size="14" fill="#374151" text-anchor="middle">16</text>
+  <line x1="340.0" y1="62" x2="340.0" y2="252" stroke="#e5e7eb"/>
+  <text x="340.0" y="272" font-size="14" fill="#374151" text-anchor="middle">32</text>
+  <line x1="56" y1="252.0" x2="340" y2="252.0" stroke="#e5e7eb"/>
+  <text x="50" y="257.0" font-size="14" fill="#374151" text-anchor="end">0</text>
+  <line x1="56" y1="157.0" x2="340" y2="157.0" stroke="#e5e7eb"/>
+  <text x="50" y="162.0" font-size="14" fill="#374151" text-anchor="end">0.5</text>
+  <line x1="56" y1="62.0" x2="340" y2="62.0" stroke="#e5e7eb"/>
+  <text x="50" y="67.0" font-size="14" fill="#374151" text-anchor="end">1</text>
+  <rect x="56" y="62" width="284" height="190" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+  <polyline points="56.0,219.8 112.8,135.3 146.0,100.8 169.6,93.2 187.9,75.7 202.8,71.6 215.5,68.3 226.4,63.8 236.1,63.6 244.7,62.9 252.5,62.4 259.6,62.5 266.2,62.3 272.3,62.4 277.9,62.4 283.2,62.4 288.2,62.8 292.9,62.3 297.3,62.3 301.5,62.2 305.5,62.3 309.3,62.3 312.9,62.5 316.4,62.5 319.8,62.4 323.0,62.2 326.1,62.1 329.1,62.0 331.9,62.1 334.7,62.2 337.4,62.1 340.0,62.1" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+  <polyline points="56.0,245.4 112.8,188.6 146.0,156.0 169.6,154.1 187.9,130.2 202.8,122.1 215.5,107.3 226.4,86.9 236.1,88.6 244.7,86.2 252.5,76.1 259.6,78.3 266.2,72.5 272.3,70.8 277.9,73.7 283.2,80.6 288.2,82.2 292.9,78.6 297.3,75.7 301.5,73.1 305.5,71.2 309.3,73.7 312.9,75.4 316.4,68.6 319.8,67.9 323.0,65.1 326.1,64.5 329.1,64.5 331.9,64.6 334.7,66.6 337.4,64.8 340.0,64.5" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6 3"/>
+  <polyline points="56.0,216.4 112.8,184.6 146.0,159.4 169.6,140.6 187.9,126.4 202.8,115.3 215.5,106.4 226.4,99.1 236.1,93.0 244.7,88.0 252.5,83.8 259.6,80.2 266.2,77.3 272.3,74.8 277.9,72.7 283.2,70.9 288.2,69.5 292.9,68.3 297.3,67.3 301.5,66.4 305.5,65.7 309.3,65.1 312.9,64.6 316.4,64.2 319.8,63.9 323.0,63.6 326.1,63.3 329.1,63.1 331.9,62.9 334.7,62.8 337.4,62.7 340.0,62.6" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+  <text x="340" y="294" font-size="14" fill="#1f2937" text-anchor="end">layer 수 ℓ (log 눈금)</text>
+  <line x1="12" y1="313" x2="36" y2="313" stroke="#2563eb" stroke-width="2.4"/>
+  <text x="42" y="318" font-size="14" fill="#1f2937">(가) 학습 전 GCN</text>
+  <line x1="12" y1="335" x2="36" y2="335" stroke="#d97706" stroke-width="2.4" stroke-dasharray="6 3"/>
+  <text x="42" y="340" font-size="14" fill="#1f2937">(나) 대조: Â를 뺀 MLP</text>
+  <line x1="12" y1="357" x2="36" y2="357" stroke="#16a34a" stroke-width="2.4"/>
+  <text x="42" y="362" font-size="14" fill="#1f2937">(다) weight 없이 Â만 ℓ번 곱함</text>
+  <text x="12" y="392" font-size="15" font-weight="600" fill="#1f2937">② (다)를 class 쌍으로 나눔</text>
+  <text x="12" y="414" font-size="14" fill="#374151">같은 class 쌍과 다른 class 쌍의 평균</text>
+  <line x1="56.0" y1="432" x2="56.0" y2="622" stroke="#e5e7eb"/>
+  <text x="56.0" y="642" font-size="14" fill="#374151" text-anchor="middle">1</text>
+  <line x1="112.8" y1="432" x2="112.8" y2="622" stroke="#e5e7eb"/>
+  <text x="112.8" y="642" font-size="14" fill="#374151" text-anchor="middle">2</text>
+  <line x1="169.6" y1="432" x2="169.6" y2="622" stroke="#e5e7eb"/>
+  <text x="169.6" y="642" font-size="14" fill="#374151" text-anchor="middle">4</text>
+  <line x1="226.4" y1="432" x2="226.4" y2="622" stroke="#e5e7eb"/>
+  <text x="226.4" y="642" font-size="14" fill="#374151" text-anchor="middle">8</text>
+  <line x1="283.2" y1="432" x2="283.2" y2="622" stroke="#e5e7eb"/>
+  <text x="283.2" y="642" font-size="14" fill="#374151" text-anchor="middle">16</text>
+  <line x1="340.0" y1="432" x2="340.0" y2="622" stroke="#e5e7eb"/>
+  <text x="340.0" y="642" font-size="14" fill="#374151" text-anchor="middle">32</text>
+  <line x1="56" y1="622.0" x2="340" y2="622.0" stroke="#e5e7eb"/>
+  <text x="50" y="627.0" font-size="14" fill="#374151" text-anchor="end">0</text>
+  <line x1="56" y1="527.0" x2="340" y2="527.0" stroke="#e5e7eb"/>
+  <text x="50" y="532.0" font-size="14" fill="#374151" text-anchor="end">0.5</text>
+  <line x1="56" y1="432.0" x2="340" y2="432.0" stroke="#e5e7eb"/>
+  <text x="50" y="437.0" font-size="14" fill="#374151" text-anchor="end">1</text>
+  <rect x="56" y="432" width="284" height="190" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+  <polyline points="56.0,555.8 112.8,508.9 146.0,479.9 169.6,462.5 187.9,452.3 202.8,446.1 215.5,442.1 226.4,439.5 236.1,437.8 244.7,436.5 252.5,435.6 259.6,434.9 266.2,434.3 272.3,433.9 277.9,433.6 283.2,433.3 288.2,433.1 292.9,432.9 297.3,432.7 301.5,432.6 305.5,432.5 309.3,432.4 312.9,432.3 316.4,432.3 319.8,432.2 323.0,432.2 326.1,432.2 329.1,432.1 331.9,432.1 334.7,432.1 337.4,432.1 340.0,432.1" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+  <polyline points="56.0,616.6 112.8,599.8 146.0,578.4 169.6,558.3 187.9,540.0 202.8,524.1 215.5,510.3 226.4,498.3 236.1,488.1 244.7,479.3 252.5,471.8 259.6,465.4 266.2,460.1 272.3,455.5 277.9,451.7 283.2,448.5 288.2,445.8 292.9,443.6 297.3,441.7 301.5,440.2 305.5,438.9 309.3,437.8 312.9,436.9 316.4,436.1 319.8,435.5 323.0,434.9 326.1,434.5 329.1,434.1 331.9,433.8 334.7,433.5 337.4,433.3 340.0,433.1" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 3"/>
+  <text x="340" y="664" font-size="14" fill="#1f2937" text-anchor="end">layer 수 ℓ (log 눈금)</text>
+  <line x1="12" y1="683" x2="36" y2="683" stroke="#16a34a" stroke-width="2.4"/>
+  <text x="42" y="688" font-size="14" fill="#1f2937">같은 class 쌍</text>
+  <line x1="12" y1="705" x2="36" y2="705" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 3"/>
+  <text x="42" y="710" font-size="14" fill="#1f2937">다른 class 쌍</text>
+</svg>

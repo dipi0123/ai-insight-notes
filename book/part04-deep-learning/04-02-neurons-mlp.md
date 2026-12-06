@@ -74,7 +74,7 @@ torch.Size([4, 3]) 0.0
 
 `Z`의 $j$번째 열이 neuron $j$의 점수다. 첫 행 $\mathbf{x} = [1, 0]$에서 neuron 0은 $1 \cdot 1 + 2 \cdot 0 + 0.5 = 1.5$를 냈다. 하나씩 계산한 것과의 최대 차이는 0.0이다. layer 하나는 neuron의 수만큼 dot product(내적)를 한 번에 하는 matrix multiplication(행렬 곱)이다.
 
-이 layer처럼 모든 입력이 모든 neuron에 이어진 layer를 fully connected layer(완전 연결 층)라 한다. Goodfellow 등은 matrix $\mathbf{W}$로 나타내는 기본 layer에서는 모든 입력 unit이 모든 출력 unit과 이어진다고 쓴다 [@Goodfellow2016]. Google의 용어집은 같은 것을 dense layer라고도 부른다 [@Google2026]. PyTorch에서는 입력에 affine linear transformation을 적용하는 `nn.Linear`가 이 layer다 [@PyTorch2026]. Goodfellow 등은 뒤 장의 특수한 network가 연결을 줄여 parameter(파라미터)와 계산을 줄인다고 쓴다 [@Goodfellow2016]. 이미지를 다루는 그런 layer는 5.1장에서 본다.
+이 layer처럼 모든 입력이 모든 neuron에 이어진 layer를 fully connected layer(완전 연결 층)라 한다. Goodfellow 등은 matrix $\mathbf{W}$로 나타내는 기본 layer에서는 모든 입력 unit이 모든 출력 unit과 이어진다고 쓴다 [@Goodfellow2016]. Google의 용어집은 같은 것을 dense layer라고도 부른다 [@Google2026]. PyTorch에서는 입력에 affine linear transformation을 적용하는 `nn.Linear`가 이 layer다 [@PyTorch2026]. Goodfellow 등은 뒤 장의 특수한 network가 연결을 줄여 parameter(파라미터)와 계산을 줄인다고 쓴다 [@Goodfellow2016]. 이미지를 다루는 그런 layer는 [5.1장](../part05-architectures/05-01-cnn.md)에서 본다.
 
 **parameter 수.** layer 하나의 parameter 수는 2.1장 §4.6대로 weight의 행 × 열에 bias 수를 더한 것이다. 입력 784개, hidden neuron 128개, 출력 10개인 network는 다음과 같다.
 
@@ -169,7 +169,7 @@ ReLU에도 약점이 있다. activation이 0인 예제에서는 그 unit이 grad
 
 ### 3.3 GELU와 output layer
 
-GELU는 ReLU와 비슷한 모양이지만 0 근처에서 매끄러운 activation function이다. Hendrycks·Gimpel은 Gaussian error linear unit(GELU)을 $z\Phi(z)$로 정의한다 [@Hendrycks2016]. $\Phi$는 standard normal distribution(표준 정규 분포)의 cumulative distribution function(누적 분포 함수)이다 [@Hendrycks2016]. ReLU가 입력을 부호에 따라 통과시키거나 막는 것과 달리, GELU는 입력에 $\Phi(z)$를 곱해, 값이 클수록 더 많이 통과시킨다 [@Hendrycks2016]. 위 코드의 $\mathrm{GELU}(2) = 2\Phi(2) = 1.9545$와 $\mathrm{GELU}(-2) = -0.0455$가 그 모양이다. PyTorch의 `nn.GELU`는 기본값 `approximate='none'`에서 이 식을 계산하고, `approximate='tanh'`면 tanh를 쓴 어림식을 쓴다 [@PyTorch2026d]. GELU는 5.6장의 Transformer에서 다시 나온다.
+GELU는 ReLU와 비슷한 모양이지만 0 근처에서 매끄러운 activation function이다. Hendrycks·Gimpel은 Gaussian error linear unit(GELU)을 $z\Phi(z)$로 정의한다 [@Hendrycks2016]. $\Phi$는 standard normal distribution(표준 정규 분포)의 cumulative distribution function(누적 분포 함수)이다 [@Hendrycks2016]. ReLU가 입력을 부호에 따라 통과시키거나 막는 것과 달리, GELU는 입력에 $\Phi(z)$를 곱해, 값이 클수록 더 많이 통과시킨다 [@Hendrycks2016]. 위 코드의 $\mathrm{GELU}(2) = 2\Phi(2) = 1.9545$와 $\mathrm{GELU}(-2) = -0.0455$가 그 모양이다. PyTorch의 `nn.GELU`는 기본값 `approximate='none'`에서 이 식을 계산하고, `approximate='tanh'`면 tanh를 쓴 어림식을 쓴다 [@PyTorch2026d]. GELU는 [5.6장 §2.3](../part05-architectures/05-06-transformer.md#23-크기와-activation-function)의 Transformer에서 다시 나온다.
 
 activation function은 hidden layer에 둔다. 이 장에서 classification(분류)을 하는 network는 output layer에 activation function을 두지 않고 logit을 낸다. PyTorch 튜토리얼도 network의 마지막 linear layer가 $-\infty$에서 $\infty$ 사이의 값인 logit을 돌려주고, 확률이 필요하면 softmax(소프트맥스)에 넘긴다고 설명한다 [@PyTorch2026d]. output layer에 sigmoid를 쓰는 것도 알맞은 loss(손실)가 sigmoid의 saturation을 상쇄하면 gradient 학습과 잘 맞는다 [@Goodfellow2016]. 이 장은 logit에서 바로 binary cross-entropy(이진 교차 엔트로피)를 계산한다. sigmoid에는 $1 - \sigma(z) = \sigma(-z)$라는 성질이 있다 [@Goodfellow2016]. 그래서 class 1의 확률 $q = \sigma(z)$에 대해 $\log q = \log\sigma(z)$이고 $\log(1 - q) = \log\sigma(-z)$다. 코드는 이 두 log를 `F.logsigmoid`로 계산한다. loss가 왜 logit을 받는지와 PyTorch loss 함수에 무엇을 넘기는지는 [4.4장 §3](04-04-loss-functions.md#3-classification-logit을-받는-loss)에서 본다.
 
@@ -179,7 +179,7 @@ activation function은 hidden layer에 둔다. 이 장에서 classification(분�
 
 ### 4.1 식과 이름
 
-§2의 layer를 차례로 이으면 multilayer perceptron이 된다. Goodfellow 등은 deep feedforward network를 feedforward neural network 또는 multilayer perceptron(MLP)이라고도 부르며 deep learning(딥러닝)의 전형적인 모델이라고 쓴다 [@Goodfellow2016]. feedforward라는 이름은 정보가 입력에서 중간 계산을 거쳐 출력으로 한 방향으로만 흐르고, 출력이 모델 자신에게 다시 들어가는 feedback 연결이 없기 때문에 붙었다 [@Goodfellow2016]. feedback 연결을 더한 recurrent neural network(RNN, 순환 신경망)는 5.3장에서 본다.
+§2의 layer를 차례로 이으면 multilayer perceptron이 된다. Goodfellow 등은 deep feedforward network를 feedforward neural network 또는 multilayer perceptron(MLP)이라고도 부르며 deep learning(딥러닝)의 전형적인 모델이라고 쓴다 [@Goodfellow2016]. feedforward라는 이름은 정보가 입력에서 중간 계산을 거쳐 출력으로 한 방향으로만 흐르고, 출력이 모델 자신에게 다시 들어가는 feedback 연결이 없기 때문에 붙었다 [@Goodfellow2016]. feedback 연결을 더한 recurrent neural network(RNN, 순환 신경망)는 [5.3장](../part05-architectures/05-03-rnn.md#2-rnn-cell)에서 본다.
 
 network는 여러 함수를 이은 합성 함수다. 함수 셋을 이은 $f(\mathbf{x}) = f^{(3)}(f^{(2)}(f^{(1)}(\mathbf{x})))$에서 $f^{(1)}$을 첫째 layer, $f^{(2)}$를 둘째 layer라 부르고, 이 사슬의 길이가 모델의 depth(깊이)다 [@Goodfellow2016]. 마지막 layer는 output layer다 [@Goodfellow2016]. 학습 데이터는 output layer가 낼 값만 직접 정해 주고 그 앞 layer들이 낼 값은 보여 주지 않으므로, 그런 layer를 hidden layer라 부른다 [@Goodfellow2016]. hidden layer의 차원이 모델의 width(너비)를 정한다 [@Goodfellow2016].
 
@@ -384,7 +384,7 @@ ReLU를 쓴 network를 rectifier network라고도 부른다. Montúfar 등은 �
 
 실험 쪽 근거도 있다. Goodfellow 등에 따르면 실험 결과로는 depth가 클수록 여러 task에서 generalization이 더 좋은 것으로 보인다 [@Goodfellow2016]. 주소 사진에서 여러 자리 숫자를 옮겨 적는 task에서는 hidden layer를 3개에서 11개로 늘리자 test set accuracy가 꾸준히 올랐다 [@Goodfellow2016]. 같은 task에서 깊은 모델이 나은 것은 모델이 커서만은 아니었다 [@Goodfellow2016].
 
-대가도 있다. hidden layer 하나짜리 network도 training set을 맞추기에는 충분하다 [@Goodfellow2016]. 더 깊은 network는 layer마다의 unit 수와 전체 parameter 수를 훨씬 적게 쓰고도 test set에서 generalization이 잘 되는 경우가 많지만, optimization이 더 어려운 경향이 있다 [@Goodfellow2016]. 깊은 network를 학습시키는 방법은 [4.7장 §4](04-07-training-stability.md#4-초기화)의 초기화와 5.2장의 residual connection(잔차 연결)에서 본다. layer $i$에서 $i + 2$ 이상으로 건너뛰는 연결은 output layer의 gradient가 입력 쪽 layer까지 흐르기 쉽게 한다 [@Goodfellow2016].
+대가도 있다. hidden layer 하나짜리 network도 training set을 맞추기에는 충분하다 [@Goodfellow2016]. 더 깊은 network는 layer마다의 unit 수와 전체 parameter 수를 훨씬 적게 쓰고도 test set에서 generalization이 잘 되는 경우가 많지만, optimization이 더 어려운 경향이 있다 [@Goodfellow2016]. 깊은 network를 학습시키는 방법은 [4.7장 §4](04-07-training-stability.md#4-초기화)의 초기화와 [5.2장](../part05-architectures/05-02-vgg-resnet.md#4-residual-connection)의 residual connection(잔차 연결)에서 본다. layer $i$에서 $i + 2$ 이상으로 건너뛰는 연결은 output layer의 gradient가 입력 쪽 layer까지 흐르기 쉽게 한다 [@Goodfellow2016].
 
 > **핵심** hidden layer는 입력을 output layer가 linear하게 가를 수 있는 feature로 바꾸는 법을 학습한다. hidden layer 하나로도 충분히 넓으면 많은 함수를 나타낼 수 있지만, 학습이 그 weight를 찾는다는 보장은 없다. depth는 같은 unit 수로 더 많은 linear region을 만들 수 있게 하지만 optimization을 어렵게 할 수 있다.
 

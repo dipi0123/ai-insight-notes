@@ -69,15 +69,15 @@
 ## 5부. neural network 구조의 기본 블록
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |
 |---|---|---|---|---|---|---|
-| 5.1 | convolutional neural network(CNN) | L3 | 4.2 | 합성곱 필터는 이미지에서 무엇을 찾나? 특징 맵·수용 영역·풀링은 무엇인가? | `book/part05-architectures/05-01-cnn.md` | 계획 |
-| 5.2 | 대표 CNN: VGG에서 ResNet까지 | L3 | 4.7, 5.1 | 층을 깊게 쌓을수록 생기는 문제는? 잔차 연결(residual connection)은 그것을 어떻게 푸나? | `book/part05-architectures/05-02-vgg-resnet.md` | 계획 |
-| 5.3 | recurrent neural network(RNN)과 sequence | L3 | 4.3 | 순서가 있는 데이터는 어떻게 다루나? RNN·LSTM의 한계는 무엇이었나? | `book/part05-architectures/05-03-rnn.md` | 계획 |
-| 5.4 | embedding과 token | L3 | 2.1, 4.2 | 단어나 이미지 조각은 어떻게 벡터가 되나? 임베딩 공간의 거리는 무엇을 뜻하나? | `book/part05-architectures/05-04-embeddings-tokens.md` | 계획 |
-| 5.5 | attention | L3 | 5.4 | query·key·value는 무엇인가? self-attention과 cross-attention은 어떻게 다른가? 계산량은 입력 길이에 따라 어떻게 늘어나나? | `book/part05-architectures/05-05-attention.md` | 계획 |
-| 5.6 | Transformer block | L3 | 4.6, 5.5 | Transformer 한 층은 무엇으로 이뤄지나? 위치 정보는 어떻게 넣나? | `book/part05-architectures/05-06-transformer.md` | 계획 |
-| 5.7 | encoder·decoder·encoder-decoder | L3 | 5.6 | BERT형·GPT형·T5형은 구조와 쓰임이 어떻게 다른가? | `book/part05-architectures/05-07-encoder-decoder.md` | 계획 |
-| 5.8 | 직접 만들기: Transformer를 처음부터 | L3 | 5.7 | attention과 Transformer 블록을 고수준 라이브러리 없이 PyTorch로 구현하면 어떤 모양인가? 각 단계에서 텐서의 shape는 어떻게 바뀌나? | `book/part05-architectures/05-08-build-transformer.md` | 계획 |
-| 5.9 | 그 밖의 구조: graph neural network와 state space model | L4 | 5.3, 5.6 | 그래프처럼 연결된 데이터는 어떻게 다루나? 상태 공간 모델은 RNN·Transformer와 무엇이 같고 무엇이 다른가? | `book/part05-architectures/05-09-other-architectures.md` | 계획 |
+| 5.1 | convolutional neural network(CNN) | L3 | 4.2, 4.11 | 합성곱 필터는 이미지에서 무엇을 찾나? 특징 맵·수용 영역·풀링은 무엇인가? | `book/part05-architectures/05-01-cnn.md` | 초고 · Claude |
+| 5.2 | 대표 CNN: VGG에서 ResNet까지 | L3 | 4.6, 4.7, 5.1 | 층을 깊게 쌓을수록 생기는 문제는? 잔차 연결(residual connection)은 그것을 어떻게 푸나? 가벼운 CNN은 어떤 block으로 parameter와 계산을 줄이나? | `book/part05-architectures/05-02-vgg-resnet.md` | 초고 · Claude |
+| 5.3 | recurrent neural network(RNN)과 sequence | L3 | 4.3, 4.7 | 순서가 있는 데이터는 어떻게 다루나? RNN·LSTM의 한계는 무엇이었나? | `book/part05-architectures/05-03-rnn.md` | 초고 · Claude |
+| 5.4 | embedding과 token | L3 | 2.1, 4.2, 4.4, 5.1 | 단어나 이미지 조각은 어떻게 벡터가 되나? 임베딩 공간의 거리는 무엇을 뜻하나? | `book/part05-architectures/05-04-embeddings-tokens.md` | 초고 · Claude |
+| 5.5 | attention | L3 | 2.3, 5.3, 5.4 | query·key·value는 무엇인가? self-attention과 cross-attention은 어떻게 다른가? 계산량은 입력 길이에 따라 어떻게 늘어나나? | `book/part05-architectures/05-05-attention.md` | 초고 · Claude |
+| 5.6 | Transformer block | L3 | 4.6, 5.2, 5.5 | Transformer 한 층은 무엇으로 이뤄지나? 위치 정보는 어떻게 넣나? | `book/part05-architectures/05-06-transformer.md` | 초고 · Claude |
+| 5.7 | encoder·decoder·encoder-decoder | L3 | 5.6 | BERT형·GPT형·T5형은 구조와 쓰임이 어떻게 다른가? | `book/part05-architectures/05-07-encoder-decoder.md` | 초고 · Claude |
+| 5.8 | 직접 만들기: Transformer를 처음부터 | L3 | 4.11, 5.7 | attention과 Transformer 블록을 고수준 라이브러리 없이 PyTorch로 구현하면 어떤 모양인가? 각 단계에서 텐서의 shape는 어떻게 바뀌나? | `book/part05-architectures/05-08-build-transformer.md` | 초고 · Claude |
+| 5.9 | 그 밖의 구조: graph neural network와 state space model | L4 | 5.3, 5.6 | 그래프처럼 연결된 데이터는 어떻게 다루나? 상태 공간 모델은 RNN·Transformer와 무엇이 같고 무엇이 다른가? | `book/part05-architectures/05-09-other-architectures.md` | 초고 · Claude |
 
 ## 6부. computer vision 모델과 평가
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |

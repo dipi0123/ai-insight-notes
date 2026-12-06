@@ -220,7 +220,7 @@ fp32 사본이 필요한 까닭은 update가 작기 때문이다. FP16에서는 
 
 ### 5.2 torch.autocast
 
-PyTorch의 `torch.amp`는 어떤 연산은 float32로, 어떤 연산은 float16이나 bfloat16으로 한다 [@PyTorch2026b]. linear layer와 convolution(합성곱, 5.1장)은 float16·bfloat16에서 훨씬 빠르고, reduction 같은 연산은 float32의 범위가 필요한 경우가 많아서 연산마다 맞는 dtype을 고른다 [@PyTorch2026b]. `torch.autocast` 영역 안의 연산은 autocast가 연산마다 고른 dtype으로 돌고, autocast를 쓸 때는 모델이나 입력에 `half()`·`bfloat16()`을 부르지 않는다 [@PyTorch2026b]. autocast는 loss 계산을 포함한 forward만 감싸고, backward는 autocast 밖에서 부른다 [@PyTorch2026b]. backward 연산은 대응하는 forward 연산에 autocast가 쓴 type으로 돈다 [@PyTorch2026b].
+PyTorch의 `torch.amp`는 어떤 연산은 float32로, 어떤 연산은 float16이나 bfloat16으로 한다 [@PyTorch2026b]. linear layer와 convolution(합성곱, [5.1장 §2](../part05-architectures/05-01-cnn.md#2-convolution-작은-창의-dot-product))은 float16·bfloat16에서 훨씬 빠르고, reduction 같은 연산은 float32의 범위가 필요한 경우가 많아서 연산마다 맞는 dtype을 고른다 [@PyTorch2026b]. `torch.autocast` 영역 안의 연산은 autocast가 연산마다 고른 dtype으로 돌고, autocast를 쓸 때는 모델이나 입력에 `half()`·`bfloat16()`을 부르지 않는다 [@PyTorch2026b]. autocast는 loss 계산을 포함한 forward만 감싸고, backward는 autocast 밖에서 부른다 [@PyTorch2026b]. backward 연산은 대응하는 forward 연산에 autocast가 쓴 type으로 돈다 [@PyTorch2026b].
 
 `device_type`은 꼭 넘겨야 하는 인자이고, `dtype`을 주지 않으면 CUDA는 float16, CPU는 bfloat16을 쓴다 [@PyTorch2026b]. CPU에서 bfloat16으로 autocast될 수 있는 연산에는 `linear`·`matmul`·`mm` 등이 있고 [@PyTorch2026b], float32로 autocast되는 연산에는 `cross_entropy_loss`·`mse_loss` 같은 loss가 있다 [@PyTorch2026b]. 아래 코드는 `device_type`을 변수로 두어, NVIDIA GPU에서는 그 값과 모델·데이터의 device만 바꾸면 된다.
 
@@ -419,7 +419,7 @@ Chen 등은 network를 여러 구간(segment)으로 나눠 구간의 출력만 �
 
 $$O\!\left(\frac{n}{k}\right) + O(k)$$
 
-$O(n/k)$는 구간 하나를 다시 계산하며 backpropagation할 때 드는 몫이고, $O(k)$는 구간 $k$개의 출력을 기억하는 몫이다. 구간을 많이 나누면 기억할 출력이 늘고, 적게 나누면 구간 하나가 커진다. $k = \sqrt{n}$으로 두면 $O(2\sqrt{n})$이 된다 [@Chen2016b]. 두 몫이 $\sqrt{n}$씩이라는 뜻으로 논문의 표기를 옮긴 것이고, 상수를 빼면 $O(\sqrt{n})$이다. 더 드는 계산은 mini-batch마다 forward 한 번이다 [@Chen2016b]. 저자들은 ImageNet 문제에서 1,000층 deep residual network(5.2장)의 메모리를 48G에서 7G로(논문의 표기) 줄였다 [@Chen2016b]. ImageNet은 [1.5장](../part01-big-picture/01-05-landmark-models.md)에서 본 이미지 classification(분류) dataset(데이터셋)이다. 극단적으로는 메모리를 $O(\log n)$까지 줄일 수 있고, 그때는 forward 계산이 $O(n \log n)$만큼 더 든다 [@Chen2016b].
+$O(n/k)$는 구간 하나를 다시 계산하며 backpropagation할 때 드는 몫이고, $O(k)$는 구간 $k$개의 출력을 기억하는 몫이다. 구간을 많이 나누면 기억할 출력이 늘고, 적게 나누면 구간 하나가 커진다. $k = \sqrt{n}$으로 두면 $O(2\sqrt{n})$이 된다 [@Chen2016b]. 두 몫이 $\sqrt{n}$씩이라는 뜻으로 논문의 표기를 옮긴 것이고, 상수를 빼면 $O(\sqrt{n})$이다. 더 드는 계산은 mini-batch마다 forward 한 번이다 [@Chen2016b]. 저자들은 ImageNet 문제에서 1,000층 deep residual network([5.2장](../part05-architectures/05-02-vgg-resnet.md#5-resnet의-block과-stage))의 메모리를 48G에서 7G로(논문의 표기) 줄였다 [@Chen2016b]. ImageNet은 [1.5장](../part01-big-picture/01-05-landmark-models.md)에서 본 이미지 classification(분류) dataset(데이터셋)이다. 극단적으로는 메모리를 $O(\log n)$까지 줄일 수 있고, 그때는 forward 계산이 $O(n \log n)$만큼 더 든다 [@Chen2016b].
 
 ### 7.2 코드로: 구간의 크기
 

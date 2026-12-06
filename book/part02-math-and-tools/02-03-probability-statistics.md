@@ -178,7 +178,7 @@ for D in (4, 64, 1024):
 1024 0.16 1023.5 1.0
 ```
 
-vector 쌍 2만 개의 dot product를 재면 variance가 `D`와 거의 같다. dot product를 $\sqrt{D}$로 나누면 규칙 1에 따라 variance가 $D / (\sqrt{D})^2 = 1$이 되고, 마지막 열이 그것을 보여 준다. Transformer의 attention은 query와 key의 dot product를 이렇게 $\sqrt{d_k}$로 나눠 쓴다 [@Vaswani2017]. $d_k$는 query와 key의 차원이다. 왜 나누는지는 5.5장에서 본다.
+vector 쌍 2만 개의 dot product를 재면 variance가 `D`와 거의 같다. dot product를 $\sqrt{D}$로 나누면 규칙 1에 따라 variance가 $D / (\sqrt{D})^2 = 1$이 되고, 마지막 열이 그것을 보여 준다. Transformer의 attention은 query와 key의 dot product를 이렇게 $\sqrt{d_k}$로 나눠 쓴다 [@Vaswani2017]. $d_k$는 query와 key의 차원이다. 왜 나누는지는 [5.5장 §3](../part05-architectures/05-05-attention.md#3-왜-sqrtd_k로-나누나)에서 본다.
 
 layer(층) 하나도 입력 `D`개에 weight를 곱해 더하므로, 같은 셈으로 출력이 얼마나 커지는지 어림할 수 있다. weight의 초기값을 어떤 크기의 distribution에서 뽑느냐가 학습에 큰 영향을 준다 [@Goodfellow2016]. [4.7장 §4](../part04-deep-learning/04-07-training-stability.md#4-초기화)에서 본다.
 

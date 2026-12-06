@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 530" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">이미지를 patch로 잘라 vector로 바꾸는 과정</title>
+  <desc id="d">위에서 아래로 네 단계다. ① (C, H, W) = (3, 32, 32) 이미지를 p = 8인 8×8 patch로 자르면 4×4 = 16개가 된다. ② patch에 왼쪽 위부터 행 순서로 1~16 번호를 매겨 한 줄로 늘어놓는다. 이것이 길이 N = HW/p² = 16인 열이다. ③ patch 하나는 3·8·8 = 192개 숫자이고, 이것을 한 줄로 편다. ④ 같은 Linear(192, D) layer를 모든 patch에 걸어 patch마다 D개 숫자인 vector를 만든다. shape는 (B, C, H, W)에서 (B, N, C·p²)를 거쳐 (B, N, D)가 된다.</desc>
+  <rect width="360" height="530" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <text x="12" y="22" font-size="15" font-weight="600" fill="#1f2937">이미지를 patch로 잘라 vector로</text>
+
+  <!-- ① 이미지와 patch 격자 -->
+  <text x="12" y="52" font-size="14" fill="#374151">① 이미지 (3, 32, 32), p = 8</text>
+  <g shape-rendering="crispEdges">
+    <rect x="120" y="64" width="120" height="120" fill="#eff6ff" stroke="#1f2937" stroke-width="1.5"/>
+    <rect x="120" y="64" width="30" height="30" fill="#fed7aa"/>
+    <rect x="150" y="64" width="30" height="30" fill="#bfdbfe"/>
+    <line x1="150" y1="64" x2="150" y2="184" stroke="#1f2937"/>
+    <line x1="180" y1="64" x2="180" y2="184" stroke="#1f2937"/>
+    <line x1="210" y1="64" x2="210" y2="184" stroke="#1f2937"/>
+    <line x1="120" y1="94" x2="240" y2="94" stroke="#1f2937"/>
+    <line x1="120" y1="124" x2="240" y2="124" stroke="#1f2937"/>
+    <line x1="120" y1="154" x2="240" y2="154" stroke="#1f2937"/>
+    <rect x="120" y="64" width="120" height="120" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+  </g>
+  <text x="135" y="84" font-size="14" fill="#1f2937" text-anchor="middle">1</text>
+  <text x="165" y="84" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+  <text x="195" y="84" font-size="14" fill="#1f2937" text-anchor="middle">3</text>
+  <text x="225" y="84" font-size="14" fill="#1f2937" text-anchor="middle">4</text>
+  <text x="135" y="114" font-size="14" fill="#1f2937" text-anchor="middle">5</text>
+  <text x="225" y="174" font-size="14" fill="#1f2937" text-anchor="middle">16</text>
+  <text x="250" y="130" font-size="14" fill="#374151">4 × 4 = 16개</text>
+
+  <line x1="180" y1="192" x2="180" y2="214" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ② 한 줄로 늘어놓기 -->
+  <text x="12" y="236" font-size="14" fill="#374151">② 순서대로 늘어놓은 열, N = 16</text>
+  <g shape-rendering="crispEdges">
+    <rect x="18" y="248" width="18" height="18" fill="#fed7aa" stroke="#1f2937"/>
+    <rect x="38" y="248" width="18" height="18" fill="#bfdbfe" stroke="#1f2937"/>
+    <rect x="58" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="78" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="98" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="118" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="138" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="158" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="178" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="198" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="218" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="238" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="258" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="278" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="298" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+    <rect x="318" y="248" width="18" height="18" fill="#eff6ff" stroke="#1f2937"/>
+  </g>
+  <text x="27" y="286" font-size="14" fill="#1f2937" text-anchor="middle">1</text>
+  <text x="47" y="286" font-size="14" fill="#1f2937" text-anchor="middle">2</text>
+  <text x="327" y="286" font-size="14" fill="#1f2937" text-anchor="middle">16</text>
+
+  <line x1="27" y1="294" x2="27" y2="314" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ③ patch 하나를 펴기 -->
+  <text x="12" y="336" font-size="14" fill="#374151">③ patch 1을 펴면 C·p² = 3·8·8 = 192개</text>
+  <g shape-rendering="crispEdges">
+    <rect x="18" y="348" width="318" height="16" fill="#fed7aa" stroke="#1f2937"/>
+    <line x1="124" y1="348" x2="124" y2="364" stroke="#9a3412"/>
+    <line x1="230" y1="348" x2="230" y2="364" stroke="#9a3412"/>
+  </g>
+  <text x="71" y="382" font-size="14" fill="#9a3412" text-anchor="middle">channel 0</text>
+  <text x="177" y="382" font-size="14" fill="#9a3412" text-anchor="middle">channel 1</text>
+  <text x="283" y="382" font-size="14" fill="#9a3412" text-anchor="middle">channel 2</text>
+
+  <line x1="177" y1="390" x2="177" y2="430" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="190" y="406" font-size="14" fill="#374151">Linear(192, D)</text>
+  <text x="190" y="424" font-size="14" fill="#374151">모든 patch에 같은 weight</text>
+
+  <!-- ④ vector -->
+  <text x="12" y="454" font-size="14" fill="#374151">④ patch 하나가 D개 숫자인 vector</text>
+  <g shape-rendering="crispEdges">
+    <rect x="120" y="466" width="114" height="16" fill="#c7d2fe" stroke="#1f2937"/>
+  </g>
+  <text x="12" y="512" font-size="14" fill="#1f2937">(B, C, H, W) → (B, N, C·p²) → (B, N, D)</text>
+</svg>

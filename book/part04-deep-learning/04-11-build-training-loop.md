@@ -536,7 +536,7 @@ train loss는 epoch 10의 epoch 평균이다. throughput은 epoch 학습 시간�
 | epoch 평균 train loss와 epoch 끝 평가 | 로그의 train loss는 weight가 바뀌는 동안 학습 모드로 모은 평균이다. val loss·val acc는 epoch 끝 weight로 eval 모드에서 잰 값이다. dropout이 있으면 두 조건이 더 달라진다 |
 | PyTorch `Dataset`과 datasets의 `Dataset` | 앞의 것은 `__getitem__`·`__len__`을 짜는 `torch.utils.data`의 클래스이고, 뒤의 것은 Hugging Face datasets가 돌려주는 객체다([2.6장 §5.2](../part02-math-and-tools/02-06-dev-environment.md#52-datasets-받아서-캐시하고-나눠-준다)). datasets의 `Dataset`도 PyTorch `DataLoader`에 바로 넘길 수 있다 [@HuggingFace2026k]. 이 장은 standardize를 직접 보이려고 tensor로 꺼내 자기 클래스로 감쌌다 |
 | 고른 checkpoint와 마지막 모델 | 고른 checkpoint는 validation accuracy가 가장 높았던 epoch의 상태다. 이 장에서는 test에서 마지막 모델보다 낫지 않았다(M1). model selection은 test를 보지 않고 결정하는 규칙이다 |
-| MLP와 CNN | MLP는 784개 픽셀을 순서 없는 숫자 목록으로 본다. convolution(합성곱)은 작은 weight 묶음 하나를 이미지 위로 옮겨 가며, 그 자리의 이웃한 픽셀 값에 weight를 곱해 더하는 연산이다. convolution을 쓰지 않는 모델은 이미지의 픽셀을 모두 같은 순서로 뒤섞어도 학습할 수 있다 [@Goodfellow2016]. 이웃 픽셀의 관계를 구조에 넣은 convolutional neural network(CNN, 합성곱 신경망)는 5.1장에서, 이 장의 루프로 CNN을 학습하는 것은 6.2장에서 본다 |
+| MLP와 CNN | MLP는 784개 픽셀을 순서 없는 숫자 목록으로 본다. convolution(합성곱)은 작은 weight 묶음 하나를 이미지 위로 옮겨 가며, 그 자리의 이웃한 픽셀 값에 weight를 곱해 더하는 연산이다. convolution을 쓰지 않는 모델은 이미지의 픽셀을 모두 같은 순서로 뒤섞어도 학습할 수 있다 [@Goodfellow2016]. 이웃 픽셀의 관계를 구조에 넣은 convolutional neural network(CNN, 합성곱 신경망)는 [5.1장](../part05-architectures/05-01-cnn.md)에서, 이 장의 루프로 CNN을 짧게 학습해 보는 것은 [5.1장 §7](../part05-architectures/05-01-cnn.md#7-학습한-filter는-무엇을-찾나)에서, 정확도를 올리는 구조와 학습은 6.2장에서 본다 |
 
 ## 정리
 

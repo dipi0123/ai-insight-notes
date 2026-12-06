@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 570" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">VGG-16의 stage마다 shape</title>
+  <desc id="d">VGG-16(Simonyan·Zisserman의 구성 D)의 다섯 stage. 입력 3×224×224에서 시작해 stage마다 3×3 convolution [2, 2, 3, 3, 3]개를 지난 뒤 2×2 max pooling을 지난 shape가 [(64, 112, 112), (128, 56, 56), (256, 28, 28), (512, 14, 14), (512, 7, 7)]이다. 끝에 fully connected layer 셋(25,088→4096, 4096→4096, 4096→1000)이 온다. parameter는 convolution 13층에 14,714,688개, fully connected layer 3층에 123,642,856개로 전체 138,357,544개 가운데 fully connected layer가 89.4%, 그중 첫 layer가 74.3%다.</desc>
+  <rect width="360" height="570" fill="#ffffff"/>
+  <text x="12" y="24" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start">VGG-16의 stage</text>
+  <text x="12" y="52" font-size="14" fill="#374151" text-anchor="start">입력 3×224×224</text>
+  <rect x="12" y="66" width="170" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="22" y="92" font-size="14" fill="#1f2937" text-anchor="start">3×3 conv ×2, 64</text>
+  <text x="348" y="92" font-size="14" fill="#374151" text-anchor="end">→ 64×112×112</text>
+  <rect x="12" y="118" width="184" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="22" y="144" font-size="14" fill="#1f2937" text-anchor="start">3×3 conv ×2, 128</text>
+  <text x="348" y="144" font-size="14" fill="#374151" text-anchor="end">→ 128×56×56</text>
+  <rect x="12" y="170" width="198" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="22" y="196" font-size="14" fill="#1f2937" text-anchor="start">3×3 conv ×3, 256</text>
+  <text x="348" y="196" font-size="14" fill="#374151" text-anchor="end">→ 256×28×28</text>
+  <rect x="12" y="222" width="212" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="22" y="248" font-size="14" fill="#1f2937" text-anchor="start">3×3 conv ×3, 512</text>
+  <text x="348" y="248" font-size="14" fill="#374151" text-anchor="end">→ 512×14×14</text>
+  <rect x="12" y="274" width="212" height="40" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="22" y="300" font-size="14" fill="#1f2937" text-anchor="start">3×3 conv ×3, 512</text>
+  <text x="348" y="300" font-size="14" fill="#374151" text-anchor="end">→ 512×7×7</text>
+  <text x="12" y="334" font-size="14" fill="#374151" text-anchor="start">↓ 펴서 25,088개</text>
+  <rect x="12" y="348" width="200" height="34" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="22" y="371" font-size="14" fill="#1f2937" text-anchor="start">fc 25,088 → 4096</text>
+  <rect x="12" y="390" width="200" height="34" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="22" y="413" font-size="14" fill="#1f2937" text-anchor="start">fc 4096 → 4096</text>
+  <rect x="12" y="432" width="200" height="34" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="22" y="455" font-size="14" fill="#1f2937" text-anchor="start">fc 4096 → 1000</text>
+  <text x="12" y="488" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start">parameter 몫</text>
+  <rect x="12" y="500" width="35.7" height="22" fill="#2563eb"/>
+  <rect x="47.7" y="500" width="249.6" height="22" fill="#ea580c"/>
+  <rect x="297.3" y="500" width="50.7" height="22" fill="#fdba74"/>
+  <text x="12" y="542" font-size="14" fill="#2563eb" text-anchor="start">conv 10.6%</text>
+  <text x="348" y="542" font-size="14" fill="#ea580c" text-anchor="end">fc 89.4%(첫 fc 74.3%)</text>
+</svg>

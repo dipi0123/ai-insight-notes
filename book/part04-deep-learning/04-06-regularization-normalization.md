@@ -347,7 +347,7 @@ $a = 3$, $b = 7$이면 $\hat{x} = -1$과 1이다. batch 2에서 BatchNorm의 출
 
 ### 4.4 이미지에서는 channel마다 (B, H, W)로
 
-convolution 층의 출력은 `(B, C, H, W)`다. `C`는 channel 수, `H`와 `W`는 이미지의 세로와 가로 크기다. convolution 층은 channel마다 작은 창의 같은 weight를 이미지의 모든 위치에 적용하고, channel 하나가 내는 $H \times W$ 값의 묶음을 feature map이라 한다(5.1장). PyTorch 문서는 batch 축을 `N`으로 쓴다. Ioffe·Szegedy는 convolution 층에서 같은 feature map의 다른 위치가 같은 방식으로 normalize되도록 mini-batch와 공간 위치 전체에 걸쳐 함께 normalize한다 [@Ioffe2015]. batch 크기가 $B$이고 feature map이 $H \times W$면 유효 mini-batch 크기는 $B \cdot H \cdot W$다 [@Ioffe2015]. $\gamma$·$\beta$는 activation마다가 아니라 feature map마다 한 쌍을 학습한다 [@Ioffe2015]. PyTorch의 `nn.BatchNorm2d`도 4차원 입력에서 channel마다 `(B, H, W)` 조각으로 통계를 구하고, $\gamma$·$\beta$의 크기는 `C`다 [@PyTorch2026g]. `nn.BatchNorm1d`에 길이 축 `L`이 붙은 `(B, C, L)`을 넣으면 channel마다 `(B, L)` 조각으로 통계를 구한다 [@PyTorch2026g].
+convolution 층의 출력은 `(B, C, H, W)`다. `C`는 channel 수, `H`와 `W`는 이미지의 세로와 가로 크기다. convolution 층은 channel마다 작은 창의 같은 weight를 이미지의 모든 위치에 적용하고, channel 하나가 내는 $H \times W$ 값의 묶음을 feature map이라 한다([5.1장 §3](../part05-architectures/05-01-cnn.md#3-channel과-feature-map)). PyTorch 문서는 batch 축을 `N`으로 쓴다. Ioffe·Szegedy는 convolution 층에서 같은 feature map의 다른 위치가 같은 방식으로 normalize되도록 mini-batch와 공간 위치 전체에 걸쳐 함께 normalize한다 [@Ioffe2015]. batch 크기가 $B$이고 feature map이 $H \times W$면 유효 mini-batch 크기는 $B \cdot H \cdot W$다 [@Ioffe2015]. $\gamma$·$\beta$는 activation마다가 아니라 feature map마다 한 쌍을 학습한다 [@Ioffe2015]. PyTorch의 `nn.BatchNorm2d`도 4차원 입력에서 channel마다 `(B, H, W)` 조각으로 통계를 구하고, $\gamma$·$\beta$의 크기는 `C`다 [@PyTorch2026g]. `nn.BatchNorm1d`에 길이 축 `L`이 붙은 `(B, C, L)`을 넣으면 channel마다 `(B, L)` 조각으로 통계를 구한다 [@PyTorch2026g].
 
 ```python
 import torch
@@ -368,7 +368,7 @@ print([tuple(p.shape) for p in bn.parameters()], tuple(bn.running_mean.shape))
 [(3,), (3,)] (3,)
 ```
 
-batch·세로·가로의 세 축(0, 2, 3)으로 평균을 내자 channel마다 하나씩 평균 3개가 남았고, `nn.BatchNorm2d`와 $4.8 \times 10^{-7}$만큼 달랐다. 평균 하나에 $4 \times 5 \times 5 = 100$개의 값이 들어간다. $\gamma$·$\beta$와 running 평균도 channel마다 하나씩 `(3,)`이다. VGG·ResNet 같은 convolutional neural network(CNN, 합성곱 신경망)에서 이 layer를 쓰는 모습은 5.2장에서 본다.
+batch·세로·가로의 세 축(0, 2, 3)으로 평균을 내자 channel마다 하나씩 평균 3개가 남았고, `nn.BatchNorm2d`와 $4.8 \times 10^{-7}$만큼 달랐다. 평균 하나에 $4 \times 5 \times 5 = 100$개의 값이 들어간다. $\gamma$·$\beta$와 running 평균도 channel마다 하나씩 `(3,)`이다. ResNet 같은 convolutional neural network(CNN, 합성곱 신경망)에서 이 layer를 쓰는 모습은 [5.2장](../part05-architectures/05-02-vgg-resnet.md#51-basic-block과-bn의-자리)에서 본다.
 
 ### 4.5 parameter와 buffer
 
@@ -436,7 +436,7 @@ PyTorch의 `nn.LayerNorm`은 `normalized_shape`로 준 마지막 몇 개 축에�
 
 그림: 주황 칸이 평균과 variance 하나를 함께 구하는 값의 묶음이다. ①은 feature마다 batch의 $B$개 값, ②는 channel마다 모든 예제의 모든 위치($B \cdot H \cdot W$개 값), ③은 예제 하나의 위치 하나에서 $D$개 값이다.
 
-Transformer에서 LayerNorm을 어디에 두는지(pre-norm과 post-norm)는 5.6장, 평균을 빼지 않고 크기만 맞추는 RMSNorm은 7.5장에서 본다. LayerNorm이 모든 구조에서 BatchNorm만큼 잘 되는 것은 아니다. Ba 등의 convolutional network 예비 실험에서 layer normalization은 normalization이 없는 기준보다 빨랐지만 batch normalization이 더 나았다 [@Ba2016]. 저자들은 convolution 층에서 이미지 가장자리 근처의 hidden unit이 드물게 켜져 같은 층의 다른 unit과 통계가 크게 다르므로, 층의 unit이 비슷하게 기여한다는 가정이 맞지 않는다고 설명한다 [@Ba2016].
+Transformer에서 LayerNorm을 어디에 두는지(pre-norm과 post-norm)는 [5.6장 §4](../part05-architectures/05-06-transformer.md#4-pre-norm과-post-norm), 평균을 빼지 않고 크기만 맞추는 RMSNorm은 7.5장에서 본다. LayerNorm이 모든 구조에서 BatchNorm만큼 잘 되는 것은 아니다. Ba 등의 convolutional network 예비 실험에서 layer normalization은 normalization이 없는 기준보다 빨랐지만 batch normalization이 더 나았다 [@Ba2016]. 저자들은 convolution 층에서 이미지 가장자리 근처의 hidden unit이 드물게 켜져 같은 층의 다른 unit과 통계가 크게 다르므로, 층의 unit이 비슷하게 기여한다는 가정이 맞지 않는다고 설명한다 [@Ba2016].
 
 ### 5.2 직접 구현과 group normalization
 
@@ -550,7 +550,7 @@ $\lambda$를 고르는 기준은 [3.5장 §5.3](../part03-ml-basics/03-05-overfi
 | LayerNorm | 예제 하나 안에서 마지막 축으로 normalize | `(B, T, D)`의 위치마다 $D$개 | $\gamma$·$\beta$ `(D,)` | 없음 | 같다 | 아니다 |
 | GroupNorm | channel group마다 normalize | group마다 $(C/G) \cdot H \cdot W$개 | $\gamma$·$\beta$ `(C,)` | 없음 | 같다 | 아니다 |
 
-앞의 세 줄이 regularization, 뒤의 네 줄이 normalization layer다. 이 책에서는 BatchNorm을 5.2장의 VGG·ResNet에서, LayerNorm과 dropout을 5.6장의 Transformer에서, 이미지 augmentation을 6.1장에서 다시 쓴다.
+앞의 세 줄이 regularization, 뒤의 네 줄이 normalization layer다. 이 책에서는 BatchNorm을 [5.2장](../part05-architectures/05-02-vgg-resnet.md)의 ResNet block과 실험에서, LayerNorm과 dropout을 [5.6장 §3](../part05-architectures/05-06-transformer.md#3-residual-connectionlayernormdropout)의 Transformer에서, 이미지 augmentation을 6.1장에서 다시 쓴다.
 
 ## 헷갈리기 쉬운 점
 

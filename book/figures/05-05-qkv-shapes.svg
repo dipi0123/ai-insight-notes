@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 560" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">scaled dot-product attention의 계산과 shape 흐름</title>
+  <desc id="d">위에서 아래로 계산 순서다. 입력 X (B, T, D)에 서로 다른 weight 셋을 곱해 query Q = X W_Q^T, key K = X W_K^T, value V = X W_V^T를 만든다. Q와 K는 (B, T, d_k), V는 (B, T, d_v)다. Q와 K로 score S = Q K^T / sqrt(d_k)를 계산하면 (B, T, T)이고, 행 i는 query i와 모든 key의 점수다. S의 행마다 softmax를 씌운 attention weight A도 (B, T, T)이고 행마다 합이 1이다. A와 V를 곱한 출력 A V는 (B, T, d_v)로, 위치마다 value의 가중 평균이다.</desc>
+  <rect width="360" height="560" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <text x="12" y="24" font-size="15" font-weight="600" fill="#1f2937">attention 한 번의 shape 흐름</text>
+
+  <!-- X -->
+  <rect x="110" y="44" width="140" height="54" rx="6" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="180" y="66" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">입력 X</text>
+  <text x="180" y="88" font-size="14" fill="#374151" text-anchor="middle">(B, T, D)</text>
+
+  <!-- X에서 Q·K·V로 -->
+  <line x1="150" y1="98" x2="66" y2="146" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="180" y1="98" x2="180" y2="146" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="210" y1="98" x2="294" y2="146" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Q·K·V -->
+  <rect x="8" y="150" width="110" height="58" rx="6" fill="#fed7aa" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="63" y="173" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">Q = X W<tspan baseline-shift="sub">Q</tspan>ᵀ</text>
+  <text x="63" y="196" font-size="14" fill="#374151" text-anchor="middle">(B, T, d<tspan baseline-shift="sub">k</tspan>)</text>
+  <rect x="125" y="150" width="110" height="58" rx="6" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="180" y="173" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">K = X W<tspan baseline-shift="sub">K</tspan>ᵀ</text>
+  <text x="180" y="196" font-size="14" fill="#374151" text-anchor="middle">(B, T, d<tspan baseline-shift="sub">k</tspan>)</text>
+  <rect x="242" y="150" width="110" height="58" rx="6" fill="#bbf7d0" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="297" y="173" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">V = X W<tspan baseline-shift="sub">V</tspan>ᵀ</text>
+  <text x="297" y="196" font-size="14" fill="#374151" text-anchor="middle">(B, T, d<tspan baseline-shift="sub">v</tspan>)</text>
+
+  <!-- Q·K에서 score로 -->
+  <line x1="63" y1="208" x2="92" y2="256" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="180" y1="208" x2="150" y2="256" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- score -->
+  <rect x="16" y="260" width="210" height="64" rx="6" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="121" y="284" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">score S = Q Kᵀ / √d<tspan baseline-shift="sub">k</tspan></text>
+  <text x="121" y="308" font-size="14" fill="#374151" text-anchor="middle">(B, T, T): query × key</text>
+
+  <line x1="121" y1="324" x2="121" y2="362" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- softmax -->
+  <rect x="16" y="366" width="210" height="64" rx="6" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="121" y="390" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">A = softmax(S), 행마다</text>
+  <text x="121" y="414" font-size="14" fill="#374151" text-anchor="middle">(B, T, T), 행 합 1</text>
+
+  <!-- A와 V에서 출력으로 -->
+  <line x1="121" y1="430" x2="160" y2="478" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="297" y1="208" x2="262" y2="478" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 출력 -->
+  <rect x="96" y="482" width="200" height="64" rx="6" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="196" y="506" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">출력 = A V</text>
+  <text x="196" y="530" font-size="14" fill="#374151" text-anchor="middle">(B, T, d<tspan baseline-shift="sub">v</tspan>)</text>
+</svg>

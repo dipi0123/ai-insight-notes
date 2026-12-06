@@ -31,7 +31,7 @@
 
 ResNet은 사진 한 장에 class 하나를 매기는 image classification(이미지 분류) 모델이다. 구조는 convolutional neural network(CNN, 합성곱 신경망)로, 주로 3×3 크기의 작은 창으로 계산하는 layer(층)를 쌓았다 [@He2016].
 
-ResNet 논문은 아주 깊은 neural network(신경망)도 학습하기 쉽게 하는 방법을 내놓았다 [@He2016]. layer 몇 개를 건너뛰는 지름길을 내고, 그 layer들의 입력을 출력에 그대로 더한다 [@He2016]. 이런 연결을 residual connection(잔차 연결)이라 하고, 원 논문은 shortcut connection이라 부른다 [@He2016]. 이 지름길은 parameter(파라미터)도 계산량도 늘리지 않는다 [@He2016]. 왜 깊은 모델의 학습을 돕는지는 5.2장에서 본다.
+ResNet 논문은 아주 깊은 neural network(신경망)도 학습하기 쉽게 하는 방법을 내놓았다 [@He2016]. layer 몇 개를 건너뛰는 지름길을 내고, 그 layer들의 입력을 출력에 그대로 더한다 [@He2016]. 이런 연결을 residual connection(잔차 연결)이라 하고, 원 논문은 shortcut connection이라 부른다 [@He2016]. 이 지름길은 parameter(파라미터)도 계산량도 늘리지 않는다 [@He2016]. 왜 깊은 모델의 학습을 돕는지는 [5.2장 §4](../part05-architectures/05-02-vgg-resnet.md#4-residual-connection)에서 본다.
 
 학습 데이터는 ImageNet이다. ImageNet은 단어 사전 WordNet의 분류 체계에 따라 이미지를 정리한 dataset(데이터셋)으로, 이미지 약 1,420만 장을 담는다(2014년 8월 기준) [@Russakovsky2015]. ResNet이 쓴 것은 그 가운데 image classification 대회 ILSVRC에 쓰는 1000개 class의 부분집합이다 [@He2016; @Russakovsky2015]. 이 부분집합에서는 사진마다 사람이 class를 하나 붙였다 [@Russakovsky2015]. ResNet은 학습 이미지 128만 장으로 배웠다 [@He2016]. 사람이 붙인 label(라벨)과 비교하며 배웠으니 학습 신호는 supervised learning(지도 학습)이다.
 
@@ -47,13 +47,13 @@ YOLO v1에서는 neural network 하나가 이미지 전체를 한 번 계산해 
 
 SAM은 이미지와 prompt(프롬프트)를 함께 받아 mask(마스크)를 내는 segmentation(분할) 모델이다 [@Kirillov2023]. SAM 논문이 말하는 prompt는 글만이 아니다. 전경과 배경을 찍은 점, 대략의 box나 mask, 자유 글처럼 어느 물체를 찾을지 알려 주는 정보는 모두 prompt다 [@Kirillov2023].
 
-SAM은 세 부품으로 이루어진다 [@Kirillov2023]. 모델 안에서 입력을 읽어 숫자 배열로 바꾸는 부분을 encoder(인코더), 그 숫자 배열에서 출력을 만드는 부분을 decoder(디코더)라고 한다. SAM에서는 image encoder가 이미지를, prompt encoder가 prompt를 각각 숫자 배열로 바꾸면, 가벼운 mask decoder가 둘을 합쳐 mask를 낸다 [@Kirillov2023]. 모델 안에서 입력을 나타내는 숫자 배열을 [1.1장](01-01-ai-ml-dl.md#32-deep-learning은-feature를-layer마다-쌓아-배운다)에서 representation(표현)이라 했다. embedding(임베딩)은 넓게는 모델 안 어느 layer에서든 꺼낸, 입력을 나타내는 숫자 배열을 가리켜 representation과 거의 같은 뜻으로 쓰인다 [@Google2026]. 흔히는 embedding layer라는 layer가 나무 종류 같은 범주마다 하나씩 학습해 두는 숫자 배열을 가리킨다 [@Google2026]. 비슷한 것은 embedding도 비슷하게 배우므로, 두 embedding을 비교해 얼마나 비슷한지 잴 수 있다 [@Google2026]. SAM과 CLIP도 encoder가 내놓는 숫자 배열을 embedding이라 부른다 [@Kirillov2023; @Radford2021]. embedding은 5.4장에서 자세히 본다. image encoder는 미리 학습해 둔 ViT([1.2장 §2.2](01-02-naming-axes.md#22-구조-모델-안의-계산이-어떻게-짜여-있나))를 고해상도 입력에 맞게 조금 고쳐 쓴다 [@Kirillov2023].
+SAM은 세 부품으로 이루어진다 [@Kirillov2023]. 모델 안에서 입력을 읽어 숫자 배열로 바꾸는 부분을 encoder(인코더), 그 숫자 배열에서 출력을 만드는 부분을 decoder(디코더)라고 한다. SAM에서는 image encoder가 이미지를, prompt encoder가 prompt를 각각 숫자 배열로 바꾸면, 가벼운 mask decoder가 둘을 합쳐 mask를 낸다 [@Kirillov2023]. 모델 안에서 입력을 나타내는 숫자 배열을 [1.1장](01-01-ai-ml-dl.md#32-deep-learning은-feature를-layer마다-쌓아-배운다)에서 representation(표현)이라 했다. embedding(임베딩)은 넓게는 모델 안 어느 layer에서든 꺼낸, 입력을 나타내는 숫자 배열을 가리켜 representation과 거의 같은 뜻으로 쓰인다 [@Google2026]. 흔히는 embedding layer라는 layer가 나무 종류 같은 범주마다 하나씩 학습해 두는 숫자 배열을 가리킨다 [@Google2026]. 비슷한 것은 embedding도 비슷하게 배우므로, 두 embedding을 비교해 얼마나 비슷한지 잴 수 있다 [@Google2026]. SAM과 CLIP도 encoder가 내놓는 숫자 배열을 embedding이라 부른다 [@Kirillov2023; @Radford2021]. embedding은 [5.4장](../part05-architectures/05-04-embeddings-tokens.md)에서 자세히 본다. image encoder는 미리 학습해 둔 ViT([1.2장 §2.2](01-02-naming-axes.md#22-구조-모델-안의-계산이-어떻게-짜여-있나))를 고해상도 입력에 맞게 조금 고쳐 쓴다 [@Kirillov2023].
 
 연구진은 모델을 labeling(라벨링) 작업 안에 넣어 dataset과 모델을 함께 키웠고, 이것을 data engine이라 불렀다 [@Kirillov2023]. 그렇게 모은 SA-1B dataset은 이미지 1,100만 장과 mask 11억 개이고, 그 mask의 99.1%는 모델이 자동으로 만들었다 [@Kirillov2023]. [1.4장 §2.4](01-04-training-methods-map.md#24-신호를-만드는-쪽-누가-가르치나)의 표로 말하면 정답을 만드는 쪽에 모델이 들어간 예다. SAM 논문은 segmentation을 위한 foundation model(파운데이션 모델)을 목표로 삼았다 [@Kirillov2023]. mask를 내는 방식은 6.7장에서 본다.
 
 ## 3. 글을 다루는 모델: BERT·GPT
 
-처음 나온 Transformer는 encoder와 decoder를 모두 둔 encoder-decoder(인코더-디코더) 구조였다 [@Vaswani2017]. 그 decoder는 출력을 한 번에 하나씩 만들고, 매 단계 앞서 만든 출력을 입력으로 더 받는다 [@Vaswani2017]. [1.2장 §2.4](01-02-naming-axes.md#24-방식-출력을-어떤-방법으로-만들어-내나)의 autoregressive model(자기회귀 모델) 방식이다. BERT는 encoder를, GPT는 앞에 놓인 글(주어진 글과 앞서 만든 출력)만 읽는 decoder를 여러 층 쌓아 만들었다 [@Devlin2019; @Radford2018]. 세 구조는 5.7장에서 비교한다.
+처음 나온 Transformer는 encoder와 decoder를 모두 둔 encoder-decoder(인코더-디코더) 구조였다 [@Vaswani2017]. 그 decoder는 출력을 한 번에 하나씩 만들고, 매 단계 앞서 만든 출력을 입력으로 더 받는다 [@Vaswani2017]. [1.2장 §2.4](01-02-naming-axes.md#24-방식-출력을-어떤-방법으로-만들어-내나)의 autoregressive model(자기회귀 모델) 방식이다. BERT는 encoder를, GPT는 앞에 놓인 글(주어진 글과 앞서 만든 출력)만 읽는 decoder를 여러 층 쌓아 만들었다 [@Devlin2019; @Radford2018]. 세 구조는 [5.7장](../part05-architectures/05-07-encoder-decoder.md#5-구조와-쓰임-비교)에서 비교한다.
 
 ### 3.1 BERT: encoder로 앞뒤 문맥을 함께 읽는다
 

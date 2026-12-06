@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 580" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">encoder-only, decoder-only, encoder-decoder의 block 연결</title>
+  <desc id="d">세 구조 모두 Transformer block을 L개 쌓는다. ① encoder-only(BERT형): mask 없는 self-attention과 FFN으로 된 block을 쌓는다. 입력은 token 열이고, 출력은 위치마다 앞뒤를 모두 본 vector다. ② decoder-only(GPT형): causal mask를 건 self-attention과 FFN으로 된 block을 쌓는다. 출력은 위치마다 다음 token의 logit이다. ③ encoder-decoder(T5형): 왼쪽 encoder는 mask 없는 self-attention과 FFN으로 된 block L개로 입력 전체를 읽는다. 오른쪽 decoder의 block은 causal mask를 건 self-attention, cross-attention, FFN 세 sublayer로 되어 있고, encoder의 마지막 출력이 cross-attention의 key와 value(K·V)로 들어간다. decoder의 입력은 앞서 만든 token이고 출력은 다음 token의 logit이다.</desc>
+  <rect width="360" height="580" fill="#ffffff"/>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+  <text x="12" y="24" font-size="15" font-weight="600" fill="#1f2937">세 구조의 block 연결</text>
+
+  <text x="12" y="52" font-size="14" font-weight="600" fill="#1f2937">① encoder-only (BERT형)</text>
+  <rect x="16" y="62" width="176" height="102" rx="8" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <rect x="26" y="72" width="156" height="44" rx="6" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="104" y="90" font-size="14" fill="#1f2937" text-anchor="middle">self-attention</text>
+  <text x="104" y="108" font-size="14" fill="#1f2937" text-anchor="middle">mask 없음</text>
+  <rect x="26" y="124" width="156" height="30" rx="6" fill="#bbf7d0" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="104" y="144" font-size="14" fill="#1f2937" text-anchor="middle">FFN</text>
+  <text x="198" y="118" font-size="14" fill="#1f2937">× L</text>
+  <text x="228" y="92" font-size="14" fill="#374151">입력: token 열</text>
+  <text x="228" y="116" font-size="14" fill="#374151">출력: 위치마다</text>
+  <text x="228" y="136" font-size="14" fill="#374151">앞뒤를 본 vector</text>
+
+  <text x="12" y="190" font-size="14" font-weight="600" fill="#1f2937">② decoder-only (GPT형)</text>
+  <rect x="16" y="200" width="176" height="102" rx="8" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <rect x="26" y="210" width="156" height="44" rx="6" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="104" y="228" font-size="14" fill="#1f2937" text-anchor="middle">self-attention</text>
+  <text x="104" y="246" font-size="14" fill="#1f2937" text-anchor="middle">causal mask</text>
+  <rect x="26" y="262" width="156" height="30" rx="6" fill="#bbf7d0" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="104" y="282" font-size="14" fill="#1f2937" text-anchor="middle">FFN</text>
+  <text x="198" y="256" font-size="14" fill="#1f2937">× L</text>
+  <text x="228" y="230" font-size="14" fill="#374151">입력: token 열</text>
+  <text x="228" y="254" font-size="14" fill="#374151">출력: 위치마다</text>
+  <text x="228" y="274" font-size="14" fill="#374151">다음 token logit</text>
+
+  <text x="12" y="328" font-size="14" font-weight="600" fill="#1f2937">③ encoder-decoder (T5형)</text>
+  <text x="88" y="352" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">encoder</text>
+  <rect x="10" y="360" width="156" height="102" rx="8" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <rect x="18" y="370" width="140" height="44" rx="6" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="88" y="388" font-size="14" fill="#1f2937" text-anchor="middle">self-attention</text>
+  <text x="88" y="406" font-size="14" fill="#1f2937" text-anchor="middle">mask 없음</text>
+  <rect x="18" y="422" width="140" height="30" rx="6" fill="#bbf7d0" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="88" y="442" font-size="14" fill="#1f2937" text-anchor="middle">FFN</text>
+  <text x="88" y="482" font-size="14" fill="#1f2937" text-anchor="middle">× L</text>
+  <text x="88" y="506" font-size="14" fill="#374151" text-anchor="middle">입력: 원문 전체</text>
+
+  <text x="270" y="352" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">decoder</text>
+  <rect x="190" y="360" width="160" height="144" rx="8" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <rect x="200" y="370" width="140" height="44" rx="6" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="270" y="388" font-size="14" fill="#1f2937" text-anchor="middle">self-attention</text>
+  <text x="270" y="406" font-size="14" fill="#1f2937" text-anchor="middle">causal mask</text>
+  <rect x="200" y="422" width="140" height="30" rx="6" fill="#fde68a" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="270" y="442" font-size="14" fill="#1f2937" text-anchor="middle">cross-attention</text>
+  <rect x="200" y="464" width="140" height="30" rx="6" fill="#bbf7d0" stroke="#1f2937" stroke-width="1.3"/>
+  <text x="270" y="484" font-size="14" fill="#1f2937" text-anchor="middle">FFN</text>
+  <text x="270" y="524" font-size="14" fill="#1f2937" text-anchor="middle">× L</text>
+  <text x="270" y="548" font-size="14" fill="#374151" text-anchor="middle">입력: 앞서 만든 token</text>
+  <text x="270" y="568" font-size="14" fill="#374151" text-anchor="middle">출력: 다음 token logit</text>
+
+  <line x1="166" y1="437" x2="199" y2="437" stroke="#6b7280" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="182" y="428" font-size="14" fill="#1f2937" text-anchor="middle">K·V</text>
+</svg>

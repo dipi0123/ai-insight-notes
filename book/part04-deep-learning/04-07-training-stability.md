@@ -82,7 +82,7 @@ $$\delta^{(1)} = \delta^{(L)}\prod_{\ell=2}^{L} w^{(\ell)}\,\phi'\big(z^{(\ell-1
 
 $\delta^{(\ell)}$은 layer $\ell$의 pre-activation $z^{(\ell)}$에 대한 loss의 derivative, $w^{(\ell)}$은 layer $\ell$의 weight 하나다. 곱하는 항이 $L - 1$개이므로, 한 항의 크기가 1에서 조금만 벗어나도 depth가 깊으면 곱이 지수적으로 작아지거나 커진다. sigmoid의 $\phi'$은 가장 커도 $1/4$이라, hidden layer 20개를 지나는 곱은 weight가 모두 1이면 아무리 커도 $(1/4)^{20} \approx 9.1 \times 10^{-13}$이다.
 
-Goodfellow 등은 이 현상을 vanishing and exploding gradient problem이라 부른다 [@Goodfellow2016]. vanishing gradient는 입력 쪽으로 갈수록 gradient가 사라져, loss를 줄이려면 parameter를 어느 쪽으로 움직여야 할지 알기 어렵게 한다 [@Goodfellow2016]. exploding gradient는 gradient가 커져 학습을 불안정하게 만들 수 있다 [@Goodfellow2016]. Pascanu 등은 recurrent neural network(RNN, 순환 신경망)에서 exploding gradients problem을 학습 중 gradient norm이 크게 늘어나는 현상으로, vanishing gradients problem을 먼 시간의 성분이 지수적으로 빠르게 norm 0으로 가는 현상으로 정의했다 [@Pascanu2013]. RNN에서 생기는 이 문제는 5.3장에서 본다.
+Goodfellow 등은 이 현상을 vanishing and exploding gradient problem이라 부른다 [@Goodfellow2016]. vanishing gradient는 입력 쪽으로 갈수록 gradient가 사라져, loss를 줄이려면 parameter를 어느 쪽으로 움직여야 할지 알기 어렵게 한다 [@Goodfellow2016]. exploding gradient는 gradient가 커져 학습을 불안정하게 만들 수 있다 [@Goodfellow2016]. Pascanu 등은 recurrent neural network(RNN, 순환 신경망)에서 exploding gradients problem을 학습 중 gradient norm이 크게 늘어나는 현상으로, vanishing gradients problem을 먼 시간의 성분이 지수적으로 빠르게 norm 0으로 가는 현상으로 정의했다 [@Pascanu2013]. RNN에서 생기는 이 문제는 [5.3장](../part05-architectures/05-03-rnn.md#4-시간을-거꾸로-bptt와-vanishing-gradient)에서 본다.
 
 feedforward network는 같은 matrix(행렬)를 거듭 곱하는 RNN과 다르다. Goodfellow 등은 layer마다 다른 weight matrix를 쓰는 feedforward network는 아주 깊어도 이 문제를 대체로 피할 수 있다고 쓴다 [@Goodfellow2016]. 같은 책은 그 근거로, layer마다의 gain(초기 weight에 곱하는 배율)을 알맞게 두기만 해도 1,000층 network를 학습시킬 수 있었다는 Sussillo(2014)의 결과를 전한다 [@Goodfellow2016]. 반대로 He 등은 신호가 layer마다 $\beta$배 되면 $L$개 layer 뒤에는 $\beta^L$배가 되어, $L$이 클 때 $\beta > 1$이면 발산하고 $\beta < 1$이면 줄어들어 학습이 멈춘다고 분석한다 [@He2015]. 두 서술은 모순이 아니다. layer마다의 배율을 1 근처로 맞추면 깊어도 되고, 맞추지 못하면 깊을수록 나빠진다. 그 배율을 정하는 것이 초기값의 크기이고(§4), 다음 실험이 그것을 잰다.
 
@@ -345,7 +345,7 @@ He ['0.826', '0.571', '0.58', '0.229']
 
 > **표준과 관례** 이름이 문서마다 다르다. Glorot·Bengio의 normalized initialization을 He 등은 Caffe의 이름을 따라 「Xavier」 초기화라 적고 [@He2015], PyTorch는 `xavier_uniform_`이 쓰는 방법을 Glorot initialization이라고도 부른다 [@PyTorch2026h]. He 등의 방법은 PyTorch에서 `kaiming_*`이고 He initialization이라고도 부른다 [@PyTorch2026h]. Glorot·Bengio는 uniform distribution을 썼고 forward와 backward 조건을 평균했지만, He 등은 그 결론을 Gaussian distribution이나 한쪽 조건에만 쓰는 것은 간단하다고 적는다 [@He2015]. PyTorch `nn.Linear`의 기본값은 둘 다 아니고 $U(\pm 1/\sqrt{n_{\text{in}}})$이다 [@PyTorch2026].
 
-깊은 망을 학습시키는 다른 길도 있다. layer 안에서 activation을 normalize하는 normalization(정규화) layer는 [4.6장 §4](04-06-regularization-normalization.md#4-batch-normalization)와 [§5](04-06-regularization-normalization.md#5-layer-normalization)에서 보았다. layer 몇 개를 건너뛰어 입력을 출력에 더하는 residual connection(잔차 연결)은 5.2장에서 본다. 이미 학습된 weight에서 시작하는 경우는 「헷갈리기 쉬운 점」에서 짚는다.
+깊은 망을 학습시키는 다른 길도 있다. layer 안에서 activation을 normalize하는 normalization(정규화) layer는 [4.6장 §4](04-06-regularization-normalization.md#4-batch-normalization)와 [§5](04-06-regularization-normalization.md#5-layer-normalization)에서 보았다. layer 몇 개를 건너뛰어 입력을 출력에 더하는 residual connection(잔차 연결)은 [5.2장](../part05-architectures/05-02-vgg-resnet.md#4-residual-connection)에서 본다. 이미 학습된 weight에서 시작하는 경우는 「헷갈리기 쉬운 점」에서 짚는다.
 
 ## 5. gradient clipping
 

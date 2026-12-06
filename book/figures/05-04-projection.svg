@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">SmolLM2 input embedding의 2차원 투영</title>
+  <desc id="d">SmolLM2-135M input embedding에서 단어 16개의 행을 길이 1로 맞추고 평균을 뺀 뒤 SVD의 앞 두 성분으로 투영했다. 두 성분이 담은 것은 평균을 뺀 16개 vector의 제곱합 가운데 0.525이다. 요일(Monday, Tuesday, Friday, Sunday) 수(two, three, seven, eight) 도시(Paris, London, Berlin, Tokyo) 왕족(king, queen, prince, princess)의 네 범주 가운데 요일과 수는 범주마다 따로 모인다. 수 범주는 오른쪽에, 요일은 위에 놓이고, 도시와 왕족은 아래 왼쪽에 서로 붙어 있다.</desc>
+  <rect width="360" height="420" fill="#ffffff"/>
+  <text x="12.0" y="22.0" font-size="15" font-weight="600" fill="#1f2937" text-anchor="start">단어 16개의 embedding을 2차원으로</text>
+  <text x="12.0" y="44.0" font-size="14" font-weight="400" fill="#374151" text-anchor="start">SVD 앞 두 성분(제곱합의 52%)</text>
+  <circle cx="18.0" cy="66.0" r="5" fill="#2563eb" fill-opacity="0.85"/>
+  <text x="28.0" y="71.0" font-size="14" font-weight="400" fill="#374151" text-anchor="start">요일</text>
+  <rect x="79.0" y="61.0" width="10" height="10" fill="#ea580c" fill-opacity="0.85"/>
+  <text x="94.0" y="71.0" font-size="14" font-weight="400" fill="#374151" text-anchor="start">수</text>
+  <polygon points="136.0,60.0 130.0,71.0 142.0,71.0" fill="#16a34a" fill-opacity="0.85"/>
+  <text x="146.0" y="71.0" font-size="14" font-weight="400" fill="#374151" text-anchor="start">도시</text>
+  <polygon points="202.0,60.0 208.0,66.0 202.0,72.0 196.0,66.0" fill="#9333ea" fill-opacity="0.85"/>
+  <text x="212.0" y="71.0" font-size="14" font-weight="400" fill="#374151" text-anchor="start">왕족</text>
+  <rect x="40" y="96" width="300" height="290" fill="none" stroke="#d1d5db"/>
+  <line x1="138.0" y1="96" x2="138.0" y2="386" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+  <line x1="40" y1="253.3" x2="340" y2="253.3" stroke="#e5e7eb" stroke-dasharray="3 3"/>
+  <circle cx="87.5" cy="122.9" r="5" fill="#2563eb" fill-opacity="0.85"/>
+  <circle cx="84.8" cy="129.6" r="5" fill="#2563eb" fill-opacity="0.85"/>
+  <circle cx="89.6" cy="125.1" r="5" fill="#2563eb" fill-opacity="0.85"/>
+  <circle cx="85.3" cy="137.1" r="5" fill="#2563eb" fill-opacity="0.85"/>
+  <rect x="308.3" y="269.3" width="10" height="10" fill="#ea580c" fill-opacity="0.85"/>
+  <rect x="312.6" y="253.0" width="10" height="10" fill="#ea580c" fill-opacity="0.85"/>
+  <rect x="258.1" y="222.7" width="10" height="10" fill="#ea580c" fill-opacity="0.85"/>
+  <rect x="256.4" y="228.3" width="10" height="10" fill="#ea580c" fill-opacity="0.85"/>
+  <polygon points="89.7,305.3 83.7,316.3 95.7,316.3" fill="#16a34a" fill-opacity="0.85"/>
+  <polygon points="99.9,299.4 93.9,310.4 105.9,310.4" fill="#16a34a" fill-opacity="0.85"/>
+  <polygon points="86.5,297.9 80.5,308.9 92.5,308.9" fill="#16a34a" fill-opacity="0.85"/>
+  <polygon points="78.2,286.3 72.2,297.3 84.2,297.3" fill="#16a34a" fill-opacity="0.85"/>
+  <polygon points="119.6,353.1 125.6,359.1 119.6,365.1 113.6,359.1" fill="#9333ea" fill-opacity="0.85"/>
+  <polygon points="88.9,330.6 94.9,336.6 88.9,342.6 82.9,336.6" fill="#9333ea" fill-opacity="0.85"/>
+  <polygon points="79.7,317.0 85.7,323.0 79.7,329.0 73.7,323.0" fill="#9333ea" fill-opacity="0.85"/>
+  <polygon points="62.4,306.9 68.4,312.9 62.4,318.9 56.4,312.9" fill="#9333ea" fill-opacity="0.85"/>
+  <text x="86.8" y="90.9" font-size="14" font-weight="400" fill="#2563eb" text-anchor="middle">Monday · Tuesday</text>
+  <text x="86.8" y="108.9" font-size="14" font-weight="400" fill="#2563eb" text-anchor="middle">Friday · Sunday</text>
+  <text x="262.3" y="215.7" font-size="14" font-weight="400" fill="#ea580c" text-anchor="middle">seven · eight</text>
+  <text x="303.3" y="271.2" font-size="14" font-weight="400" fill="#ea580c" text-anchor="end">two · three</text>
+  <text x="111.9" y="307.2" font-size="14" font-weight="400" fill="#16a34a" text-anchor="start">Paris · London · Berlin · Tokyo</text>
+  <text x="131.6" y="336.9" font-size="14" font-weight="400" fill="#9333ea" text-anchor="start">king · queen · prince · princess</text>
+  <text x="40.0" y="410.0" font-size="14" font-weight="400" fill="#6b7280" text-anchor="start">축 값 자체에는 뜻을 붙이지 않는다</text>
+</svg>

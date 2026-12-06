@@ -93,7 +93,7 @@ TP·FP·FN은 §1.2의 세 칸이다. 두 비율의 분자는 같은 TP이고 �
 
 흠집 검사에서 precision은 $40/60 \approx 0.667$, recall은 $40/50 = 0.8$이다. 모델이 흠집이라고 한 60장 가운데 3분의 1은 멀쩡한 제품이었고, 실제 흠집 50장 가운데 5분의 1은 놓쳤다. accuracy 0.97에서는 보이지 않던 두 실수가 각각 숫자로 드러난다.
 
-직관적으로 precision은 negative인 예제를 positive로 표시하지 않는 능력이고, recall은 positive 예제를 모두 찾아내는 능력이다 [@ScikitLearn2026b]. precision·recall·accuracy는 일상어와 같은 낱말이지만, machine learning(머신러닝)에서는 일상어 뜻과 다르거나 더 좁은 수학적 정의를 갖는다 [@Google2026d].
+직관적으로 precision은 negative인 예제를 positive로 표시하지 않는 능력이고, recall은 positive 예제를 모두 찾아내는 능력이다 [@ScikitLearn2026b]. precision·recall·accuracy는 일상어와 같은 단어이지만, machine learning(머신러닝)에서는 일상어 뜻과 다르거나 더 좁은 수학적 정의를 갖는다 [@Google2026d].
 
 ### 2.2 어느 실수가 비싼가
 

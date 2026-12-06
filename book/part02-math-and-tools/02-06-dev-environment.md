@@ -339,10 +339,10 @@ flowchart TD
 | 라이브러리 | 대신해 주는 것 | 가리는 것 | 직접 보는 곳 |
 |---|---|---|---|
 | huggingface_hub | 파일 목록, 내려받기, revision별 캐시 | 캐시의 위치와 모양 | §4 |
-| transformers | 설정에서 구조 만들기, weight 채우기, tokenizer 불러오기 | tokenizer 규칙, 구조의 세부, dtype 같은 기본 설정값 | 5.8장, 7.1장 |
+| transformers | 설정에서 구조 만들기, weight 채우기, tokenizer 불러오기 | tokenizer 규칙, 구조의 세부, dtype 같은 기본 설정값 | [5.7장 §3.2](../part05-architectures/05-07-encoder-decoder.md#32-실물-decoder-only-smollm2), [5.8장](../part05-architectures/05-08-build-transformer.md), 7.1장 |
 | datasets | dataset 내려받기, Arrow 캐시, split 나누기 | 원본 파일 형식, 저장소에서 받는 파일의 범위 | 6.1장, [4.11장 §1.2](../part04-deep-learning/04-11-build-training-loop.md#12-받아서-tensor로-바꾸기) |
 
-`from_pretrained` 한 줄 뒤에는 이 장에서 따로 열어 본 일들이 모두 들어 있다. 남이 만든 모델을 빨리 써 볼 때는 이 편리함이 크다. 하지만 모델 안에서 무슨 계산이 일어나는지 배우려면 가려진 부분을 직접 짜 봐야 한다. 그래서 이 책은 5.8장에서 Transformer를 고수준 라이브러리 없이 짜고, 8.6장과 14.3장에서 작은 language model을 직접 학습한다. Hub와 라이브러리는 그 결과를 공개 모델과 비교하거나, 공개 weight에서 출발해 fine-tuning(파인튜닝)할 때 쓴다.
+`from_pretrained` 한 줄 뒤에는 이 장에서 따로 열어 본 일들이 모두 들어 있다. 남이 만든 모델을 빨리 써 볼 때는 이 편리함이 크다. 하지만 모델 안에서 무슨 계산이 일어나는지 배우려면 가려진 부분을 직접 짜 봐야 한다. 그래서 이 책은 [5.8장](../part05-architectures/05-08-build-transformer.md)에서 Transformer를 고수준 라이브러리 없이 짜고, 8.6장과 14.3장에서 작은 language model을 직접 학습한다. Hub와 라이브러리는 그 결과를 공개 모델과 비교하거나, 공개 weight에서 출발해 fine-tuning(파인튜닝)할 때 쓴다.
 
 ## 헷갈리기 쉬운 점
 
@@ -352,7 +352,7 @@ flowchart TD
 | GPU driver, CUDA, PyTorch 빌드 | 셋은 서로 맞아야 하는 다른 층이다. PyTorch를 설치할 때는 설치 안내에서 그 기계에 맞는 CUDA 버전의 빌드를 고른다. driver가 깔려 있어도 PyTorch가 CPU 전용 빌드면 GPU를 쓰지 못한다. `torch.cuda.is_available()`이 False면 아래 층부터 본다 |
 | Stopped와 Deallocated | Azure에서 Stopped(Allocated)는 꺼져 있어도 instance 요금이 나간다. Deallocated여야 instance 요금이 멈춘다. 디스크 요금은 둘 다 나간다 |
 | Hugging Face Hub와 transformers | Hub는 모델과 dataset을 Git 저장소로 두는 곳이다. transformers는 Hub의 파일로 모델을 만드는 Python 라이브러리다 |
-| transformers와 Transformer | transformers는 라이브러리 이름이다. Transformer는 구조 이름이고 5.6장에서 본다. 대소문자 하나로 갈린다 |
+| transformers와 Transformer | transformers는 라이브러리 이름이다. Transformer는 구조 이름이고 [5.6장 §1](../part05-architectures/05-06-transformer.md#1-block-한-장의-그림)에서 본다. 대소문자 하나로 갈린다 |
 | architecture와 checkpoint | architecture는 `config.json`으로 만드는 뼈대이고, checkpoint는 거기에 채우는 weight다. 같은 architecture에 checkpoint가 여럿일 수 있다 |
 | model card와 모델 | model card는 저장소의 `README.md`이고 모델을 설명한다. 모델은 `config.json`과 weight 파일이다 |
 | branch 이름과 commit hash | `main` 같은 branch는 가리키는 commit이 바뀐다. 전체 길이의 commit hash는 한 버전만 가리킨다 |

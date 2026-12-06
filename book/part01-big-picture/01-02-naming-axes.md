@@ -51,9 +51,9 @@ language model은 분야 이름이면서 과제 이름이기도 하다. token(�
 
 | 이름 | 구성 | 자세히 |
 |---|---|---|
-| convolutional neural network(CNN, 합성곱 신경망) | 작은 창을 이미지 위로 옮겨 가며 같은 계산을 반복하는 layer를 쌓는다. 이미지에 오래 써 온 구조다 | 5.1, 5.2 |
-| recurrent neural network(RNN, 순환 신경망) | 순서가 있는 데이터를 한 칸씩 읽으며, 앞에서 읽은 내용을 다음 칸으로 넘긴다 | 5.3 |
-| Transformer | attention으로 입력의 각 위치가 다른 위치를 참고하게 한다. 글을 만드는 데 쓰는 버전에서는 앞쪽 위치만 참고한다 [@Devlin2019]. NLP에서 사실상 표준 구조가 되었다 [@Dosovitskiy2021] | 5.5, 5.6 |
+| convolutional neural network(CNN, 합성곱 신경망) | 작은 창을 이미지 위로 옮겨 가며 같은 계산을 반복하는 layer를 쌓는다. 이미지에 오래 써 온 구조다 | [5.1](../part05-architectures/05-01-cnn.md), [5.2](../part05-architectures/05-02-vgg-resnet.md) |
+| recurrent neural network(RNN, 순환 신경망) | 순서가 있는 데이터를 한 칸씩 읽으며, 앞에서 읽은 내용을 다음 칸으로 넘긴다 | [5.3](../part05-architectures/05-03-rnn.md) |
+| Transformer | attention으로 입력의 각 위치가 다른 위치를 참고하게 한다. 글을 만드는 데 쓰는 버전에서는 앞쪽 위치만 참고한다 [@Devlin2019]. NLP에서 사실상 표준 구조가 되었다 [@Dosovitskiy2021] | [5.5](../part05-architectures/05-05-attention.md), [5.6](../part05-architectures/05-06-transformer.md) |
 | Vision Transformer(ViT) | 이미지를 작은 patch(패치)로 잘라 단어처럼 늘어놓고 Transformer에 넣는다. 큰 데이터로 먼저 학습하면 CNN 없이 Transformer만으로도 image classification을 잘할 수 있음을 보였다 [@Dosovitskiy2021] | 6.3 |
 
 ViT라는 이름에는 축이 둘 들어 있다. 「Vision」은 분야이고 「Transformer」는 구조다. 다만 ViT 전체는 하나의 구조 이름으로 쓰인다.

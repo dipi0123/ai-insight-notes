@@ -213,7 +213,7 @@ $$(\hat{f} - y)^2 = (\hat{f} - h)^2 - 2(\hat{f} - h)\epsilon + \epsilon^2$$
 
 새 정답의 noise $\epsilon$은 training set과 independent이고 평균이 0이라 가운데 항의 expectation이 0이 되고, $\epsilon^2$의 expectation이 $\sigma^2$로 남는다. 다음으로 $\hat{f} - h = (\hat{f} - \bar{f}) + (\bar{f} - h)$로 나눠 제곱하면, cross term(교차항) $2(\bar{f} - h)\,\mathbb{E}_{\mathcal{D}}[\hat{f} - \bar{f}]$는 $\bar{f}$가 $\hat{f}$의 평균이므로 0이다. 남은 $\mathbb{E}_{\mathcal{D}}[(\hat{f} - \bar{f})^2]$가 variance, $(\bar{f} - h)^2$이 bias²다. Bishop도 squared loss의 expectation을 두 항으로 쓴 식에서 출발해 이 분해를 유도한다 [@Bishop2006].
 
-세 항의 뜻은 다음과 같다. squared bias는 모든 dataset에 대한 평균 예측이 참 함수에서 벗어난 정도다 [@Bishop2006]. variance는 dataset마다의 해가 그 평균 둘레에서 흔들리는 정도, 곧 예측이 어느 dataset을 받았는지에 얼마나 민감한지를 잰다 [@Bishop2006]. noise는 데이터에 원래 섞인 noise에서 오며, 모델이 무엇이든 expected loss를 그보다 낮출 수 없는 최솟값이다 [@Bishop2006].
+세 항의 뜻은 다음과 같다. squared bias는 모든 dataset에 대한 평균 예측이 참 함수에서 벗어난 정도다 [@Bishop2006]. variance는 dataset마다의 해가 그 평균 주변에서 흔들리는 정도, 곧 예측이 어느 dataset을 받았는지에 얼마나 민감한지를 잰다 [@Bishop2006]. noise는 데이터에 원래 섞인 noise에서 오며, 모델이 무엇이든 expected loss를 그보다 낮출 수 없는 최솟값이다 [@Bishop2006].
 
 ### 4.3 training set 200개로 재기
 
