@@ -121,7 +121,7 @@ Huber [-1.0, -1.0, -0.5, 0.5, 1.0, 1.0]
 
 > **표준과 관례** Huber loss와 Smooth L1 loss는 이름과 배율이 다르다. PyTorch 문서에 따르면 두 loss는 $\delta = 1$일 때 같고, 일반적으로는 $\delta$(Smooth L1에서는 $\beta$)배만큼 다르다 [@PyTorch2026e]. L1 구간의 derivative는 Smooth L1에서 언제나 1이고 Huber에서는 $\delta$다 [@PyTorch2026e]. 경계를 0으로 보내면 Smooth L1은 `L1Loss`가 되고 Huber는 상수 0이 된다 [@PyTorch2026e]. 무한대로 보내면 Smooth L1은 상수 0이 되고, 문서는 Huber가 `MSELoss`로 수렴한다고 적는다 [@PyTorch2026e]. 위 식대로라면 Huber는 모든 $r$에서 $\frac{1}{2}r^2$, 곧 `MSELoss`의 절반이 되고, PyTorch 2.11에서 $\delta = 10^6$으로 재어도 그 비가 0.5였다. 그래서 경계 hyperparameter(하이퍼파라미터)의 값이 같아도 1이 아니면, 어느 loss의 것인지에 따라 loss의 배율과 L1 구간의 derivative가 다르다.
 
-PyTorch 문서는 Smooth L1이 `MSELoss`보다 outlier에 덜 민감하고 어떤 경우에는 gradient가 폭주하는 것을 막는다고 적으며, Fast R-CNN 논문을 예로 든다 [@PyTorch2026e]. 물체의 위치를 맞추는 detection loss는 6.5장에서 본다.
+PyTorch 문서는 Smooth L1이 `MSELoss`보다 outlier에 덜 민감하고 어떤 경우에는 gradient가 폭주하는 것을 막는다고 적으며, Fast R-CNN 논문을 예로 든다 [@PyTorch2026e]. 물체의 위치를 맞추는 detection loss는 [6.5장](../part06-computer-vision/06-05-detection-classic.md#61-class-loss와-위치-loss)에서 본다.
 
 ### 2.3 실험: 정답의 5%가 outlier일 때
 
@@ -402,7 +402,7 @@ $J_i$는 목표 $i$의 loss, $\lambda_i \ge 0$은 그 비중을 정하는 수다
 - **penalty.** Goodfellow 등은 neural network를 학습하는 전체 cost function이 흔히 기본 cost function 하나에 regularization 항을 더한 것이라고 적는다 [@Goodfellow2016]. regularize한 objective는 $\tilde{J}(\boldsymbol{\theta}) = J(\boldsymbol{\theta}) + \alpha\Omega(\boldsymbol{\theta})$이고, $\alpha$는 penalty $\Omega$의 상대적 기여를 정하는 hyperparameter다 [@Goodfellow2016]. weight decay(가중치 감쇠)가 그 예다([3.5장 §5.2](../part03-ml-basics/03-05-overfitting-generalization.md#52-regularization과-weight-decay)).
 - **multi-task learning(다중 과제 학습).** task(과제)마다의 loss를 더하면 공유 layer는 모든 task의 gradient를 더한 방향으로 바뀌고 head는 자기 task의 gradient로만 바뀐다([3.10장 §3.2](../part03-ml-basics/03-10-other-learning-paradigms.md#32-loss와-gradient-어느-weight가-무엇으로-바뀌나)).
 - **distillation.** Hinton 등은 정답 label을 알면 높은 temperature(온도)에서 soft target과의 cross-entropy와, temperature 1에서 정답 label과의 cross-entropy를 weighted average(가중 평균)하는 것이 낫고, 둘째에 상당히 낮은 weight를 줄 때 대체로 결과가 가장 좋았다고 적는다 [@Hinton2015]. temperature $T$에서 soft target이 만드는 gradient의 크기는 $1/T^2$로 줄어들므로, 둘을 함께 쓸 때 $T^2$를 곱해야 temperature를 바꿔도 두 target의 상대 기여가 대략 유지된다 [@Hinton2015]. 9.6장에서 본다.
-- **그 밖.** 물체의 class와 위치를 함께 맞추는 detection model(검출 모델)은 6.5장, KL divergence(KL 발산) 항을 더하는 variational autoencoder(VAE, 변분 오토인코더)는 11.4장에서 본다([2.4장 §6](../part02-math-and-tools/02-04-information-theory.md#6-뒤에서-다시-만나는-곳)).
+- **그 밖.** 물체의 class와 위치를 함께 맞추는 detection model(검출 모델)은 [6.5장](../part06-computer-vision/06-05-detection-classic.md#6-loss), KL divergence(KL 발산) 항을 더하는 variational autoencoder(VAE, 변분 오토인코더)는 11.4장에서 본다([2.4장 §6](../part02-math-and-tools/02-04-information-theory.md#6-뒤에서-다시-만나는-곳)).
 
 Hinton 등의 $T^2$는 이 절의 요점을 보여 준다. loss를 더할 때 중요한 것은 loss 값의 크기가 아니라 각 loss가 공유 parameter에 만드는 gradient의 크기다. 단위가 다른 두 loss를 그대로 더하면 큰 쪽이 공유 weight의 gradient를 차지한다. 위치를 픽셀로 맞추는 MSE와 class를 맞추는 cross-entropy를 한 공유 layer 위에 둔다.
 
@@ -511,7 +511,7 @@ precision과 평균 예측 확률은 다섯 seed의 범위, 나머지는 평균 
 
 함께 잰 값이 둘 더 있다. weight 없는 모델을 threshold $1/(1 + w)$(0.020~0.022)로 자르면 precision 0.146~0.178, recall 0.879~0.906이었다. `pos_weight` 모델의 threshold 0.5(precision 0.124~0.193, recall 0.869~0.897)와 비슷하다. §6.2의 식대로, class weight는 이 실험에서 threshold를 옮긴 것과 비슷한 결정을 냈다. 그리고 확률이 달라졌다. weight 없는 모델의 평균 예측 확률 0.019~0.022는 실제 비율과 거의 같았지만, `pos_weight`와 oversampling 모델은 0.12~0.16으로 seed마다 실제 비율의 6~9배였다. 두 모델의 출력은 [2.3장 §9.2](../part02-math-and-tools/02-03-probability-statistics.md#92-calibration-09라고-하면-90-맞나)의 뜻에서 calibration이 맞지 않고, 확률로 읽으려면 다시 맞춰야 한다. 학습 데이터와 쓸 곳의 class 비율이 다를 때 확률을 고치는 식은 [3.8장 §6.1](../part03-ml-basics/03-08-thresholds-curves.md#61-비용과-calibration된-확률이-있을-때)에서 보았다.
 
-정리하면, 이 크기의 데이터에서 weight 없는 모델도 batch마다 positive를 평균 2.6개쯤 보며 순서를 잘 배웠다(AP 0.60). class weight와 oversampling이 바꾼 것은 주로 threshold 0.5의 자리와 확률의 calibration이었다. 그 자리가 목적이라면 [3.8장 §6](../part03-ml-basics/03-08-thresholds-curves.md#6-threshold-고르기)처럼 학습 뒤 validation set에서 threshold를 고르는 길도 있다. 불균형이 더 심해 batch에 minority가 거의 들어가지 않을 때 무엇이 달라지는지는 이 실험으로 가리지 않았다. 실행 조건은 §2.3과 같고, 새 프로세스로 두 번 돌려 출력이 같았다. 다섯 seed를 모두 도는 데 약 12초 걸렸다. 코드는 같은 폴더의 `class_imbalance.py`다. focal loss는 6.5장에서 본다.
+정리하면, 이 크기의 데이터에서 weight 없는 모델도 batch마다 positive를 평균 2.6개쯤 보며 순서를 잘 배웠다(AP 0.60). class weight와 oversampling이 바꾼 것은 주로 threshold 0.5의 자리와 확률의 calibration이었다. 그 자리가 목적이라면 [3.8장 §6](../part03-ml-basics/03-08-thresholds-curves.md#6-threshold-고르기)처럼 학습 뒤 validation set에서 threshold를 고르는 길도 있다. 불균형이 더 심해 batch에 minority가 거의 들어가지 않을 때 무엇이 달라지는지는 이 실험으로 가리지 않았다. 실행 조건은 §2.3과 같고, 새 프로세스로 두 번 돌려 출력이 같았다. 다섯 seed를 모두 도는 데 약 12초 걸렸다. 코드는 같은 폴더의 `class_imbalance.py`다. focal loss는 [6.5장](../part06-computer-vision/06-05-detection-classic.md#64-focal-loss)에서 본다.
 
 > **핵심** class weight와 oversampling은 드문 class의 비중을 키워 threshold 0.5의 recall을 올리고 precision을 낮춘다. 그 대신 모델의 출력은 더는 class 확률이 아니다. 비슷한 결정은 weight 없는 모델의 threshold를 옮겨서도 얻을 수 있었다.
 

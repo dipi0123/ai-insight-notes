@@ -55,7 +55,7 @@ head는 task에 맞춰 바꿔 달기도 한다. 예를 들어 ViT는 fine-tuning
 
 | 가르치는 쪽 | 예 | 자세히 |
 |---|---|---|
-| 사람 | label, 사람이 직접 쓴 demonstration(시범 답), 두 답 중 나은 쪽 고르기 | 6.9, 9.3, 10.4 |
+| 사람 | label, 사람이 직접 쓴 demonstration(시범 답), 두 답 중 나은 쪽 고르기 | [6.9](../part06-computer-vision/06-09-labels.md), 9.3, 10.4 |
 | 다른 모델 | distillation(증류), 모델이 예측해 붙인 label인 pseudo-label, synthetic data(합성 데이터), 모델이 매긴 preference | [3.10 §2.2](../part03-ml-basics/03-10-other-learning-paradigms.md#22-self-training), 9.6, 12.4 |
 | environment(환경)나 verifier(검증기) | 게임 점수, 수학 답 검사 프로그램, 코드 테스트 통과 여부 | 10.1, 10.7 |
 | 데이터 자체 | 가린 부분 맞히기, 다음 token(토큰) 맞히기 | 8부 |

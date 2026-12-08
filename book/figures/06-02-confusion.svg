@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 376" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">(다)의 test confusion matrix</title>
+  <desc id="d">조건 (다)(VGG형, 자르기 + 좌우 뒤집기) seed 5의 고른 checkpoint로 잰 test 2,000장의 confusion matrix다. 행이 정답 class, 열이 예측 class이고 칸의 수는 예제 수다. 진할수록 많다. 정답 8과 9가 서로 바뀐 칸이 크다.</desc>
+  <rect width="360" height="376" fill="#ffffff"/>
+  <text x="197" y="16" font-size="14" text-anchor="middle" fill="#222">예측 class</text>
+  <text x="66.5" y="38" font-size="14" text-anchor="middle" fill="#444">0</text>
+  <text x="44" y="65.5" font-size="14" text-anchor="end" fill="#444">0</text>
+  <text x="95.5" y="38" font-size="14" text-anchor="middle" fill="#444">1</text>
+  <text x="44" y="94.5" font-size="14" text-anchor="end" fill="#444">1</text>
+  <text x="124.5" y="38" font-size="14" text-anchor="middle" fill="#444">2</text>
+  <text x="44" y="123.5" font-size="14" text-anchor="end" fill="#444">2</text>
+  <text x="153.5" y="38" font-size="14" text-anchor="middle" fill="#444">3</text>
+  <text x="44" y="152.5" font-size="14" text-anchor="end" fill="#444">3</text>
+  <text x="182.5" y="38" font-size="14" text-anchor="middle" fill="#444">4</text>
+  <text x="44" y="181.5" font-size="14" text-anchor="end" fill="#444">4</text>
+  <text x="211.5" y="38" font-size="14" text-anchor="middle" fill="#444">5</text>
+  <text x="44" y="210.5" font-size="14" text-anchor="end" fill="#444">5</text>
+  <text x="240.5" y="38" font-size="14" text-anchor="middle" fill="#444">6</text>
+  <text x="44" y="239.5" font-size="14" text-anchor="end" fill="#444">6</text>
+  <text x="269.5" y="38" font-size="14" text-anchor="middle" fill="#444">7</text>
+  <text x="44" y="268.5" font-size="14" text-anchor="end" fill="#444">7</text>
+  <text x="298.5" y="38" font-size="14" text-anchor="middle" fill="#444">8</text>
+  <text x="44" y="297.5" font-size="14" text-anchor="end" fill="#444">8</text>
+  <text x="327.5" y="38" font-size="14" text-anchor="middle" fill="#444">9</text>
+  <text x="44" y="326.5" font-size="14" text-anchor="end" fill="#444">9</text>
+  <text x="14" y="191" font-size="14" text-anchor="middle" fill="#222" transform="rotate(-90 14 191)">정답 class</text>
+  <rect x="52" y="46" width="29" height="29" fill="rgba(31,119,180,0.828)" stroke="#ddd"/>
+  <text x="66.5" y="65.5" font-size="14" text-anchor="middle" fill="#fff">164</text>
+  <rect x="81" y="46" width="29" height="29" fill="rgba(214,39,40,0.045)" stroke="#ddd"/>
+  <text x="95.5" y="65.5" font-size="14" text-anchor="middle" fill="#222">6</text>
+  <rect x="110" y="46" width="29" height="29" fill="rgba(214,39,40,0.114)" stroke="#ddd"/>
+  <text x="124.5" y="65.5" font-size="14" text-anchor="middle" fill="#222">15</text>
+  <rect x="139" y="46" width="29" height="29" fill="rgba(214,39,40,0.076)" stroke="#ddd"/>
+  <text x="153.5" y="65.5" font-size="14" text-anchor="middle" fill="#222">10</text>
+  <rect x="168" y="46" width="29" height="29" fill="rgba(214,39,40,0.061)" stroke="#ddd"/>
+  <text x="182.5" y="65.5" font-size="14" text-anchor="middle" fill="#222">8</text>
+  <rect x="197" y="46" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="226" y="46" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="255" y="46" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="284" y="46" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="313" y="46" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="52" y="75" width="29" height="29" fill="rgba(214,39,40,0.068)" stroke="#ddd"/>
+  <text x="66.5" y="94.5" font-size="14" text-anchor="middle" fill="#222">9</text>
+  <rect x="81" y="75" width="29" height="29" fill="rgba(31,119,180,0.894)" stroke="#ddd"/>
+  <text x="95.5" y="94.5" font-size="14" text-anchor="middle" fill="#fff">177</text>
+  <rect x="110" y="75" width="29" height="29" fill="rgba(214,39,40,0.038)" stroke="#ddd"/>
+  <text x="124.5" y="94.5" font-size="14" text-anchor="middle" fill="#222">5</text>
+  <rect x="139" y="75" width="29" height="29" fill="rgba(214,39,40,0.008)" stroke="#ddd"/>
+  <text x="153.5" y="94.5" font-size="14" text-anchor="middle" fill="#222">1</text>
+  <rect x="168" y="75" width="29" height="29" fill="rgba(214,39,40,0.091)" stroke="#ddd"/>
+  <text x="182.5" y="94.5" font-size="14" text-anchor="middle" fill="#222">12</text>
+  <rect x="197" y="75" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="226" y="75" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="255" y="75" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="284" y="75" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="313" y="75" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="52" y="104" width="29" height="29" fill="rgba(214,39,40,0.045)" stroke="#ddd"/>
+  <text x="66.5" y="123.5" font-size="14" text-anchor="middle" fill="#222">6</text>
+  <rect x="81" y="104" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="110" y="104" width="29" height="29" fill="rgba(31,119,180,0.995)" stroke="#ddd"/>
+  <text x="124.5" y="123.5" font-size="14" text-anchor="middle" fill="#fff">197</text>
+  <rect x="139" y="104" width="29" height="29" fill="rgba(214,39,40,0.015)" stroke="#ddd"/>
+  <text x="153.5" y="123.5" font-size="14" text-anchor="middle" fill="#222">2</text>
+  <rect x="168" y="104" width="29" height="29" fill="rgba(214,39,40,0.045)" stroke="#ddd"/>
+  <text x="182.5" y="123.5" font-size="14" text-anchor="middle" fill="#222">6</text>
+  <rect x="197" y="104" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="226" y="104" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="255" y="104" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="284" y="104" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="313" y="104" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="52" y="133" width="29" height="29" fill="rgba(214,39,40,0.053)" stroke="#ddd"/>
+  <text x="66.5" y="152.5" font-size="14" text-anchor="middle" fill="#222">7</text>
+  <rect x="81" y="133" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="110" y="133" width="29" height="29" fill="rgba(214,39,40,0.053)" stroke="#ddd"/>
+  <text x="124.5" y="152.5" font-size="14" text-anchor="middle" fill="#222">7</text>
+  <rect x="139" y="133" width="29" height="29" fill="rgba(31,119,180,0.904)" stroke="#ddd"/>
+  <text x="153.5" y="152.5" font-size="14" text-anchor="middle" fill="#fff">179</text>
+  <rect x="168" y="133" width="29" height="29" fill="rgba(214,39,40,0.083)" stroke="#ddd"/>
+  <text x="182.5" y="152.5" font-size="14" text-anchor="middle" fill="#222">11</text>
+  <rect x="197" y="133" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="226" y="133" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="255" y="133" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="284" y="133" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="313" y="133" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="52" y="162" width="29" height="29" fill="rgba(214,39,40,0.015)" stroke="#ddd"/>
+  <text x="66.5" y="181.5" font-size="14" text-anchor="middle" fill="#222">2</text>
+  <rect x="81" y="162" width="29" height="29" fill="rgba(214,39,40,0.023)" stroke="#ddd"/>
+  <text x="95.5" y="181.5" font-size="14" text-anchor="middle" fill="#222">3</text>
+  <rect x="110" y="162" width="29" height="29" fill="rgba(214,39,40,0.015)" stroke="#ddd"/>
+  <text x="124.5" y="181.5" font-size="14" text-anchor="middle" fill="#222">2</text>
+  <rect x="139" y="162" width="29" height="29" fill="rgba(214,39,40,0.061)" stroke="#ddd"/>
+  <text x="153.5" y="181.5" font-size="14" text-anchor="middle" fill="#222">8</text>
+  <rect x="168" y="162" width="29" height="29" fill="rgba(31,119,180,0.965)" stroke="#ddd"/>
+  <text x="182.5" y="181.5" font-size="14" text-anchor="middle" fill="#fff">191</text>
+  <rect x="197" y="162" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="226" y="162" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="255" y="162" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="284" y="162" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="313" y="162" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="52" y="191" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="81" y="191" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="110" y="191" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="139" y="191" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="168" y="191" width="29" height="29" fill="rgba(214,39,40,0.008)" stroke="#ddd"/>
+  <text x="182.5" y="210.5" font-size="14" text-anchor="middle" fill="#222">1</text>
+  <rect x="197" y="191" width="29" height="29" fill="rgba(31,119,180,0.934)" stroke="#ddd"/>
+  <text x="211.5" y="210.5" font-size="14" text-anchor="middle" fill="#fff">185</text>
+  <rect x="226" y="191" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="255" y="191" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="284" y="191" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="313" y="191" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="52" y="220" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="81" y="220" width="29" height="29" fill="rgba(214,39,40,0.008)" stroke="#ddd"/>
+  <text x="95.5" y="239.5" font-size="14" text-anchor="middle" fill="#222">1</text>
+  <rect x="110" y="220" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="139" y="220" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="168" y="220" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="197" y="220" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="226" y="220" width="29" height="29" fill="rgba(31,119,180,1.000)" stroke="#ddd"/>
+  <text x="240.5" y="239.5" font-size="14" text-anchor="middle" fill="#fff">198</text>
+  <rect x="255" y="220" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="284" y="220" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="313" y="220" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="52" y="249" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="81" y="249" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="110" y="249" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="139" y="249" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="168" y="249" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="197" y="249" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="226" y="249" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="255" y="249" width="29" height="29" fill="rgba(31,119,180,0.944)" stroke="#ddd"/>
+  <text x="269.5" y="268.5" font-size="14" text-anchor="middle" fill="#fff">187</text>
+  <rect x="284" y="249" width="29" height="29" fill="rgba(214,39,40,0.008)" stroke="#ddd"/>
+  <text x="298.5" y="268.5" font-size="14" text-anchor="middle" fill="#222">1</text>
+  <rect x="313" y="249" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="52" y="278" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="81" y="278" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="110" y="278" width="29" height="29" fill="rgba(214,39,40,0.008)" stroke="#ddd"/>
+  <text x="124.5" y="297.5" font-size="14" text-anchor="middle" fill="#222">1</text>
+  <rect x="139" y="278" width="29" height="29" fill="rgba(214,39,40,0.008)" stroke="#ddd"/>
+  <text x="153.5" y="297.5" font-size="14" text-anchor="middle" fill="#222">1</text>
+  <rect x="168" y="278" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="197" y="278" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="226" y="278" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="255" y="278" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="284" y="278" width="29" height="29" fill="rgba(31,119,180,0.515)" stroke="#ddd"/>
+  <text x="298.5" y="297.5" font-size="14" text-anchor="middle" fill="#fff">102</text>
+  <rect x="313" y="278" width="29" height="29" fill="rgba(214,39,40,0.795)" stroke="#ddd"/>
+  <text x="327.5" y="297.5" font-size="14" text-anchor="middle" fill="#fff">105</text>
+  <rect x="52" y="307" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="81" y="307" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="110" y="307" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="139" y="307" width="29" height="29" fill="rgba(214,39,40,0.008)" stroke="#ddd"/>
+  <text x="153.5" y="326.5" font-size="14" text-anchor="middle" fill="#222">1</text>
+  <rect x="168" y="307" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="197" y="307" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="226" y="307" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="255" y="307" width="29" height="29" fill="#fff" stroke="#ddd"/>
+  <rect x="284" y="307" width="29" height="29" fill="rgba(214,39,40,0.780)" stroke="#ddd"/>
+  <text x="298.5" y="326.5" font-size="14" text-anchor="middle" fill="#fff">103</text>
+  <rect x="313" y="307" width="29" height="29" fill="rgba(31,119,180,0.434)" stroke="#ddd"/>
+  <text x="327.5" y="326.5" font-size="14" text-anchor="middle" fill="#222">86</text>
+</svg>

@@ -244,7 +244,7 @@ $$
 
 F1의 식에는 TN이 없다. 코드 블록의 마지막 두 줄은 흠집 검사 그대로인 TN 930과, 정상 사진 1만 장을 더 넣고 모두 정상으로 맞혔다고 본 TN 10,930을 비교한다. TN이 930에서 10,930으로 늘어 accuracy는 0.97에서 0.9973으로 올랐지만 F1은 0.7273 그대로다. F1은 positive class를 찾는 일만 잰다. 정상을 정상으로 통과시키는 일도 중요하면 specificity를 따로 본다.
 
-TN을 셀 수 없는 문제도 있다. object detection(객체 검출)은 이미지 한 장이 아니라 물체 하나하나를 단위로 평가하는데, 이미지 단위와 달리 물체 단위에서는 TN이 정의되지 않는다 [@MaierHein2024]. 그래서 accuracy·specificity 같은 metric이 성립하지 않고, 칸을 세어 계산하는 metric은 confusion matrix 네 칸 가운데 세 칸에만 기댈 수 있다 [@MaierHein2024]. TP·FP·FN만 쓰는 F1은 이런 문제에도 계산된다. 검출의 평가는 6.6장에서 본다. segmentation(분할)에서 쓰는 Dice similarity coefficient는 pixel 단위로 세면 F1과 같다 [@MaierHein2024]. Dice는 6.8장에서 다시 본다.
+TN을 셀 수 없는 문제도 있다. object detection(객체 검출)은 이미지 한 장이 아니라 물체 하나하나를 단위로 평가하는데, 이미지 단위와 달리 물체 단위에서는 TN이 정의되지 않는다 [@MaierHein2024]. 그래서 accuracy·specificity 같은 metric이 성립하지 않고, 칸을 세어 계산하는 metric은 confusion matrix 네 칸 가운데 세 칸에만 기댈 수 있다 [@MaierHein2024]. TP·FP·FN만 쓰는 F1은 이런 문제에도 계산된다. 검출의 평가는 [6.6장](../part06-computer-vision/06-06-detection-evaluation.md#1-예측과-정답-맞추기)에서 본다. segmentation(분할)에서 쓰는 Dice similarity coefficient는 pixel 단위로 세면 F1과 같다 [@MaierHein2024]. Dice는 [6.8장](../part06-computer-vision/06-08-segmentation-evaluation.md#31-픽셀-단위의-f1)에서 다시 본다.
 
 > **핵심** F1은 precision과 recall의 harmonic mean이라 낮은 쪽에 끌린다. TN을 쓰지 않으므로 positive class를 찾는 일만 잰다.
 

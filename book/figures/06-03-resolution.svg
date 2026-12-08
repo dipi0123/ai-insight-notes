@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">해상도에 따른 attention 곱셈 수</title>
+  <desc id="d">layer 하나의 attention 곱셈 수(score와 가중합, projection 제외)를 이미지 한 변 길이 224~1120에서 그렸다. 세로축은 log 눈금이다. 파랑은 ViT-B/16(patch 16, D = 768)의 전역 attention 2N²D(N은 patch 수, class token은 뺐다)로 224에서 5.9e+07, 448에서 9.44e+08, 672에서 4.78e+09, 896에서 1.51e+10, 1120에서 3.69e+10이다. 빨강은 Swin-T 첫 stage(patch 4, C = 96)에서 모든 token끼리 attention할 때의 2(HₚWₚ)²C로 224에서 1.89e+09, 448에서 3.02e+10, 672에서 1.53e+11, 896에서 4.83e+11, 1120에서 1.18e+12이다. HₚWₚ는 그 stage의 token 수다. 초록은 같은 stage의 window attention 2M²HₚWₚC(M = 7)로 224에서 2.95e+07, 448에서 1.18e+08, 672에서 2.66e+08, 896에서 4.72e+08, 1120에서 7.38e+08이다. 한 변이 두 배가 되면 token 수가 4배라 파랑과 빨강은 16배, 초록은 4배가 된다.</desc>
+  <rect width="360" height="440" fill="#ffffff"/>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+  <text x="12" y="22" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600">layer 하나의 attention 곱셈 수</text>
+  <text x="12" y="42" font-size="14" fill="#374151" text-anchor="start">score + 가중합, log 눈금</text>
+  <line x1="64" y1="316.0" x2="340" y2="316.0" stroke="#e5e7eb"/>
+  <text x="58" y="321.0" font-size="14" fill="#374151" text-anchor="end">10<tspan dy="-6" font-size="14">7</tspan></text>
+  <line x1="64" y1="272.7" x2="340" y2="272.7" stroke="#e5e7eb"/>
+  <text x="58" y="277.7" font-size="14" fill="#374151" text-anchor="end">10<tspan dy="-6" font-size="14">8</tspan></text>
+  <line x1="64" y1="229.3" x2="340" y2="229.3" stroke="#e5e7eb"/>
+  <text x="58" y="234.3" font-size="14" fill="#374151" text-anchor="end">10<tspan dy="-6" font-size="14">9</tspan></text>
+  <line x1="64" y1="186.0" x2="340" y2="186.0" stroke="#e5e7eb"/>
+  <text x="58" y="191.0" font-size="14" fill="#374151" text-anchor="end">10<tspan dy="-6" font-size="14">10</tspan></text>
+  <line x1="64" y1="142.7" x2="340" y2="142.7" stroke="#e5e7eb"/>
+  <text x="58" y="147.7" font-size="14" fill="#374151" text-anchor="end">10<tspan dy="-6" font-size="14">11</tspan></text>
+  <line x1="64" y1="99.3" x2="340" y2="99.3" stroke="#e5e7eb"/>
+  <text x="58" y="104.3" font-size="14" fill="#374151" text-anchor="end">10<tspan dy="-6" font-size="14">12</tspan></text>
+  <line x1="64" y1="56.0" x2="340" y2="56.0" stroke="#e5e7eb"/>
+  <text x="58" y="61.0" font-size="14" fill="#374151" text-anchor="end">10<tspan dy="-6" font-size="14">13</tspan></text>
+  <line x1="64.0" y1="56" x2="64.0" y2="316" stroke="#e5e7eb"/>
+  <text x="64.0" y="336" font-size="14" fill="#374151" text-anchor="middle">224</text>
+  <line x1="133.0" y1="56" x2="133.0" y2="316" stroke="#e5e7eb"/>
+  <text x="133.0" y="336" font-size="14" fill="#374151" text-anchor="middle">448</text>
+  <line x1="202.0" y1="56" x2="202.0" y2="316" stroke="#e5e7eb"/>
+  <text x="202.0" y="336" font-size="14" fill="#374151" text-anchor="middle">672</text>
+  <line x1="271.0" y1="56" x2="271.0" y2="316" stroke="#e5e7eb"/>
+  <text x="271.0" y="336" font-size="14" fill="#374151" text-anchor="middle">896</text>
+  <line x1="340.0" y1="56" x2="340.0" y2="316" stroke="#e5e7eb"/>
+  <text x="340.0" y="336" font-size="14" fill="#374151" text-anchor="middle">1120</text>
+  <text x="202.0" y="358" font-size="14" fill="#374151" text-anchor="middle">이미지 한 변(픽셀)</text>
+  <polyline points="64.0,282.6 133.0,230.4 202.0,199.9 271.0,178.2 340.0,161.4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="64.0" cy="282.6" r="3.5" fill="#2563eb"/>
+  <circle cx="133.0" cy="230.4" r="3.5" fill="#2563eb"/>
+  <circle cx="202.0" cy="199.9" r="3.5" fill="#2563eb"/>
+  <circle cx="271.0" cy="178.2" r="3.5" fill="#2563eb"/>
+  <circle cx="340.0" cy="161.4" r="3.5" fill="#2563eb"/>
+  <polyline points="64.0,217.4 133.0,165.2 202.0,134.7 271.0,113.0 340.0,96.2" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <circle cx="64.0" cy="217.4" r="3.5" fill="#dc2626"/>
+  <circle cx="133.0" cy="165.2" r="3.5" fill="#dc2626"/>
+  <circle cx="202.0" cy="134.7" r="3.5" fill="#dc2626"/>
+  <circle cx="271.0" cy="113.0" r="3.5" fill="#dc2626"/>
+  <circle cx="340.0" cy="96.2" r="3.5" fill="#dc2626"/>
+  <polyline points="64.0,295.6 133.0,269.5 202.0,254.3 271.0,243.5 340.0,235.1" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <circle cx="64.0" cy="295.6" r="3.5" fill="#16a34a"/>
+  <circle cx="133.0" cy="269.5" r="3.5" fill="#16a34a"/>
+  <circle cx="202.0" cy="254.3" r="3.5" fill="#16a34a"/>
+  <circle cx="271.0" cy="243.5" r="3.5" fill="#16a34a"/>
+  <circle cx="340.0" cy="235.1" r="3.5" fill="#16a34a"/>
+  <line x1="14" y1="377" x2="38" y2="377" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="46" y="382" font-size="14" fill="#374151" text-anchor="start">Swin-T stage 1, 전역 2(HₚWₚ)²C</text>
+  <line x1="14" y1="399" x2="38" y2="399" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="46" y="404" font-size="14" fill="#374151" text-anchor="start">ViT-B/16, 전역 2N²D</text>
+  <line x1="14" y1="421" x2="38" y2="421" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="46" y="426" font-size="14" fill="#374151" text-anchor="start">Swin-T stage 1, window 2M²HₚWₚC</text>
+</svg>

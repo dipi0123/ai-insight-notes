@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 746.4" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">RoI pooling의 반올림과 RoIAlign의 표본 위치</title>
+  <desc id="d">stride 16인 feature map 격자(회색 선, 칸 하나가 이미지 16픽셀) 위에 이미지 좌표 box (37, 37, 101, 101)를 놓았다. 위는 box 경계를 칸 경계로 반올림한 (32, 32, 96, 96)과 그 2×2 bin, 아래는 반올림하지 않은 box의 2×2 bin과 bin마다 2×2개의 표본 위치(점)다. 표본 x좌표는 45, 61, 77, 93이고 bin 중심은 53과 85다. 아래 숫자는 이미지 x좌표다.</desc>
+  <rect width="360" height="746.4" fill="#ffffff"/>
+  <text x="180.0" y="32.0" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">반올림한 box (32, 32, 96, 96)</text>
+  <line x1="34.4" y1="40.0" x2="34.4" y2="331.2" stroke="#d1d5db"/>
+  <line x1="34.4" y1="40.0" x2="325.6" y2="40.0" stroke="#d1d5db"/>
+  <line x1="76.0" y1="40.0" x2="76.0" y2="331.2" stroke="#d1d5db"/>
+  <line x1="34.4" y1="81.6" x2="325.6" y2="81.6" stroke="#d1d5db"/>
+  <text x="76.0" y="349.2" font-size="14" fill="#374151" text-anchor="middle">32</text>
+  <line x1="117.6" y1="40.0" x2="117.6" y2="331.2" stroke="#d1d5db"/>
+  <line x1="34.4" y1="123.2" x2="325.6" y2="123.2" stroke="#d1d5db"/>
+  <line x1="159.2" y1="40.0" x2="159.2" y2="331.2" stroke="#d1d5db"/>
+  <line x1="34.4" y1="164.8" x2="325.6" y2="164.8" stroke="#d1d5db"/>
+  <text x="159.2" y="349.2" font-size="14" fill="#374151" text-anchor="middle">64</text>
+  <line x1="200.8" y1="40.0" x2="200.8" y2="331.2" stroke="#d1d5db"/>
+  <line x1="34.4" y1="206.4" x2="325.6" y2="206.4" stroke="#d1d5db"/>
+  <line x1="242.4" y1="40.0" x2="242.4" y2="331.2" stroke="#d1d5db"/>
+  <line x1="34.4" y1="248.0" x2="325.6" y2="248.0" stroke="#d1d5db"/>
+  <text x="242.4" y="349.2" font-size="14" fill="#374151" text-anchor="middle">96</text>
+  <line x1="284.0" y1="40.0" x2="284.0" y2="331.2" stroke="#d1d5db"/>
+  <line x1="34.4" y1="289.6" x2="325.6" y2="289.6" stroke="#d1d5db"/>
+  <line x1="325.6" y1="40.0" x2="325.6" y2="331.2" stroke="#d1d5db"/>
+  <line x1="34.4" y1="331.2" x2="325.6" y2="331.2" stroke="#d1d5db"/>
+  <text x="325.6" y="349.2" font-size="14" fill="#374151" text-anchor="middle">128</text>
+  <rect x="89.0" y="94.6" width="166.4" height="166.4" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="76.0" y="81.6" width="166.4" height="166.4" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="159.2" y1="81.6" x2="159.2" y2="248.0" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="76.0" y1="164.8" x2="242.4" y2="164.8" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="180.0" y="381.2" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">RoIAlign: box (37, 37, 101, 101)</text>
+  <line x1="34.4" y1="389.2" x2="34.4" y2="680.4" stroke="#d1d5db"/>
+  <line x1="34.4" y1="389.2" x2="325.6" y2="389.2" stroke="#d1d5db"/>
+  <line x1="76.0" y1="389.2" x2="76.0" y2="680.4" stroke="#d1d5db"/>
+  <line x1="34.4" y1="430.8" x2="325.6" y2="430.8" stroke="#d1d5db"/>
+  <text x="76.0" y="698.4" font-size="14" fill="#374151" text-anchor="middle">32</text>
+  <line x1="117.6" y1="389.2" x2="117.6" y2="680.4" stroke="#d1d5db"/>
+  <line x1="34.4" y1="472.4" x2="325.6" y2="472.4" stroke="#d1d5db"/>
+  <line x1="159.2" y1="389.2" x2="159.2" y2="680.4" stroke="#d1d5db"/>
+  <line x1="34.4" y1="514.0" x2="325.6" y2="514.0" stroke="#d1d5db"/>
+  <text x="159.2" y="698.4" font-size="14" fill="#374151" text-anchor="middle">64</text>
+  <line x1="200.8" y1="389.2" x2="200.8" y2="680.4" stroke="#d1d5db"/>
+  <line x1="34.4" y1="555.6" x2="325.6" y2="555.6" stroke="#d1d5db"/>
+  <line x1="242.4" y1="389.2" x2="242.4" y2="680.4" stroke="#d1d5db"/>
+  <line x1="34.4" y1="597.2" x2="325.6" y2="597.2" stroke="#d1d5db"/>
+  <text x="242.4" y="698.4" font-size="14" fill="#374151" text-anchor="middle">96</text>
+  <line x1="284.0" y1="389.2" x2="284.0" y2="680.4" stroke="#d1d5db"/>
+  <line x1="34.4" y1="638.8" x2="325.6" y2="638.8" stroke="#d1d5db"/>
+  <line x1="325.6" y1="389.2" x2="325.6" y2="680.4" stroke="#d1d5db"/>
+  <line x1="34.4" y1="680.4" x2="325.6" y2="680.4" stroke="#d1d5db"/>
+  <text x="325.6" y="698.4" font-size="14" fill="#374151" text-anchor="middle">128</text>
+  <rect x="89.0" y="443.8" width="166.4" height="166.4" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="172.2" y1="443.8" x2="172.2" y2="610.2" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="89.0" y1="527.0" x2="255.4" y2="527.0" stroke="#2563eb" stroke-width="1.5"/>
+  <circle cx="109.8" cy="464.6" r="4" fill="#2563eb"/>
+  <circle cx="151.4" cy="464.6" r="4" fill="#2563eb"/>
+  <circle cx="193.0" cy="464.6" r="4" fill="#2563eb"/>
+  <circle cx="234.6" cy="464.6" r="4" fill="#2563eb"/>
+  <circle cx="109.8" cy="506.2" r="4" fill="#2563eb"/>
+  <circle cx="151.4" cy="506.2" r="4" fill="#2563eb"/>
+  <circle cx="193.0" cy="506.2" r="4" fill="#2563eb"/>
+  <circle cx="234.6" cy="506.2" r="4" fill="#2563eb"/>
+  <circle cx="109.8" cy="547.8" r="4" fill="#2563eb"/>
+  <circle cx="151.4" cy="547.8" r="4" fill="#2563eb"/>
+  <circle cx="193.0" cy="547.8" r="4" fill="#2563eb"/>
+  <circle cx="234.6" cy="547.8" r="4" fill="#2563eb"/>
+  <circle cx="109.8" cy="589.4" r="4" fill="#2563eb"/>
+  <circle cx="151.4" cy="589.4" r="4" fill="#2563eb"/>
+  <circle cx="193.0" cy="589.4" r="4" fill="#2563eb"/>
+  <circle cx="234.6" cy="589.4" r="4" fill="#2563eb"/>
+</svg>

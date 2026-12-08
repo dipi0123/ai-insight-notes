@@ -313,7 +313,7 @@ Dataset 10000
 
 `load_dataset()`은 split을 주면 `Dataset`을, 주지 않으면 split마다 `Dataset`을 묶은 `DatasetDict`를 돌려준다 [@HuggingFace2026f]. `revision`으로 tag, branch, commit hash를 지정해 dataset의 버전을 고정한다 [@HuggingFace2026f]. test split은 dataset card의 10,000장과 같은 10,000행이다. 예시 하나는 `image`와 `label` 열로 되어 있고, label(라벨)은 0부터 9까지의 class다 [@LeCun2024]. 첫 예시의 label은 7이다.
 
-`image` 열은 읽을 때 이미지 객체로 풀린다. 위 블록은 이미지 파일의 바이트(254바이트)를 그대로 보려고 `decode=False`로 바꿨다. 이미지를 풀어 MLP 입력 tensor로 바꾸는 최소 절차는 [4.11장 §1.2](../part04-deep-learning/04-11-build-training-loop.md#12-받아서-tensor로-바꾸기)에서, 해상도·channel·정규화 값은 6.1장에서 본다.
+`image` 열은 읽을 때 이미지 객체로 풀린다. 위 블록은 이미지 파일의 바이트(254바이트)를 그대로 보려고 `decode=False`로 바꿨다. 이미지를 풀어 MLP 입력 tensor로 바꾸는 최소 절차는 [4.11장 §1.2](../part04-deep-learning/04-11-build-training-loop.md#12-받아서-tensor로-바꾸기)에서, 해상도·channel·정규화 값은 [6.1장](../part06-computer-vision/06-01-image-data.md)에서 본다.
 
 내려받은 원본 파일은 `~/.cache/huggingface/hub`에, datasets가 Arrow로 바꾼 데이터는 기본으로 `~/.cache/huggingface/datasets`에 둔다 [@HuggingFace2026f]. Hub 캐시가 있으므로 다음 실행에서는 다시 내려받지 않는다 [@HuggingFace2026f]. 이 실행에서는 `split="test"`만 요청했는데 train Parquet 파일까지 캐시에 받아졌다. dataset을 받을 때 드는 디스크와 시간은 요청한 split만이 아니라 저장소의 파일 크기로 어림한다.
 
@@ -340,7 +340,7 @@ flowchart TD
 |---|---|---|---|
 | huggingface_hub | 파일 목록, 내려받기, revision별 캐시 | 캐시의 위치와 모양 | §4 |
 | transformers | 설정에서 구조 만들기, weight 채우기, tokenizer 불러오기 | tokenizer 규칙, 구조의 세부, dtype 같은 기본 설정값 | [5.7장 §3.2](../part05-architectures/05-07-encoder-decoder.md#32-실물-decoder-only-smollm2), [5.8장](../part05-architectures/05-08-build-transformer.md), 7.1장 |
-| datasets | dataset 내려받기, Arrow 캐시, split 나누기 | 원본 파일 형식, 저장소에서 받는 파일의 범위 | 6.1장, [4.11장 §1.2](../part04-deep-learning/04-11-build-training-loop.md#12-받아서-tensor로-바꾸기) |
+| datasets | dataset 내려받기, Arrow 캐시, split 나누기 | 원본 파일 형식, 저장소에서 받는 파일의 범위 | [6.1장 §1.3](../part06-computer-vision/06-01-image-data.md#13-datasets는-이미지를-파일-바이트로-둔다), [4.11장 §1.2](../part04-deep-learning/04-11-build-training-loop.md#12-받아서-tensor로-바꾸기) |
 
 `from_pretrained` 한 줄 뒤에는 이 장에서 따로 열어 본 일들이 모두 들어 있다. 남이 만든 모델을 빨리 써 볼 때는 이 편리함이 크다. 하지만 모델 안에서 무슨 계산이 일어나는지 배우려면 가려진 부분을 직접 짜 봐야 한다. 그래서 이 책은 [5.8장](../part05-architectures/05-08-build-transformer.md)에서 Transformer를 고수준 라이브러리 없이 짜고, 8.6장과 14.3장에서 작은 language model을 직접 학습한다. Hub와 라이브러리는 그 결과를 공개 모델과 비교하거나, 공개 weight에서 출발해 fine-tuning(파인튜닝)할 때 쓴다.
 

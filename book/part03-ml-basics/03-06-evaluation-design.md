@@ -128,7 +128,7 @@ scikit-learn 문서는 이 예의 `cohen_kappa_score`를 0.4285714285714286으�
 
 > **표준과 관례** kappa가 얼마면 충분한지는 정해진 답이 없다. Artstein과 Poesio는 그 판단이 아직 「black art」에 가깝다고 적는다 [@Artstein2008]. 의료 분야에서는 Landis와 Koch(1977)의 구간이, computational linguistics(전산 언어학)에서는 0.8을 넘으면 좋은 reliability(신뢰도)로 보고 0.67~0.8이면 잠정적인 결론만 허용하는 Krippendorff의 관례가 흔하다 [@Artstein2008]. scikit-learn 문서는 0.8을 넘으면 대체로 좋은 일치로, 0 이하를 사실상 무작위 label로 본다고 적고, 두 평가자 사이만 계산한다 [@ScikitLearn2026b]. 기준값은 분야의 관례이지 수학이 정한 값이 아니다.
 
-kappa는 사람 평가자들의 labeling을 서로 비교하려는 것이지, classifier를 ground truth와 비교하려는 것이 아니다 [@ScikitLearn2026b]. 모델의 점수는 §5 이하의 metric으로 잰다. label을 붙이는 기준을 쓰고 검수하는 생산 과정은 6.9장에서 본다.
+kappa는 사람 평가자들의 labeling을 서로 비교하려는 것이지, classifier를 ground truth와 비교하려는 것이 아니다 [@ScikitLearn2026b]. 모델의 점수는 §5 이하의 metric으로 잰다. label을 붙이는 기준을 쓰고 검수하는 생산 과정은 [6.9장](../part06-computer-vision/06-09-labels.md#6-label-생산)에서 본다.
 
 ## 4. 기준 label을 모델이 만들었다면
 

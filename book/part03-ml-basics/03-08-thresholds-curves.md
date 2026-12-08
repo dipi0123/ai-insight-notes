@@ -148,7 +148,7 @@ AP 0.6917, 사다리꼴 넓이 0.6500, positive 비율 0.4
 
 AP는 손 계산 $83/120$과 같다. `np.diff(np.r_[0, recall])`이 $R_n - R_{n-1}$이다. 사다리꼴 넓이는 scikit-learn의 `precision_recall_curve`처럼 recall 0, precision 1인 점에서 시작해 [@ScikitLearn2026f] 이웃한 점을 직선으로 이었다. 같은 점들인데 넓이가 0.650으로 AP와 다르다. recall 0.25에서 0.5로 가는 구간을 보면, AP는 오른쪽 끝의 precision 0.5를 높이로 쓰고 사다리꼴은 0.333에서 0.5로 오르는 직선 아래를 잰다.
 
-> **표준과 관례** 「PR curve 아래 넓이」는 문헌마다 계산이 다르다. scikit-learn의 AP는 보간하지 않는 위의 합이다 [@ScikitLearn2026f]. 같은 문서는 선형 보간을 쓰는 사다리꼴 넓이와 AP가 다르며, 사다리꼴 넓이는 지나치게 낙관적일 수 있다고 적는다 [@ScikitLearn2026f]. 위의 예에서는 사다리꼴 넓이가 AP보다 낮았지만, 어느 쪽이든 두 숫자를 서로 바꿔 쓸 수는 없다. PR curve를 보간해 AP를 계산하는 변형도 있으며, scikit-learn은 그 변형을 구현하지 않는다 [@ScikitLearn2026b]. Google의 용어집은 PR AUC를 여러 threshold의 점을 찍어 얻은 「보간한」 PR curve 아래 넓이로 정의한다 [@Google2026]. Goodfellow 등은 PR curve 아래의 전체 넓이를 보고할 수 있다고만 적는다 [@Goodfellow2016]. PR 평면에서 직선 보간이 맞지 않는 까닭도 있다. 두 operating point A와 B를 섞는다는 것은 예제마다 확률 $\lambda$로 A의 예측을, 나머지 경우에는 B의 예측을 쓰는 것이다 [@Flach2015]. 이렇게 섞은 confusion matrix(혼동 행렬)에서 recall은 $\lambda$의 비율대로 두 recall 사이를 움직인다. 그러나 precision은 두 점에서 positive로 예측한 예제의 비율이 같을 때만 두 precision에 같은 $\lambda$와 $1 - \lambda$를 곱해 더한 linear combination(선형 결합)이 되고, 한 모델의 서로 다른 threshold는 그럴 수 없다 [@Flach2015]. 섞은 점은 대개 PR 평면에서 두 점을 잇는 직선 위에 오지 않는다. 그래서 논문의 「PR AUC」나 「AP」를 읽을 때는 보간했는지, 사다리꼴인지, 위의 합인지를 먼저 확인한다. object detection(객체 검출)에서 쓰는 AP와 mean average precision(mAP)은 6.6장에서 따로 본다.
+> **표준과 관례** 「PR curve 아래 넓이」는 문헌마다 계산이 다르다. scikit-learn의 AP는 보간하지 않는 위의 합이다 [@ScikitLearn2026f]. 같은 문서는 선형 보간을 쓰는 사다리꼴 넓이와 AP가 다르며, 사다리꼴 넓이는 지나치게 낙관적일 수 있다고 적는다 [@ScikitLearn2026f]. 위의 예에서는 사다리꼴 넓이가 AP보다 낮았지만, 어느 쪽이든 두 숫자를 서로 바꿔 쓸 수는 없다. PR curve를 보간해 AP를 계산하는 변형도 있으며, scikit-learn은 그 변형을 구현하지 않는다 [@ScikitLearn2026b]. Google의 용어집은 PR AUC를 여러 threshold의 점을 찍어 얻은 「보간한」 PR curve 아래 넓이로 정의한다 [@Google2026]. Goodfellow 등은 PR curve 아래의 전체 넓이를 보고할 수 있다고만 적는다 [@Goodfellow2016]. PR 평면에서 직선 보간이 맞지 않는 까닭도 있다. 두 operating point A와 B를 섞는다는 것은 예제마다 확률 $\lambda$로 A의 예측을, 나머지 경우에는 B의 예측을 쓰는 것이다 [@Flach2015]. 이렇게 섞은 confusion matrix(혼동 행렬)에서 recall은 $\lambda$의 비율대로 두 recall 사이를 움직인다. 그러나 precision은 두 점에서 positive로 예측한 예제의 비율이 같을 때만 두 precision에 같은 $\lambda$와 $1 - \lambda$를 곱해 더한 linear combination(선형 결합)이 되고, 한 모델의 서로 다른 threshold는 그럴 수 없다 [@Flach2015]. 섞은 점은 대개 PR 평면에서 두 점을 잇는 직선 위에 오지 않는다. 그래서 논문의 「PR AUC」나 「AP」를 읽을 때는 보간했는지, 사다리꼴인지, 위의 합인지를 먼저 확인한다. object detection(객체 검출)에서 쓰는 AP와 mean average precision(mAP)은 [6.6장](../part06-computer-vision/06-06-detection-evaluation.md#3-detection의-ap)에서 따로 본다.
 
 ## 4. ROC curve와 AUC
 
@@ -276,7 +276,7 @@ class가 여럿이면 [3.7장 §5.1](03-07-precision-recall-f1.md#51-class마다
 
 ### 5.3 순서의 품질과 threshold 하나의 값
 
-AP와 AUC는 threshold를 정하지 않은 값이다. 모든 threshold를 훑어 점수의 순서가 얼마나 좋은지를 잰다. 반대로 [3.7장 §4](03-07-precision-recall-f1.md#4-f1)의 F1이나 precision·recall은 threshold 하나에서 잰 값이다. accuracy(정확도)·precision·recall 같은 metric은 모두 threshold 하나에서 계산한 것이라, 모든 threshold에 걸친 모델 품질을 보려면 다른 도구가 필요하다 [@Google2026e]. 그래서 한 모델의 AP와 다른 모델의 F1을 나란히 놓고 비교하지 않는다. object detection의 AP와 F1을 비교할 때도 같은 문제가 생기며 6.6장에서 다시 본다.
+AP와 AUC는 threshold를 정하지 않은 값이다. 모든 threshold를 훑어 점수의 순서가 얼마나 좋은지를 잰다. 반대로 [3.7장 §4](03-07-precision-recall-f1.md#4-f1)의 F1이나 precision·recall은 threshold 하나에서 잰 값이다. accuracy(정확도)·precision·recall 같은 metric은 모두 threshold 하나에서 계산한 것이라, 모든 threshold에 걸친 모델 품질을 보려면 다른 도구가 필요하다 [@Google2026e]. 그래서 한 모델의 AP와 다른 모델의 F1을 나란히 놓고 비교하지 않는다. object detection의 AP와 F1을 비교할 때도 같은 문제가 생기며 [6.6장](../part06-computer-vision/06-06-detection-evaluation.md#5-ap와-f1)에서 다시 본다.
 
 순서가 좋다고 배포할 준비가 된 것은 아니다. AUC가 1.0인 스팸 classifier라도 각 메일을 실제로 어느 class로 정할지는 고른 threshold에 달려 있다 [@Google2026e]. 곡선 전체보다 특정 구간이 중요할 때도 있다. 큰 FPR을 견딜 수 없는 응용에서는 scikit-learn `roc_auc_score`의 `max_fpr` 인자로 FPR이 그 한계 이하인 구간만 요약할 수 있다 [@ScikitLearn2026b].
 
@@ -340,7 +340,7 @@ threshold도 고르는 값이므로 [3.4장 §1](03-04-data-splits.md#1-셋의-�
 | 헷갈리는 개념 | 차이 |
 |---|---|
 | ROC AUC와 AP | AUC는 TPR과 FPR로 그린 곡선의 넓이이고 무작위 기준이 0.5다. AP는 precision과 recall로 계산하고 무작위 기준이 positive 비율이다. negative만 10배로 늘리자 AUC는 0.873에서 0.865, AP는 0.861에서 0.493이 되었다(§5) |
-| classification의 AP와 object detection의 AP·mAP | 이 장의 AP는 예제마다 정답이 하나인 classification에서 threshold를 훑어 계산한다. 이름이 같은 object detection의 AP·mAP는 6.6장에서 따로 본다 |
+| classification의 AP와 object detection의 AP·mAP | 이 장의 AP는 예제마다 정답이 하나인 classification에서 threshold를 훑어 계산한다. 이름이 같은 object detection의 AP·mAP는 [6.6장](../part06-computer-vision/06-06-detection-evaluation.md#3-detection의-ap)에서 따로 본다 |
 | FPR과 1 − precision | FPR은 실제 negative 가운데 positive로 잡은 비율 $FP/(FP + TN)$이고, 1 − precision은 positive라고 한 것 가운데 틀린 비율 $FP/(TP + FP)$다. 예제 10개의 threshold 0.55에서 FPR은 $2/6 \approx 0.333$, 1 − precision은 $2/5 = 0.4$다 |
 | threshold와 모델의 parameter | weight(가중치)·bias(편향) 같은 parameter(파라미터)는 학습이 정하고, threshold는 학습이 끝난 뒤 사람이 정한다. threshold를 바꿔도 모델의 점수와 ROC·PR curve는 그대로이고 class 예측만 바뀐다(§6). 학습을 시작하기 전에 정하는 hyperparameter(하이퍼파라미터)와도 다르다([3.1장 §4](03-01-model-loss-optimization.md#4-parameter와-hyperparameter)). 다만 validation set으로 고르는 점은 같다(§6.4) |
 | AP·AUC와 F1 | AP·AUC는 모든 threshold를 훑은 순서의 품질이고, F1은 threshold 하나에서 잰 값이다. 둘을 나란히 비교하지 않는다(§5.3) |

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 470" font-family="sans-serif" font-size="14">
+  <rect x="0" y="0" width="360" height="470" fill="#ffffff"/>
+  <!-- 좌표 0~40을 7배로, 원점 (30, 40) -->
+  <rect x="30" y="40" width="280" height="280" fill="#f4f4f4" stroke="#bbbbbb"/>
+  <!-- 정답 A (0, 0, 10, 10), B (12, 0, 22, 10): 검은 점선 -->
+  <rect x="30" y="40" width="70" height="70" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="114" y="40" width="70" height="70" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="58" y="82" fill="#000000" font-weight="bold">A</text>
+  <text x="143" y="82" fill="#000000" font-weight="bold">B</text>
+  <!-- 예측: 0.9 (1, 0, 11, 10), 0.8 (0, 1, 10, 11), 0.7 (15, 0, 25, 10), 0.6 (30, 30, 40, 40) -->
+  <rect x="37" y="40" width="70" height="70" fill="none" stroke="#d55e00" stroke-width="2"/>
+  <rect x="30" y="47" width="70" height="70" fill="none" stroke="#0072b2" stroke-width="2"/>
+  <rect x="135" y="40" width="70" height="70" fill="none" stroke="#009e73" stroke-width="2"/>
+  <rect x="240" y="250" width="70" height="70" fill="none" stroke="#cc79a7" stroke-width="2"/>
+  <text x="80" y="33" fill="#d55e00">0.9</text>
+  <text x="30" y="136" fill="#0072b2">0.8</text>
+  <text x="178" y="33" fill="#009e73">0.7</text>
+  <text x="206" y="290" fill="#cc79a7">0.6</text>
+  <text x="200" y="200" fill="#555555">정답: 점선</text>
+  <text x="200" y="220" fill="#555555">예측: 실선</text>
+  <!-- 표 -->
+  <line x1="10" y1="342" x2="350" y2="342" stroke="#999999"/>
+  <text x="10" y="362" font-weight="bold">score</text>
+  <text x="80" y="362" font-weight="bold">최대 IoU</text>
+  <text x="200" y="362" font-weight="bold">t 0.5</text>
+  <text x="280" y="362" font-weight="bold">t 0.75</text>
+  <text x="10" y="384" fill="#d55e00">0.9</text><text x="80" y="384">A 0.818</text><text x="200" y="384">TP</text><text x="280" y="384">TP</text>
+  <text x="10" y="404" fill="#0072b2">0.8</text><text x="80" y="404">A 0.818</text><text x="200" y="404">FP 중복</text><text x="280" y="404">FP 중복</text>
+  <text x="10" y="424" fill="#009e73">0.7</text><text x="80" y="424">B 0.538</text><text x="200" y="424">TP</text><text x="280" y="424">FP</text>
+  <text x="10" y="444" fill="#cc79a7">0.6</text><text x="80" y="444">0</text><text x="200" y="444">FP</text><text x="280" y="444">FP</text>
+  <text x="10" y="464">놓친 정답(FN)</text><text x="200" y="464">없음</text><text x="280" y="464">B</text>
+</svg>

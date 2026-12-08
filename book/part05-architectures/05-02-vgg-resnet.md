@@ -471,7 +471,7 @@ $$14 \cdot 14 \cdot 64 \cdot 6 \cdot (64 + 9 + 64) = 10{,}311{,}168$$
 
 parameter는 bias와 BN을 빼고 $64 \cdot 384 + 384 \cdot 9 + 384 \cdot 64$ $= 24{,}576 + 3{,}456 + 24{,}576$ $= 52{,}608$개다. `count_params.py`가 layer마다 센 곱셈 수도 10,311,168번으로 식과 같았다. 같은 14×14에서 64 channel의 basic block은 weight 73,728개에 곱셈 14,450,688번이다. inverted residual은 가운데를 여섯 배로 넓혔는데도 basic block보다 parameter와 곱셈이 적다. 넓힌 쪽의 3×3이 depthwise라서다.
 
-이 장은 가벼운 block의 셈까지만 한다. 어느 block이 같은 계산에서 더 높은 accuracy를 내는지는 비교하지 않았다. classification head(끝에서 class 점수를 내는 global average pooling과 fully connected layer)를 뗀 stage 묶음을 다른 task의 feature를 뽑는 데 쓸 때 backbone이라 부르고, backbone·neck·head는 6.4장에서 본다. 모델을 줄이는 다른 방법은 13.1장에서, 문제에 맞춰 backbone을 고르는 일은 14.4장에서 본다.
+이 장은 가벼운 block의 셈까지만 한다. 어느 block이 같은 계산에서 더 높은 accuracy를 내는지는 비교하지 않았다. classification head(끝에서 class 점수를 내는 global average pooling과 fully connected layer)를 뗀 stage 묶음을 다른 task의 feature를 뽑는 데 쓸 때 backbone이라 부르고, backbone·neck·head는 [6.4장](../part06-computer-vision/06-04-backbone-neck-head.md#1-세-부품)에서 본다. 모델을 줄이는 다른 방법은 13.1장에서, 문제에 맞춰 backbone을 고르는 일은 14.4장에서 본다.
 
 > **핵심** 보통 convolution의 filter는 입력 channel을 모두 보고, depthwise convolution(`groups=C`)은 입력 channel마다 따로 건다. depthwise separable convolution은 depthwise로 거르고 1×1 pointwise로 합쳐, parameter와 곱셈을 $1/N + 1/D_K^2$배로 줄인다. inverted residual은 1×1로 넓히고 depthwise로 거른 뒤 linear 1×1로 줄이며, 좁은 쪽끼리 shortcut으로 잇는다.
 

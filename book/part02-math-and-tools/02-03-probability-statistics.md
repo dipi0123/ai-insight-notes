@@ -212,7 +212,7 @@ print(np.bincount(draws) / len(draws))       # 뽑힌 비율
 
 10번 던진 평균은 2.8로 expectation 3.5와 꽤 다르고, 10만 번 던진 평균은 3.498이다. 10번 던진 평균을 1만 번 구해 그 standard deviation을 재면 0.539로, $\sigma/\sqrt{10} \approx 0.540$과 거의 같다. categorical distribution에서 10만 번 뽑은 비율도 확률 0.7·0.2·0.1에 가깝다. `p`는 더해서 1이어야 하므로, NumPy 문서는 `p`를 그 합으로 나눠 정규화한 뒤 넘기라고 권한다 [@NumPy2026]. language model이 다음 token의 distribution에서 token 하나를 고르는 방법은 7.3장에서 본다.
 
-모델을 평가할 때도 같은 생각을 쓴다. test set(테스트 세트)에서 잰 평균 오차는 test 예제들의 sample mean이라, 예제 수가 그 어림이 얼마나 정확한지를 정한다 [@Goodfellow2016]. 실험 결과를 seed 여러 개로 돌려 평균과 standard deviation을 함께 적는 것도 한 번의 결과가 표본 하나일 뿐이기 때문이다. 실험 기록은 12.2장에서 본다. 데이터에서 sample mean을 빼고 standard deviation으로 나눠 평균 0, standard deviation 1로 맞추는 standardization(표준화)도 이 장의 두 통계량을 쓴다. 입력을 이렇게 맞추는 일은 [4.6장 §1.2](../part04-deep-learning/04-06-regularization-normalization.md#12-입력-normalization은-모델-밖에서-한다)과 6.1장에서 본다.
+모델을 평가할 때도 같은 생각을 쓴다. test set(테스트 세트)에서 잰 평균 오차는 test 예제들의 sample mean이라, 예제 수가 그 어림이 얼마나 정확한지를 정한다 [@Goodfellow2016]. 실험 결과를 seed 여러 개로 돌려 평균과 standard deviation을 함께 적는 것도 한 번의 결과가 표본 하나일 뿐이기 때문이다. 실험 기록은 12.2장에서 본다. 데이터에서 sample mean을 빼고 standard deviation으로 나눠 평균 0, standard deviation 1로 맞추는 standardization(표준화)도 이 장의 두 통계량을 쓴다. 입력을 이렇게 맞추는 일은 [4.6장 §1.2](../part04-deep-learning/04-06-regularization-normalization.md#12-입력-normalization은-모델-밖에서-한다)과 [6.1장 §3.1](../part06-computer-vision/06-01-image-data.md#31-channel마다-train-통계로)에서 본다.
 
 ## 5. conditional probability와 independence
 

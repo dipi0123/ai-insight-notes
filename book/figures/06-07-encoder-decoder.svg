@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 392" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">encoder-decoder와 skip</title>
+  <desc id="d">왼쪽 열은 encoder로, 64×64 입력이 작은 backbone의 C0(16 channel, 64×64), C1(32, 32×32), C2(64, 16×16), C3(128, 8×8)를 지나며 작아진다. 오른쪽 열은 decoder로, C3에서 2배 upsampling을 세 번 해서 16×16(64 channel), 32×32(32), 64×64(16)로 키우고 1×1 convolution으로 4 class의 logit을 낸다. 가로 점선 화살표는 같은 해상도의 encoder feature를 decoder에 이어 붙이는 skip이다.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="360" height="392" fill="#ffffff"/>
+  <text x="80" y="22" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">encoder</text>
+  <text x="280" y="22" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle">decoder</text>
+  <!-- encoder 열 -->
+  <rect x="10" y="34" width="140" height="40" rx="6" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="80" y="59" font-size="14" fill="#1f2937" text-anchor="middle">입력 (3, 64, 64)</text>
+  <rect x="10" y="100" width="140" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="80" y="125" font-size="14" fill="#1f2937" text-anchor="middle">C0 (16, 64, 64)</text>
+  <rect x="10" y="166" width="140" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="80" y="191" font-size="14" fill="#1f2937" text-anchor="middle">C1 (32, 32, 32)</text>
+  <rect x="10" y="232" width="140" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="80" y="257" font-size="14" fill="#1f2937" text-anchor="middle">C2 (64, 16, 16)</text>
+  <rect x="110" y="314" width="140" height="40" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="180" y="339" font-size="14" fill="#1f2937" text-anchor="middle">C3 (128, 8, 8)</text>
+  <line x1="80" y1="74" x2="80" y2="98" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="80" y1="140" x2="80" y2="164" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="80" y1="206" x2="80" y2="230" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="80" y1="272" x2="140" y2="312" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <!-- decoder 열 -->
+  <rect x="210" y="34" width="140" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="280" y="59" font-size="14" fill="#1f2937" text-anchor="middle">logit (4, 64, 64)</text>
+  <rect x="210" y="100" width="140" height="40" rx="6" fill="#fde68a" stroke="#d97706"/>
+  <text x="280" y="125" font-size="14" fill="#1f2937" text-anchor="middle">(16, 64, 64)</text>
+  <rect x="210" y="166" width="140" height="40" rx="6" fill="#fde68a" stroke="#d97706"/>
+  <text x="280" y="191" font-size="14" fill="#1f2937" text-anchor="middle">(32, 32, 32)</text>
+  <rect x="210" y="232" width="140" height="40" rx="6" fill="#fde68a" stroke="#d97706"/>
+  <text x="280" y="257" font-size="14" fill="#1f2937" text-anchor="middle">(64, 16, 16)</text>
+  <line x1="220" y1="312" x2="280" y2="274" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="280" y1="232" x2="280" y2="208" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="280" y1="166" x2="280" y2="142" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="280" y1="100" x2="280" y2="76" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="290" y="302" font-size="14" fill="#374151">2배</text>
+  <text x="290" y="224" font-size="14" fill="#374151">2배</text>
+  <text x="290" y="158" font-size="14" fill="#374151">2배</text>
+  <text x="290" y="92" font-size="14" fill="#374151">1×1</text>
+  <!-- skip: 같은 해상도끼리 이어 붙이기 -->
+  <line x1="150" y1="120" x2="208" y2="120" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#s)"/>
+  <line x1="150" y1="186" x2="208" y2="186" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#s)"/>
+  <line x1="150" y1="252" x2="208" y2="252" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#s)"/>
+  <text x="180" y="380" font-size="14" fill="#059669" text-anchor="middle">점선: skip(같은 해상도끼리 이어 붙이기)</text>
+</svg>

@@ -82,16 +82,16 @@
 ## 6부. computer vision 모델과 평가
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |
 |---|---|---|---|---|---|---|
-| 6.1 | 이미지 데이터: preprocessing과 augmentation | L3 | 2.1, 4.6 | 해상도·채널·정규화·리사이즈는 모델 입력을 어떻게 바꾸나? 어떤 증강이 언제 해로운가? | `book/part06-computer-vision/06-01-image-data.md` | 계획 |
-| 6.2 | 직접 만들기: CNN image classifier | L3 | 4.11, 5.2, 6.1 | 작은 CNN 분류기를 처음부터 학습하면 어떤 정확도가 나오고, 증강과 구조를 바꾸면 무엇이 달라지나? | `book/part06-computer-vision/06-02-build-cnn-classifier.md` | 계획 |
-| 6.3 | Vision Transformer와 Swin Transformer | L3 | 5.6 | 이미지를 패치로 잘라 Transformer에 넣으면 무엇이 좋고 무엇이 어렵나? Swin의 윈도 attention은 무엇을 바꾸나? | `book/part06-computer-vision/06-03-vit-swin.md` | 계획 |
-| 6.4 | backbone·neck·head | L3 | 5.2, 6.3 | 비전 모델은 어떤 부품으로 조립되나? 같은 backbone에 head만 바꿔 다른 과제를 푸는 것은 어떻게 가능한가? FPN은 크기가 다른 물체를 어떻게 다루나? | `book/part06-computer-vision/06-04-backbone-neck-head.md` | 계획 |
-| 6.5 | object detection I: box·IoU·anchor·NMS | L3 | 6.4 | 검출 모델은 무엇을 출력하나? 두 box가 얼마나 겹치는지는 IoU로 어떻게 재나? R-CNN 계열과 YOLO는 어떻게 다르고, anchor와 NMS는 무엇인가? 검출 모델의 loss(위치 loss·class loss, focal loss)는 어떻게 짜나? | `book/part06-computer-vision/06-05-detection-classic.md` | 계획 |
-| 6.6 | detection 평가: 예측-정답 matching과 AP·mAP | L3 | 3.8, 6.5 | 검출 결과가 "맞았다"는 기준은 무엇인가? IoU 0.5는 어디서 왔나? AP·mAP·AP50은 어떻게 계산되며, 문턱을 정해 낸 F1과 왜 직접 비교하면 안 되나? | `book/part06-computer-vision/06-06-detection-evaluation.md` | 계획 |
-| 6.7 | image segmentation | L3 | 6.5 | semantic·instance·panoptic 분할은 어떻게 다른가? Mask R-CNN과 SAM은 mask를 어떻게 내나? | `book/part06-computer-vision/06-07-segmentation.md` | 계획 |
-| 6.8 | segmentation 평가: mask IoU·mIoU·Dice·PQ | L3 | 6.6, 6.7 | mask IoU·mIoU·Dice·PQ는 각각 무엇을 재나? 검출 평가와 무엇이 같고 무엇이 다른가? | `book/part06-computer-vision/06-08-segmentation-evaluation.md` | 계획 |
-| 6.9 | label: 형식·품질·생산 | L3 | 3.6, 6.7 | box·polygon·mask 라벨은 어떻게 다르고 COCO 형식은 무엇인가? 라벨 오류는 학습과 평가에 어떤 영향을 주나? | `book/part06-computer-vision/06-09-labels.md` | 계획 |
-| 6.10 | object detection II: DETR 계열 | L4 | 5.6, 6.6 | 검출을 집합 예측으로 보면 무엇이 달라지나? object query와 Hungarian 매칭은 무엇인가? 같은 방식이 분할(Mask2Former)로 어떻게 이어지나? | `book/part06-computer-vision/06-10-detection-detr.md` | 계획 |
+| 6.1 | 이미지 데이터: preprocessing과 augmentation | L3 | 2.1, 4.6 | 해상도·채널·정규화·리사이즈는 모델 입력을 어떻게 바꾸나? 어떤 증강이 언제 해로운가? | `book/part06-computer-vision/06-01-image-data.md` | 초고 · Claude |
+| 6.2 | 직접 만들기: CNN image classifier | L3 | 4.11, 5.2, 6.1 | 작은 CNN 분류기를 처음부터 학습하면 어떤 정확도가 나오고, 증강과 구조를 바꾸면 무엇이 달라지나? | `book/part06-computer-vision/06-02-build-cnn-classifier.md` | 초고 · Claude |
+| 6.3 | Vision Transformer와 Swin Transformer | L3 | 5.6 | 이미지를 패치로 잘라 Transformer에 넣으면 무엇이 좋고 무엇이 어렵나? Swin의 윈도 attention은 무엇을 바꾸나? | `book/part06-computer-vision/06-03-vit-swin.md` | 초고 · Claude |
+| 6.4 | backbone·neck·head | L3 | 5.2, 6.3 | 비전 모델은 어떤 부품으로 조립되나? 같은 backbone에 head만 바꿔 다른 과제를 푸는 것은 어떻게 가능한가? FPN은 크기가 다른 물체를 어떻게 다루나? | `book/part06-computer-vision/06-04-backbone-neck-head.md` | 초고 · Claude |
+| 6.5 | object detection I: box·IoU·anchor·NMS | L3 | 6.4 | 검출 모델은 무엇을 출력하나? 두 box가 얼마나 겹치는지는 IoU로 어떻게 재나? R-CNN 계열과 YOLO는 어떻게 다르고, anchor와 NMS는 무엇인가? 검출 모델의 loss(위치 loss·class loss, focal loss)는 어떻게 짜나? | `book/part06-computer-vision/06-05-detection-classic.md` | 초고 · Claude |
+| 6.6 | detection 평가: 예측-정답 matching과 AP·mAP | L3 | 3.8, 6.5 | 검출 결과가 "맞았다"는 기준은 무엇인가? IoU 0.5는 어디서 왔나? AP·mAP·AP50은 어떻게 계산되며, 문턱을 정해 낸 F1과 왜 직접 비교하면 안 되나? | `book/part06-computer-vision/06-06-detection-evaluation.md` | 초고 · Claude |
+| 6.7 | image segmentation | L3 | 6.5 | semantic·instance·panoptic 분할은 어떻게 다른가? semantic segmentation 모델은 픽셀마다 class를 어떻게 내나? Mask R-CNN과 SAM은 mask를 어떻게 내나? | `book/part06-computer-vision/06-07-segmentation.md` | 초고 · Claude |
+| 6.8 | segmentation 평가: mask IoU·mIoU·Dice·PQ | L3 | 6.6, 6.7 | mask IoU·mIoU·Dice·PQ는 각각 무엇을 재나? 검출 평가와 무엇이 같고 무엇이 다른가? | `book/part06-computer-vision/06-08-segmentation-evaluation.md` | 초고 · Claude |
+| 6.9 | label: 형식·품질·생산 | L3 | 3.6, 6.6, 6.7 | box·polygon·mask 라벨은 어떻게 다르고 COCO 형식은 무엇인가? 라벨은 어떤 절차로 만들고 검수하나? 라벨 오류는 학습과 평가에 어떤 영향을 주나? | `book/part06-computer-vision/06-09-labels.md` | 초고 · Claude |
+| 6.10 | object detection II: DETR 계열 | L4 | 5.6, 5.7, 6.6, 6.7 | 검출을 집합 예측으로 보면 무엇이 달라지나? object query와 Hungarian 매칭은 무엇인가? 같은 방식이 분할(Mask2Former)로 어떻게 이어지나? | `book/part06-computer-vision/06-10-detection-detr.md` | 초고 · Claude |
 
 ## 7부. language model과 평가
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |

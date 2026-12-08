@@ -26,7 +26,7 @@ flowchart TB
 |---|---|---|---|
 | 문제 정의 | 무엇을 입력받아 무엇을 출력할지, 곧 task(과제)를 정한다. 몇 점이면 쓸 만한지 성공 기준도 정한다 | task와 목표 점수 | 1.2, [3.6](../part03-ml-basics/03-06-evaluation-design.md#1-평가를-이루는-다섯-부품) |
 | 데이터 수집 | 서비스에서 만날 입력과 닮은 데이터를 모으고, 깨지거나 잘못된 것을 걸러 낸다 | 원본 데이터 | 8.4 |
-| labeling | 데이터마다 정답인 label(라벨)을 붙인다 | label이 붙은 dataset(데이터셋) | 6.9 |
+| labeling | 데이터마다 정답인 label(라벨)을 붙인다 | label이 붙은 dataset(데이터셋) | [6.9](../part06-computer-vision/06-09-labels.md) |
 | 학습 | 데이터로 weight를 정한다 | weight를 담은 파일 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md), [4.11](../part04-deep-learning/04-11-build-training-loop.md) |
 | 평가 | 학습에 쓰지 않은 데이터로 성능을 재고 목표와 비교한다 | 점수와 틀린 사례 | [3.6](../part03-ml-basics/03-06-evaluation-design.md#1-평가를-이루는-다섯-부품), [3.7](../part03-ml-basics/03-07-precision-recall-f1.md#1-confusion-matrix) |
 | 배포 | 모델을 서비스에 올려 inference를 하게 한다 | 동작하는 서비스 | 13.1, 13.2 |
@@ -60,7 +60,7 @@ flowchart TB
 
 모델의 출력을 입력마다 붙은 정답인 label과 비교하며 배우는 방법을 supervised learning(지도 학습)이라고 한다(1.4). 이 방법을 쓰려면 데이터마다 label이 있어야 한다. label의 형식은 task를 따른다. image classification이면 사진마다 class(클래스) 하나를 붙이고, object detection이면 흠집마다 그것을 둘러싼 bounding box(경계 상자)와 class를 붙인다(1.2).
 
-label을 붙이는 일은 여러 사람이 맡을 수 있다. 개발자가 직접 붙이기도 하고, 분야 전문가나 온라인 크라우드소싱 플랫폼의 작업자에게 맡기기도 한다 [@Amershi2019]. 사람마다 「어느 정도부터 흠집인가」를 다르게 보면 label도 흔들린다. 그래서 기준을 글로 정해 두고 작업한다(6.9).
+label을 붙이는 일은 여러 사람이 맡을 수 있다. 개발자가 직접 붙이기도 하고, 분야 전문가나 온라인 크라우드소싱 플랫폼의 작업자에게 맡기기도 한다 [@Amershi2019]. 사람마다 「어느 정도부터 흠집인가」를 다르게 보면 label도 흔들린다. 그래서 기준을 글로 정해 두고 작업한다([6.9](../part06-computer-vision/06-09-labels.md#31-labeling-guideline)).
 
 > **주의** 널리 쓰는 공개 dataset에도 틀린 label이 있다. 자주 쓰이는 이미지·글·음성 dataset 10개의 평가용 데이터를 조사한 연구는, 평균 3.3% 이상이 틀린 label이고 ImageNet의 평가용 데이터에서는 6% 이상이라고 추정했다 [@Northcutt2021]. 평가용 데이터의 label이 틀리면 점수를 믿기 어렵고, 배포할 모델을 잘못 고를 수도 있다 [@Northcutt2021].
 

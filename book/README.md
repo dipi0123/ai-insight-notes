@@ -116,16 +116,16 @@
 
 ### 6부. computer vision 모델과 평가
 
-- 6.1 이미지 데이터: preprocessing과 augmentation · L3
-- 6.2 직접 만들기: CNN image classifier · L3
-- 6.3 Vision Transformer와 Swin Transformer · L3
-- 6.4 backbone·neck·head · L3
-- 6.5 object detection I: box·IoU·anchor·NMS · L3
-- 6.6 detection 평가: 예측-정답 matching과 AP·mAP · L3
-- 6.7 image segmentation · L3
-- 6.8 segmentation 평가: mask IoU·mIoU·Dice·PQ · L3
-- 6.9 label: 형식·품질·생산 · L3
-- 6.10 object detection II: DETR 계열 · L4
+- [6.1 이미지 데이터: preprocessing과 augmentation](part06-computer-vision/06-01-image-data.md) · L3
+- [6.2 직접 만들기: CNN image classifier](part06-computer-vision/06-02-build-cnn-classifier.md) · L3
+- [6.3 Vision Transformer와 Swin Transformer](part06-computer-vision/06-03-vit-swin.md) · L3
+- [6.4 backbone·neck·head](part06-computer-vision/06-04-backbone-neck-head.md) · L3
+- [6.5 object detection I: box·IoU·anchor·NMS](part06-computer-vision/06-05-detection-classic.md) · L3
+- [6.6 detection 평가: 예측-정답 matching과 AP·mAP](part06-computer-vision/06-06-detection-evaluation.md) · L3
+- [6.7 image segmentation](part06-computer-vision/06-07-segmentation.md) · L3
+- [6.8 segmentation 평가: mask IoU·mIoU·Dice·PQ](part06-computer-vision/06-08-segmentation-evaluation.md) · L3
+- [6.9 label: 형식·품질·생산](part06-computer-vision/06-09-labels.md) · L3
+- [6.10 object detection II: DETR 계열](part06-computer-vision/06-10-detection-detr.md) · L4
 
 ### 7부. language model과 평가
 

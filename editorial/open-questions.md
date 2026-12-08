@@ -46,3 +46,17 @@
 | OQ-038 | Krizhevsky 등(2012)의 network를 AlexNet이라 부르는 이름의 출처. 5.2는 이름 없이 「Krizhevsky 등의 network」로 썼다 | 5.2 | Howard 등(2017) §1의 「since AlexNet [19] popularized」 같은 문장을 근거 대장 사실로 더하면 §1 제목과 본문에 AlexNet을 쓸 수 있다 |
 | OQ-039 | Lin 등 「Network In Network」의 학회 판(ICLR 2014) 여부. 지금 참고문헌은 arXiv 2013(키 Lin2013) | 5.2 | ICLR 2014 proceedings나 OpenReview에서 채택 기록을 확인하고, 확인되면 키를 Lin2014·학회 ICLR로 바꾼다 |
 | OQ-040 | Mamba(Gu·Dao) 논문의 학회판(COLM 2024) 서지. 확인되면 참고문헌 키 Gu2023(arXiv, 2023)을 학회 연도 키로 바꿀지 정한다 | 5.9 | openreview.net의 COLM 2024 판 PDF나 학회 proceedings 쪽을 받아 판 머리·연도를 확인(조사 패스에서 HTTP 403) |
+| OQ-041 | inductive bias의 한국어 번역어로 「귀납 편향」이 자리 잡았는지(용어집 한국어 칸을 —로 두었다) | 6.3 | 허용 목록 안의 한국어 교과서·공식 용어집에서 번역어 확인 |
+| OQ-042 | YOLO v1 논문이 NMS로 얻었다고 쓴 mAP 향상 수치(6.5 §5.1에 넣을지) | 6.5 | Redmon 외 2016(YOLO v1) 본문에서 NMS 효과를 적은 문장과 수치를 찾아 조건과 함께 확인한다 |
+| OQ-044 | VOC 공식 devkit(MATLAB)의 detection matching 규칙이 Detectron 구현과 같은지: 정답 전체에서 IoU 최대를 고르고 이미 짝이 있으면 FP, 조건이 overlap > 0.5(초과), 넓이 +1, VOC2007 11점과 2010년부터의 모든 점 AP. 6.6 §1.4·§2.4·§3.2는 구현을 출처로 밝혀 썼다 | 6.6 | VOC devkit의 평가 코드(VOCevaldet.m 등)와 Everingham 외 2010·2015 본문을 받아 대조한다(PASCAL VOC 공식 사이트는 허용 목록 밖) |
+| OQ-045 | COCO가 IoU 0.5~0.95의 threshold 10개를 평균하는 까닭과, class 평균을 「AP」라 부르고 mAP와 구별하지 않는다는 공식 서술. 6.6 §2.3·§4.1은 평가 코드(cocoeval.py)와 논문의 보고 방식만으로 썼다 | 6.6 | cocodataset.org의 Detection Evaluation 페이지(허용 목록 밖)에서 지표 설명을 확인한다 |
+| OQ-046 | COCO 정답의 area 필드가 box 넓이가 아니라 segmentation 넓이인지(AP_S·AP_M·AP_L의 크기 기준). 6.6 §4.2는 「정답의 넓이」로만 썼다 | 6.6 | cocodataset.org의 annotation 형식 페이지(허용 목록 밖) 또는 cocoapi 문서에서 area 필드 정의를 확인한다 |
+| OQ-047 | Chen2018(DeepLab) TPAMI 판의 출판 연도·권호(2018, 40(4)) | 6.7 | TPAMI 판(DOI 10.1109/TPAMI.2017.2699184)의 서지 쪽을 받아 연도와 권호를 확인한다. 확인되지 않으면 키를 arXiv 2016 판으로 바꿀지 정한다 |
+| OQ-048 | PASCAL VOC·ADE20K의 공식 평가에서 mIoU를 데이터 전체 누적으로 내는지 이미지마다 평균하는지 | 6.8 | Everingham2015 전문(VOC segmentation 평가 절)과 각 benchmark 평가 코드를 받아 집계 문장을 찾는다 |
+| OQ-049 | Su·Deng·Fei-Fei 2012(AAAI HCOMP workshop)의 box 그리기 원 측정. 6.9 §1.2는 box 그리기 25.5초·품질 검증 9.0초·coverage 확인 7.8초를 Papadopoulos 등이 인용한 값으로만 썼다 | 6.9 | 원문(cs.stanford.edu, 허용 목록 밖)을 받아 표의 중앙값과 측정 조건을 확인한다 |
+| OQ-050 | Papadopoulos 등(2017)이 Russakovsky 등(CVPR 2015)의 box 그리기 시간을 12.3초로 인용한 근거. 받은 CVPR 본문 표 2의 draw-box 중앙값은 10.21초이고 6.9 §1.2는 10.21초만 썼다 | 6.9 | Russakovsky 등 CVPR 2015의 보충 자료를 받아 12.3초가 있는지 본다 |
+| OQ-051 | cocoapi의 rleFrPoly(좌표 5배 확대 후 경계 점)가 픽셀 중심 even-odd rasterize와 같은 mask를 내는지. 6.9 §1.3 「표준과 관례」는 「경계 픽셀이 다를 수 있다」까지만 썼다 | 6.9 | maskApi.c rleFrPoly를 Python으로 옮겨 합성 도형 polygon에서 픽셀 단위로 비교하거나, pycocotools가 설치된 환경에서 비교한다 |
+| OQ-052 | PASCAL VOC annotation guideline 원문(Winn·Everingham 2007)의 조항(꼭 맞는 box, 최소 크기, truncated·occluded·difficult 기준). 6.9 §3.1은 Everingham 외 2010의 요약까지만 썼다 | 6.9 | host.robots.ox.ac.uk의 guideline 문서(허용 목록 밖)를 받아 확인한다 |
+| OQ-053 | Hungarian algorithm의 단계와 계산 복잡도. 6.10 §2.3은 「DETR이 Hungarian algorithm으로 푼다」(Carion 등)까지만 쓰고 복잡도를 적지 않았다 | 6.10 | Kuhn 1955 원문(Naval Research Logistics Quarterly) 또는 표준 알고리즘 교과서의 할당 문제 절을 받아 단계와 복잡도 서술을 찾는다 |
+| OQ-054 | DETR 공식 구현이 부르는 scipy.optimize.linear_sum_assignment가 교과서식 Hungarian 단계가 아니라 수정한 Jonker-Volgenant(최단 증가 경로) 알고리즘이라는 사실을 6.10 §2.3에 쓸지 | 6.10 | SciPy 문서(linear_sum_assignment)의 참고문헌 키를 정하고, Crouse 2016(IEEE TAES) 원문을 받아 대조한다 |
+| OQ-055 | DINO(Zhang 등)의 학회판(ICLR 2023) 여부. 6.10은 arXiv 2022판으로 @Zhang2022를 인용했다 | 6.10 | OpenReview 또는 ICLR 2023 proceedings 페이지에서 학회판을 확인하고, 맞으면 키·연도를 고친다 |

@@ -17,7 +17,7 @@
 | 방법 | 모자란 것 | 어느 weight를 바꾸고 무엇을 공유·고정하나 | 이 장 | 뒤에서 |
 |---|---|---|---|---|
 | semi-supervised learning | label이 일부 예제에만 있다 | supervised learning과 같다. 바뀌는 것은 학습 데이터다(label 없는 예제에 모델이 붙인 label) | §2 | 9.6 |
-| multi-task learning | task마다 따로 배우면 다른 task의 학습 신호를 쓰지 못한다 | 공유 layer(층)는 모든 task의 loss(손실)로, task별 head는 자기 task의 loss로만 바뀐다 | §3 | 6.4, 6.5 |
+| multi-task learning | task마다 따로 배우면 다른 task의 학습 신호를 쓰지 못한다 | 공유 layer(층)는 모든 task의 loss(손실)로, task별 head는 자기 task의 loss로만 바뀐다 | §3 | [6.4 §3.2](../part06-computer-vision/06-04-backbone-neck-head.md#32-feature는-얼마나-옮겨지나), [6.5 §6](../part06-computer-vision/06-05-detection-classic.md#6-loss)(한 detector 안의 여러 loss) |
 | continual learning | 옛 데이터를 다시 모두 쓸 수 없다 | 하나의 weight를 새 task의 loss가 덮어쓴다 | §4 | 9.5, 13.6 |
 | federated learning | 데이터를 한곳에 모을 수 없다 | 기기마다 같은 weight의 사본을 고치고, server가 그것들을 평균한다 | §5 | distributed training(분산 학습)과의 차이는 12.7 |
 | active learning | label을 붙일 예산이 적다 | supervised learning과 같다. 바뀌는 것은 label을 붙일 예제의 선택이다 | §6 | 14.4 |
@@ -133,7 +133,7 @@ threshold를 낮추면 더 많은 예측이 pseudo-label이 된다. 같은 실�
 
 ### 2.5 FixMatch: 확신도와 augmentation을 함께 쓴다
 
-FixMatch는 약하게 증강한 label 없는 이미지에 대한 모델 예측으로 pseudo-label을 만들고, 모델이 높은 확신으로 예측할 때만 그 pseudo-label을 남긴다 [@Sohn2020]. 그다음 같은 이미지를 강하게 증강한 입력이 그 pseudo-label을 예측하도록 학습한다 [@Sohn2020]. weak augmentation(약한 증강)은 표준적인 뒤집기와 이동이고, strong augmentation(강한 증강)에는 RandAugment·CTAugment와 Cutout을 쓴다 [@Sohn2020]. strong augmentation 입력의 예측을 pseudo-label에 맞출 때는 cross-entropy(교차 엔트로피) loss를 쓴다 [@Sohn2020]. data augmentation은 [4.6장 §3](../part04-deep-learning/04-06-regularization-normalization.md#3-data-augmentation)과 6.1장에서 자세히 본다.
+FixMatch는 약하게 증강한 label 없는 이미지에 대한 모델 예측으로 pseudo-label을 만들고, 모델이 높은 확신으로 예측할 때만 그 pseudo-label을 남긴다 [@Sohn2020]. 그다음 같은 이미지를 강하게 증강한 입력이 그 pseudo-label을 예측하도록 학습한다 [@Sohn2020]. weak augmentation(약한 증강)은 표준적인 뒤집기와 이동이고, strong augmentation(강한 증강)에는 RandAugment·CTAugment와 Cutout을 쓴다 [@Sohn2020]. strong augmentation 입력의 예측을 pseudo-label에 맞출 때는 cross-entropy(교차 엔트로피) loss를 쓴다 [@Sohn2020]. data augmentation은 [4.6장 §3](../part04-deep-learning/04-06-regularization-normalization.md#3-data-augmentation)과 [6.1장 §4](../part06-computer-vision/06-01-image-data.md#4-이미지-augmentation)에서 자세히 본다.
 
 pseudo-label을 남길 확신도 threshold $\tau$는 scalar(스칼라) hyperparameter(하이퍼파라미터)다 [@Sohn2020]. ImageNet을 뺀 실험에서 FixMatch는 label 수와 dataset(데이터셋)에 관계없이 같은 hyperparameter를 썼고, threshold는 $\tau = 0.95$였다 [@Sohn2020]. 학습 초기에는 최대 예측 확률이 보통 $\tau$보다 낮고, 학습이 진행되어 예측이 더 확신에 차면 $\tau$를 넘는 경우가 잦아진다 [@Sohn2020]. 그래서 threshold를 고정해 두어도 학습이 진행될수록 pseudo-label을 받는 예제가 늘어난다.
 
@@ -194,7 +194,7 @@ $$1 \times (0.2, -0.4) + 0.5 \times (-0.6, -0.2) = (-0.1, -0.5)$$
 
 Whisper 논문은 transfer가 규모에 따라 달라짐을 보였다. 적당한 compute(계산량)로 학습한 작은 모델에서는 task와 언어 사이에 negative transfer가 있어, 같은 compute의 English 전용 모델보다 여러 task를 함께 배운 모델이 못했다 [@Radford2023]. 규모가 커지면 multitask·multilingual 모델이 더 좋아져, 가장 큰 모델들은 English 전용 학습보다 나았다 [@Radford2023]. 논문은 이를 다른 task에서 온 positive transfer(긍정적 전이)로 본다 [@Radford2023]. 이 비교는 zero-shot English 음성 인식 benchmark의 평균으로 쟀다 [@Radford2023]. 함께 배운 모델은 compute의 65%만 English 음성 인식 task에 썼으므로, 그만큼 맞춰 비교했다 [@Radford2023].
 
-backbone과 head로 나눈 이미지 모델은 6.4장, 여러 loss를 함께 쓰는 detection model(검출 모델)은 6.5장에서 본다.
+backbone과 head로 나눈 이미지 모델은 [6.4장](../part06-computer-vision/06-04-backbone-neck-head.md#1-세-부품), 여러 loss를 함께 쓰는 detection model(검출 모델)은 [6.5장](../part06-computer-vision/06-05-detection-classic.md#6-loss)에서 본다.
 
 ## 4. continual learning
 
@@ -466,7 +466,7 @@ active learning으로 고른 데이터를 test set으로 쓰면 안 된다. 고�
 | semi-supervised learning과 weak supervision | semi-supervised learning은 정답이 일부 예제에만 있고 나머지에는 없는 설정이다. weak supervision(약한 지도)은 정답을 싸지만 잡음이 많은 출처에서 얻는다. 앞은 label이 일부 예제에만 있다는 축이고, 뒤는 label의 질이 낮다는 축이다. pseudo-label은 사람이 아니라 모델의 예측에서 얻어 틀릴 수 있는 정답이라 [3.3장 §6.1](03-03-learning-signals.md#61-덜-깨끗하지만-훨씬-많은-정답) 표에서는 weak supervision의 한 출처로 나온다. self-training은 정답 없는 예제를 그 pseudo-label로 채워 함께 쓰므로 semi-supervised learning이다. 한 방법이 두 축에 함께 걸칠 수 있다. 자세한 비교는 [3.3장 「헷갈리기 쉬운 점」](03-03-learning-signals.md#헷갈리기-쉬운-점)에 있다 |
 | self-training과 self-supervised learning | self-training의 정답은 모델 자신의 예측(pseudo-label)이고, 모델이 틀리면 정답도 틀린다. self-supervised learning(자기지도 학습)의 정답은 데이터에서 규칙으로 떼어 낸 것이라 모델의 예측과 상관없다([3.3장 §4](03-03-learning-signals.md#4-self-supervised-learning-데이터에서-정답을-만든다)) |
 | continual learning과 online learning | online learning은 쓰는 동안 새 데이터로 모델을 계속 고치는 방식이다. continual learning은 앞서 배운 것을 잊지 않으면서 이어서 배우는 것을 문제로 삼는다. task 단위로 데이터를 받아 여러 번 반복해 학습하는 설정이 흔하다(§4.1) |
-| multi-task learning과 여러 loss의 합 | 이 책의 multi-task learning은 공유 parameter로 여러 task를 함께 배우는 것이다. 한 task 안에서 여러 loss를 더하는 경우(예: 검출의 위치 loss와 class loss)는 [4.4장 §5](../part04-deep-learning/04-04-loss-functions.md#5-여러-loss를-더하기)와 6.5장에서 본다. Ruder처럼 둘을 같은 이름으로 넓게 부르는 문헌도 있다(「표준과 관례」) |
+| multi-task learning과 여러 loss의 합 | 이 책의 multi-task learning은 공유 parameter로 여러 task를 함께 배우는 것이다. 한 task 안에서 여러 loss를 더하는 경우(예: 검출의 위치 loss와 class loss)는 [4.4장 §5](../part04-deep-learning/04-04-loss-functions.md#5-여러-loss를-더하기)와 [6.5장](../part06-computer-vision/06-05-detection-classic.md#65-한-detector의-loss-합치기)에서 본다. Ruder처럼 둘을 같은 이름으로 넓게 부르는 문헌도 있다(「표준과 관례」) |
 | federated learning과 distributed training | federated learning은 데이터를 기기에 둔 채 weight만 모은다. 데이터가 non-IID이고 통신이 비싸다. distributed training은 한 data center 안에서 데이터와 계산을 여러 장치로 나눠 빨리 학습하는 것이다(12.7장) |
 | active learning과 reinforcement learning의 exploration | active learning은 어느 예제에 label을 물을지 고르고, 받은 label로 supervised learning을 한다. reinforcement learning(RL, 강화 학습)의 exploration(탐색)은 reward(보상)를 더 얻으려고 해 보지 않은 action(행동)을 시도하는 것이다([3.3장 §5](03-03-learning-signals.md#5-reinforcement-learning-정답-대신-reward)) |
 | replay와 joint training | joint training은 모든 task의 데이터를 처음부터 함께 쓴다. replay는 새 task를 배울 때 옛 데이터의 일부만 다시 섞는다. replay의 성능은 joint training이 상한이다(§4.5) |

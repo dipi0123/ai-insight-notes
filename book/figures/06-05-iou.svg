@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 470" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">두 box의 IoU와 GIoU 손 계산</title>
+  <desc id="d">좌표 0에서 6까지의 격자 위에 box A = (0, 0, 4, 4)(파랑)와 box B = (2, 2, 6, 6)(빨강)이 있다. 원점은 왼쪽 위이고 y는 아래로 커진다. 겹친 보라색 정사각형 (2, 2, 4, 4)가 교집합으로 넓이 4다. 합집합은 16 + 16 − 4 = 28이고 IoU는 4/28, 약 0.143이다. 두 box를 둘러싸는 가장 작은 box C = (0, 0, 6, 6)(회색 점선)의 넓이는 36이고, GIoU는 4/28 − (36 − 28)/36, 약 −0.079다.</desc>
+  <rect width="360" height="470" fill="#ffffff"/>
+  <text x="12" y="24" font-size="15" font-weight="600" fill="#1f2937">IoU 손 계산</text>
+  <g font-size="14" fill="#374151" text-anchor="middle">
+    <text x="60" y="52">0</text>
+    <text x="140" y="52">2</text>
+    <text x="220" y="52">4</text>
+    <text x="300" y="52">6</text>
+    <text x="330" y="52" fill="#6b7280">x</text>
+  </g>
+  <g font-size="14" fill="#374151" text-anchor="end">
+    <text x="50" y="65">0</text>
+    <text x="50" y="145">2</text>
+    <text x="50" y="225">4</text>
+    <text x="50" y="305">6</text>
+    <text x="50" y="330" fill="#6b7280">y</text>
+  </g>
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="60" y1="60" x2="60" y2="300"/>
+    <line x1="100" y1="60" x2="100" y2="300"/>
+    <line x1="140" y1="60" x2="140" y2="300"/>
+    <line x1="180" y1="60" x2="180" y2="300"/>
+    <line x1="220" y1="60" x2="220" y2="300"/>
+    <line x1="260" y1="60" x2="260" y2="300"/>
+    <line x1="300" y1="60" x2="300" y2="300"/>
+    <line x1="60" y1="60" x2="300" y2="60"/>
+    <line x1="60" y1="100" x2="300" y2="100"/>
+    <line x1="60" y1="140" x2="300" y2="140"/>
+    <line x1="60" y1="180" x2="300" y2="180"/>
+    <line x1="60" y1="220" x2="300" y2="220"/>
+    <line x1="60" y1="260" x2="300" y2="260"/>
+    <line x1="60" y1="300" x2="300" y2="300"/>
+  </g>
+  <rect x="60" y="60" width="160" height="160" fill="#2563eb" fill-opacity="0.15" stroke="#2563eb" stroke-width="3"/>
+  <rect x="140" y="140" width="160" height="160" fill="#dc2626" fill-opacity="0.15" stroke="#dc2626" stroke-width="3"/>
+  <rect x="140" y="140" width="80" height="80" fill="#7c3aed" fill-opacity="0.45"/>
+  <rect x="58" y="58" width="244" height="244" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="76" y="88" font-size="15" font-weight="700" fill="#2563eb">A</text>
+  <text x="280" y="290" font-size="15" font-weight="700" fill="#dc2626" text-anchor="end">B</text>
+  <text x="180" y="185" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="290" y="88" font-size="15" font-weight="700" fill="#6b7280" text-anchor="end">C</text>
+  <g font-size="14" fill="#1f2937">
+    <text x="20" y="340">교집합 A ∩ B = 2 × 2 = 4</text>
+    <text x="20" y="364">합집합 A ∪ B = 16 + 16 − 4 = 28</text>
+    <text x="20" y="388">IoU = 4 / 28 ≈ 0.143</text>
+    <text x="20" y="416">둘러싸는 box C = 6 × 6 = 36</text>
+    <text x="20" y="440">GIoU = 4/28 − (36 − 28)/36 ≈ −0.079</text>
+  </g>
+  <text x="20" y="462" font-size="14" fill="#6b7280">A = (0, 0, 4, 4), B = (2, 2, 6, 6), xyxy</text>
+</svg>

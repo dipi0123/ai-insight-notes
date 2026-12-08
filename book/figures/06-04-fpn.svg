@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">FPN의 세 경로</title>
+  <desc id="d">왼쪽 열은 backbone의 bottom-up pathway다. 아래의 C2가 가장 크고, stride 2로 줄어 C3, C4가 된다. 가운데 열은 top-down pathway다. C4에 1×1 convolution을 걸어 가장 거친 map에서 시작하고, 2배 nearest upsampling으로 키워 한 level 아래로 내려간다. 각 level에서는 C를 1×1 convolution으로 channel d로 맞춘 lateral connection과 원소별로 더한다. 합마다 3×3 convolution을 걸어 오른쪽 열의 출력 P4, P3, P2를 낸다. 정사각형의 크기는 feature map의 가로세로 크기를 나타낸다.</desc>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
+  <rect width="360" height="400" fill="#ffffff"/>
+  <text x="12" y="22" font-size="15" font-weight="600" fill="#1f2937">FPN: bottom-up · top-down · lateral</text>
+  <text x="90" y="52" font-size="14" fill="#374151" text-anchor="middle">bottom-up</text>
+  <text x="215" y="52" font-size="14" fill="#374151" text-anchor="middle">top-down</text>
+  <text x="305" y="52" font-size="14" fill="#374151" text-anchor="middle">출력</text>
+  <!-- bottom-up: C2(64) · C3(40) · C4(24) -->
+  <rect x="78" y="83" width="24" height="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="70" y="175" width="40" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="58" y="288" width="64" height="64" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="44" y="100" font-size="14" font-weight="600" fill="#1d4ed8" text-anchor="end">C4</text>
+  <text x="44" y="200" font-size="14" font-weight="600" fill="#1d4ed8" text-anchor="end">C3</text>
+  <text x="44" y="325" font-size="14" font-weight="600" fill="#1d4ed8" text-anchor="end">C2</text>
+  <line x1="90" y1="286" x2="90" y2="219" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="90" y1="173" x2="90" y2="111" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="97" y="256" font-size="14" fill="#4b5563">stride 2</text>
+  <text x="97" y="146" font-size="14" fill="#4b5563">stride 2</text>
+  <!-- lateral 1×1 -->
+  <line x1="104" y1="95" x2="209" y2="95" stroke="#059669" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="112" y1="195" x2="201" y2="195" stroke="#059669" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="124" y1="320" x2="201" y2="320" stroke="#059669" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="158" y="88" font-size="14" fill="#047857" text-anchor="middle">1×1</text>
+  <text x="158" y="188" font-size="14" fill="#047857" text-anchor="middle">1×1</text>
+  <text x="162" y="313" font-size="14" fill="#047857" text-anchor="middle">1×1</text>
+  <!-- top-down: 시작점과 덧셈 -->
+  <circle cx="215" cy="95" r="5" fill="#d97706"/>
+  <circle cx="215" cy="195" r="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <path d="M209,195 H221 M215,189 V201" stroke="#d97706" stroke-width="2"/>
+  <circle cx="215" cy="320" r="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <path d="M209,320 H221 M215,314 V326" stroke="#d97706" stroke-width="2"/>
+  <line x1="215" y1="101" x2="215" y2="181" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="215" y1="208" x2="215" y2="306" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="222" y="146" font-size="14" fill="#b45309">2배</text>
+  <text x="222" y="262" font-size="14" fill="#b45309">2배</text>
+  <!-- 출력 3×3 -->
+  <line x1="221" y1="95" x2="289" y2="95" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="228" y1="195" x2="281" y2="195" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="228" y1="320" x2="269" y2="320" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="256" y="88" font-size="14" fill="#374151" text-anchor="middle">3×3</text>
+  <text x="254" y="188" font-size="14" fill="#374151" text-anchor="middle">3×3</text>
+  <text x="248" y="313" font-size="14" fill="#374151" text-anchor="middle">3×3</text>
+  <rect x="293" y="83" width="24" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="285" y="175" width="40" height="40" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="273" y="288" width="64" height="64" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="305" y="128" font-size="14" font-weight="600" fill="#b45309" text-anchor="middle">P4</text>
+  <text x="305" y="236" font-size="14" font-weight="600" fill="#b45309" text-anchor="middle">P3</text>
+  <text x="305" y="373" font-size="14" font-weight="600" fill="#b45309" text-anchor="middle">P2</text>
+</svg>

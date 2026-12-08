@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 612" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">ViT-B/16의 shape 흐름</title>
+  <desc id="d">ViT-B/16이 224×224 이미지 하나의 묶음을 class 1000개의 logit으로 바꾸는 과정을 위에서 아래로 그렸다. 이미지 (B, 3, 224, 224)를 16×16 patch 196개로 잘라 모든 patch에 같은 Linear를 걸면 (B, 196, 768)이 된다. 맨 앞에 학습하는 class token 하나를 붙여 (B, 197, 768)이 되고, 위치마다 학습하는 position embedding (197, 768)을 더한 것이 z₀이다. pre-norm Transformer block 12개를 지나도 shape는 (B, 197, 768) 그대로다. 마지막 LayerNorm 뒤 위치 0, 곧 class token 자리의 vector (B, 768)만 꺼내 head에 넣어 logit (B, 1000)을 낸다. token 줄에서 주황 칸은 class token, 파란 칸은 patch token이다.</desc>
+  <rect width="360" height="612" fill="#ffffff"/>
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+  <text x="12" y="24" font-size="15" fill="#1f2937" text-anchor="start" font-weight="600">ViT-B/16: 이미지에서 logit까지</text>
+  <rect x="12" y="46" width="336" height="30" rx="4" fill="#f3f4f6" stroke="#1f2937"/>
+  <text x="20" y="66" font-size="14" fill="#1f2937" text-anchor="start">이미지 (B, 3, 224, 224)</text>
+  <line x1="30" y1="80" x2="30" y2="126" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="44" y="102" font-size="14" fill="#374151" text-anchor="start">16×16 patch 196개로 잘라 같은 Linear로</text>
+  <rect x="12" y="132" width="336" height="30" rx="4" fill="#f3f4f6" stroke="#1f2937"/>
+  <rect x="200" y="139" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="218" y="139" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="236" y="139" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="254" y="139" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="272" y="139" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="290" y="139" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="316" y="152" font-size="14" fill="#1f2937" text-anchor="middle">…</text>
+  <rect x="326" y="139" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="20" y="152" font-size="14" fill="#1f2937" text-anchor="start">(B, 196, 768)</text>
+  <line x1="30" y1="166" x2="30" y2="212" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="44" y="188" font-size="14" fill="#374151" text-anchor="start">맨 앞에 class token 하나를 붙인다</text>
+  <rect x="12" y="218" width="336" height="30" rx="4" fill="#f3f4f6" stroke="#1f2937"/>
+  <rect x="200" y="225" width="14" height="16" fill="#fed7aa" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="218" y="225" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="236" y="225" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="254" y="225" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="272" y="225" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="290" y="225" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="316" y="238" font-size="14" fill="#1f2937" text-anchor="middle">…</text>
+  <rect x="326" y="225" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="20" y="238" font-size="14" fill="#1f2937" text-anchor="start">(B, 197, 768)</text>
+  <line x1="30" y1="252" x2="30" y2="298" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="44" y="274" font-size="14" fill="#374151" text-anchor="start">position embedding (197, 768)을 더한다</text>
+  <rect x="12" y="304" width="336" height="30" rx="4" fill="#f3f4f6" stroke="#1f2937"/>
+  <rect x="200" y="311" width="14" height="16" fill="#fed7aa" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="218" y="311" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="236" y="311" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="254" y="311" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="272" y="311" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="290" y="311" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="316" y="324" font-size="14" fill="#1f2937" text-anchor="middle">…</text>
+  <rect x="326" y="311" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="20" y="324" font-size="14" fill="#1f2937" text-anchor="start">z₀ (B, 197, 768)</text>
+  <line x1="30" y1="338" x2="30" y2="384" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="44" y="360" font-size="14" fill="#374151" text-anchor="start">pre-norm Transformer block × 12</text>
+  <rect x="12" y="390" width="336" height="30" rx="4" fill="#f3f4f6" stroke="#1f2937"/>
+  <rect x="200" y="397" width="14" height="16" fill="#fed7aa" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="218" y="397" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="236" y="397" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="254" y="397" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="272" y="397" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <rect x="290" y="397" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="316" y="410" font-size="14" fill="#1f2937" text-anchor="middle">…</text>
+  <rect x="326" y="397" width="14" height="16" fill="#bfdbfe" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="20" y="410" font-size="14" fill="#1f2937" text-anchor="start">(B, 197, 768)</text>
+  <line x1="30" y1="424" x2="30" y2="470" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="44" y="446" font-size="14" fill="#374151" text-anchor="start">마지막 LayerNorm, 위치 0만 꺼낸다</text>
+  <rect x="12" y="476" width="336" height="30" rx="4" fill="#f3f4f6" stroke="#1f2937"/>
+  <rect x="200" y="483" width="14" height="16" fill="#fed7aa" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="20" y="496" font-size="14" fill="#1f2937" text-anchor="start">(B, 768)</text>
+  <line x1="30" y1="510" x2="30" y2="556" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="44" y="532" font-size="14" fill="#374151" text-anchor="start">head(Linear 768 → 1000)</text>
+  <rect x="12" y="562" width="336" height="30" rx="4" fill="#f3f4f6" stroke="#1f2937"/>
+  <text x="20" y="582" font-size="14" fill="#1f2937" text-anchor="start">logit (B, 1000)</text>
+</svg>

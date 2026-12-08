@@ -244,7 +244,7 @@ print((out - ref).abs().max().item(), (A - ref_A).abs().max().item())
 
 $T_q = 3$, $T_k = 5$에서 attention weight는 `(2, 3, 5)`, 출력은 `(2, 3, 8)`이다. 출력 길이는 query 쪽 길이 3을 따르고, key·value 쪽 길이 5는 attention weight의 마지막 축에만 남는다. `nn.MultiheadAttention`과 출력은 $1.8 \times 10^{-7}$, attention weight는 $3.0 \times 10^{-8}$ 차이로 맞았다. 이 module이 돌려주는 attention weight는 기본으로 head에 걸쳐 평균한 `(N, L, S)`라서 [@PyTorch2026p], head가 하나인 여기서는 head 축 없이 `(2, 3, 5)`로 나왔다.
 
-cross-attention은 뒤 장에서 다시 나온다. encoder와 decoder를 Transformer로 만든 구조는 [5.7장 §4](05-07-encoder-decoder.md#4-encoder-decoder-t5형), object detection(객체 검출)을 하는 DETR은 6.10장, vision-language model(VLM, 비전-언어 모델)은 11.2장에서 본다.
+cross-attention은 뒤 장에서 다시 나온다. encoder와 decoder를 Transformer로 만든 구조는 [5.7장 §4](05-07-encoder-decoder.md#4-encoder-decoder-t5형), object detection(객체 검출)을 하는 DETR은 [6.10장 §3.1](../part06-computer-vision/06-10-detection-detr.md#31-세-부품), vision-language model(VLM, 비전-언어 모델)은 11.2장에서 본다.
 
 > **핵심** self-attention과 cross-attention은 같은 계산이다. 다른 것은 query와 key·value를 어디서 가져오느냐다. attention weight는 `(T_q, T_k)`이고 출력 길이는 query 쪽을 따른다.
 
@@ -462,7 +462,7 @@ for T in (128, 512, 2048, 8192):
 
 긴 sequence에서는 이 $T^2$가 비용의 중심이 된다. Dao 등은 self-attention의 시간과 메모리 복잡도가 sequence 길이의 제곱이라 Transformer가 긴 sequence에서 느리고 메모리를 많이 쓴다고 쓴다 [@Dao2022]. 피하는 길은 여럿이다.
 
-- **보는 범위를 줄인다.** Vaswani 등은 아주 긴 sequence에서는 self-attention이 출력 위치를 중심으로 한 크기 $r$의 주변만 보도록 제한할 수 있다고 쓴다 [@Vaswani2017]. 그러면 최대 경로 길이가 $O(n/r)$로 늘어나고, 원 논문은 이것을 후속 연구로 남겼다 [@Vaswani2017]. 이미지에서 창 안의 위치만 보는 구조는 6.3장에서 본다.
+- **보는 범위를 줄인다.** Vaswani 등은 아주 긴 sequence에서는 self-attention이 출력 위치를 중심으로 한 크기 $r$의 주변만 보도록 제한할 수 있다고 쓴다 [@Vaswani2017]. 그러면 최대 경로 길이가 $O(n/r)$로 늘어나고, 원 논문은 이것을 후속 연구로 남겼다 [@Vaswani2017]. 이미지를 겹치지 않는 창으로 나눠 창 안의 위치끼리만 보는 구조는 [6.3장 §4](../part06-computer-vision/06-03-vit-swin.md#4-swin-창-안에서만-attention)에서 본다.
 - **score를 메모리에 다 두지 않는다.** FlashAttention은 계산을 작은 조각으로 나눠, 큰 $T \times T$ attention matrix를 graphics processing unit(GPU, 그래픽 처리 장치)의 주 메모리에 쓰고 읽지 않는 exact attention 알고리즘으로, 근사가 아니다 [@Dao2022]. forward에서 softmax의 분모에 해당하는 값을 저장해 두고 backward에서 attention을 다시 계산하므로, 표준 attention보다 메모리를 덜 쓰고 그 메모리가 sequence 길이 $T$에 선형이다 [@Dao2022]. §7.2의 「저장하거나 다시 계산한다」에서 다시 계산하는 쪽을 고른 셈이다. 이런 구현은 13.2장에서 본다. §7.3과 같은 조건의 CPU 실행을 `torch.profiler`로 보면, PyTorch 2.11.0의 SDPA는 CPU용 flash attention 연산 `aten::_scaled_dot_product_flash_attention_for_cpu`를 불렀다. 근사 없이 모든 score를 계산하므로, §7.3에서 SDPA 시간의 slope도 직접 구현처럼 2에 가까웠다.
 - **생성에서 앞 계산을 다시 쓴다.** 한 token씩 생성할 때 쓰는 KV cache는 7.2장에서 본다.
 - **attention을 쓰지 않는다.** 길이에 따라 state를 차례로 갱신하는 state space model(상태 공간 모델)은 [5.9장 §8](05-09-other-architectures.md#8-rnntransformerssm-비교)에서 attention과 비교한다.
@@ -478,7 +478,7 @@ for T in (128, 512, 2048, 8192):
 | $d_k$·$d_h$·`D` | `D`는 모델의 hidden 크기다. $d_k$는 query와 key의 차원으로 $\sqrt{d_k}$의 그 값이다. multi-head에서는 head 하나의 차원 $d_h = D/h$가 $d_k$다. 그래서 multi-head attention은 $\sqrt{D}$가 아니라 $\sqrt{d_h}$로 나눈다 |
 | attention head와 head | attention head는 multi-head attention 안에서 나란히 계산하는 attention 하나다. 용어집의 head는 모델 끝에서 최종 출력을 만드는 부분으로, 다른 개념이다 |
 | mask의 True | `F.scaled_dot_product_attention`의 `attn_mask`는 True가 참여, `nn.MultiheadAttention`의 `attn_mask`와 `key_padding_mask`는 True가 막음이다(§5.2) |
-| attention의 mask와 segmentation의 mask | attention의 mask는 score의 어느 칸을 softmax 전에 막을지 정하는 입력이다. segmentation(분할)이 출력하는 mask는 사진에서 한 물체나 한 class(클래스)에 속한 픽셀을 표시한 것으로(6.7장), 다른 개념이다 |
+| attention의 mask와 segmentation의 mask | attention의 mask는 score의 어느 칸을 softmax 전에 막을지 정하는 입력이다. segmentation(분할)이 출력하는 mask는 사진에서 한 물체나 한 class(클래스)에 속한 픽셀을 표시한 것으로([6.7장](../part06-computer-vision/06-07-segmentation.md#11-세-출력-tensor)), 다른 개념이다 |
 | attention weight를 설명으로 읽기 | Vaswani 등은 self-attention이 더 해석하기 쉬운 모델을 낳을 수 있다고 쓰고 head마다 다른 일을 하는 듯한 attention 분포를 예로 보인다 [@Vaswani2017]. Jain·Wallace는 RNN encoder를 쓴 text classification(텍스트 분류) 등의 task(과제)에서 학습된 attention weight가 gradient 기반 중요도와 자주 상관이 없고, 매우 다른 attention 분포가 같은 예측을 낼 수 있다고 보고했다 [@Jain2019]. Wiegreffe·Pinter는 그 결론이 설명의 정의와 실험 가정에 달려 있다고 반론했다 [@Wiegreffe2019]. 두 논문의 실험은 주로 RNN 기반 모델에서 한 것이다. 모델의 판단을 설명하는 방법은 15.3장에서 본다 |
 
 > **표준과 관례** attention의 이름과 기호는 문헌마다 다르다. Vaswani 등은 학습한 projection 뒤의 scaled dot-product attention과 그것을 $h$번 나란히 한 multi-head attention을 나눠 부르고, query·key 차원을 $d_k$, value 차원을 $d_v$로 쓴다 [@Vaswani2017]. PyTorch는 query 길이를 $L$, key·value 길이를 $S$로 쓰고 [@PyTorch2026p], `nn.MultiheadAttention`의 이름에는 self-attention인지 cross-attention인지가 들어 있지 않다. 원 논문은 query가 decoder에서, key·value가 encoder 출력에서 오는 layer를 encoder-decoder attention이라 부르고 [@Vaswani2017], 이 책은 query와 key·value가 다른 sequence에서 오는 attention을 모두 cross-attention이라 부른다. 이 책은 head 하나의 차원을 $d_h = D/h$, query 쪽 길이를 $T_q$, key·value 쪽 길이를 $T_k$로 쓴다. causal mask와 padding mask는 PyTorch 문서도 쓰는 이름이고 [@PyTorch2026p], 원 논문은 앞의 것을 masking으로 부른다 [@Vaswani2017]. PyTorch의 인자 이름은 `is_causal`과 `key_padding_mask`다 [@PyTorch2026p].

@@ -29,7 +29,7 @@ normalization은 이름이 비슷하지만 하는 일이 다르다. Google의 �
 
 [2.3장 §4.5](../part02-math-and-tools/02-03-probability-statistics.md#45-sample-mean-표본으로-expectation-어림하기)의 standardization은 데이터에서 sample mean(표본 평균)을 빼고 standard deviation으로 나눠 평균 0, standard deviation 1로 맞추는 일이었다. [3.2장 「바꿔 보기」](../part03-ml-basics/03-02-build-linear-regression.md#바꿔-보기)에서는 feature 하나를 1000배 했을 때 standardization이 condition number(조건수)를 1로 만들어 learning rate(학습률)의 경계를 넓히는 것을 보았다.
 
-이런 입력 normalization은 모델에 넣기 전의 전처리다. 평균과 standard deviation도 데이터에서 배우는 값이므로 training set(학습 세트)에서만 구하고, 같은 값을 validation set(검증 세트)·test set(테스트 세트)·배포 입력에 그대로 쓴다([3.4장 §6.5](../part03-ml-basics/03-04-data-splits.md#65-막는-규칙)). 이미지의 channel(채널)마다 쓰는 normalization 값은 6.1장에서 본다.
+이런 입력 normalization은 모델에 넣기 전의 전처리다. 평균과 standard deviation도 데이터에서 배우는 값이므로 training set(학습 세트)에서만 구하고, 같은 값을 validation set(검증 세트)·test set(테스트 세트)·배포 입력에 그대로 쓴다([3.4장 §6.5](../part03-ml-basics/03-04-data-splits.md#65-막는-규칙)). 이미지의 channel(채널)마다 쓰는 normalization 값은 [6.1장 §3.1](../part06-computer-vision/06-01-image-data.md#31-channel마다-train-통계로)에서 본다.
 
 normalization layer는 모델 안에 있다. forward pass(순전파)마다 layer 사이의 값, 곧 activation을 normalize하고, 학습되는 parameter를 가진다. [2.6장 §4.4](../part02-math-and-tools/02-06-dev-environment.md#44-safetensors-코드를-실행하지-않는-weight-파일)에서 checkpoint(체크포인트) 파일 안에 본 normalization weight가 이 layer의 parameter다. 이 장의 §4·§5가 이 layer를 본다.
 
@@ -213,7 +213,7 @@ print((label(scaled) != label(X)).float().mean().item())
 
 augmentation은 training set을 늘리는 일이다. validation set과 test set은 모델이 실제로 받을 입력을 대표해야 하므로 변환하지 않는다. 변환의 종류와 세기도 hyperparameter라 다른 hyperparameter처럼 validation set으로 고르고, test set으로는 고르지 않는다([3.4장 §2](../part03-ml-basics/03-04-data-splits.md#2-고르면-점수가-부풀려진다)). 아래 실험은 변환을 batch를 만들 때마다 새로 뽑는다. 그러면 같은 예제가 epoch마다 다른 모습으로 들어가고, 저장해 둔 데이터의 크기는 그대로다.
 
-augmentation은 결과를 크게 바꾸므로 비교 실험에서 조건을 맞춰야 한다. Goodfellow 등은 두 학습 알고리즘을 비교할 때 통제된 실험이 되려면 둘 다 같은 hand-designed augmentation으로 평가해야 한다고 쓴다 [@Goodfellow2016]. augmentation이 generalization error를 크게 줄일 수 있기 때문이다 [@Goodfellow2016]. 한쪽만 augmentation을 쓰면 알고리즘의 차이와 augmentation의 효과가 섞인다. [3.10장 §2.5](../part03-ml-basics/03-10-other-learning-paradigms.md#25-fixmatch-확신도와-augmentation을-함께-쓴다)의 FixMatch는 augmentation을 label 없는 데이터에 쓰는 예였다. 이미지의 자르기·뒤집기·색 바꾸기와 어떤 변환이 해로운지는 6.1장에서 본다.
+augmentation은 결과를 크게 바꾸므로 비교 실험에서 조건을 맞춰야 한다. Goodfellow 등은 두 학습 알고리즘을 비교할 때 통제된 실험이 되려면 둘 다 같은 hand-designed augmentation으로 평가해야 한다고 쓴다 [@Goodfellow2016]. augmentation이 generalization error를 크게 줄일 수 있기 때문이다 [@Goodfellow2016]. 한쪽만 augmentation을 쓰면 알고리즘의 차이와 augmentation의 효과가 섞인다. [3.10장 §2.5](../part03-ml-basics/03-10-other-learning-paradigms.md#25-fixmatch-확신도와-augmentation을-함께-쓴다)의 FixMatch는 augmentation을 label 없는 데이터에 쓰는 예였다. 이미지의 자르기·뒤집기·색 바꾸기와 어떤 변환이 해로운지는 [6.1장 §4](../part06-computer-vision/06-01-image-data.md#4-이미지-augmentation)·[§5](../part06-computer-vision/06-01-image-data.md#5-어떤-augmentation이-언제-해로운가)에서 본다.
 
 ### 3.3 실험: 회전 대칭이 있는 데이터
 
@@ -406,7 +406,7 @@ tensor([-0.1019,  0.0691, -0.0318]) tensor(1)
 
 PyTorch는 $\gamma$를 `weight`, $\beta$를 `bias`라는 이름으로 둔다. 둘은 `named_parameters()`에 나오므로 `model.parameters()`를 받은 optimizer가 고친다. `running_mean`·`running_var`·`num_batches_tracked`는 `named_buffers()`에만 나오고 `requires_grad`가 False다. optimizer는 buffer를 받지 않는다. 그런데도 `state_dict()`에는 parameter와 buffer가 모두 들어 있다. 마지막 두 줄은 parameter를 모두 고정하고 optimizer 없이 학습 모드로 forward만 한 번 한 것이다. running 평균이 0에서 바뀌었고 `num_batches_tracked`가 1이 되었다. buffer는 학습 모드의 forward가 고친다.
 
-이 구분은 뒤 장에서 쓰인다. checkpoint에 `state_dict()`를 저장하면 buffer도 함께 저장되고, buffer를 빠뜨리면 eval 모드의 출력이 달라진다([4.10장 §1.1](04-10-checkpoints-selection.md#11-이어-학습용과-배포용)). pre-trained model(사전학습 모델)의 일부를 고정하고 fine-tuning(파인튜닝)할 때 parameter의 `requires_grad`를 끄더라도, 학습 모드로 forward하면 BatchNorm의 running 통계는 계속 바뀐다(9.1장). [4.2장 §6.3](04-02-neurons-mlp.md#63-직접-구현과-대조)의 `state_dict()`에 parameter만 있었던 것은 그 module에 buffer가 없었기 때문이다.
+이 구분은 뒤 장에서 쓰인다. checkpoint에 `state_dict()`를 저장하면 buffer도 함께 저장되고, buffer를 빠뜨리면 eval 모드의 출력이 달라진다([4.10장 §1.1](04-10-checkpoints-selection.md#11-이어-학습용과-배포용)). pre-trained model(사전학습 모델)의 일부를 고정하고 fine-tuning(파인튜닝)할 때 parameter의 `requires_grad`를 끄더라도, 학습 모드로 forward하면 BatchNorm의 running 통계는 계속 바뀐다([6.4장 §3.3](../part06-computer-vision/06-04-backbone-neck-head.md#33-고정한다는-것), 9.1장). [4.2장 §6.3](04-02-neurons-mlp.md#63-직접-구현과-대조)의 `state_dict()`에 parameter만 있었던 것은 그 module에 buffer가 없었기 때문이다.
 
 ### 4.6 왜 돕나: 설명이 갈린다
 
@@ -550,7 +550,7 @@ $\lambda$를 고르는 기준은 [3.5장 §5.3](../part03-ml-basics/03-05-overfi
 | LayerNorm | 예제 하나 안에서 마지막 축으로 normalize | `(B, T, D)`의 위치마다 $D$개 | $\gamma$·$\beta$ `(D,)` | 없음 | 같다 | 아니다 |
 | GroupNorm | channel group마다 normalize | group마다 $(C/G) \cdot H \cdot W$개 | $\gamma$·$\beta$ `(C,)` | 없음 | 같다 | 아니다 |
 
-앞의 세 줄이 regularization, 뒤의 네 줄이 normalization layer다. 이 책에서는 BatchNorm을 [5.2장](../part05-architectures/05-02-vgg-resnet.md)의 ResNet block과 실험에서, LayerNorm과 dropout을 [5.6장 §3](../part05-architectures/05-06-transformer.md#3-residual-connectionlayernormdropout)의 Transformer에서, 이미지 augmentation을 6.1장에서 다시 쓴다.
+앞의 세 줄이 regularization, 뒤의 네 줄이 normalization layer다. 이 책에서는 BatchNorm을 [5.2장](../part05-architectures/05-02-vgg-resnet.md)의 ResNet block과 실험에서, LayerNorm과 dropout을 [5.6장 §3](../part05-architectures/05-06-transformer.md#3-residual-connectionlayernormdropout)의 Transformer에서, 이미지 augmentation을 [6.1장 §4](../part06-computer-vision/06-01-image-data.md#4-이미지-augmentation)에서 다시 쓴다.
 
 ## 헷갈리기 쉬운 점
 

@@ -41,7 +41,7 @@ YOLO는 사진 속 물체마다 bounding box(경계 상자)와 class를 내는 o
 
 YOLO v1에서는 neural network 하나가 이미지 전체를 한 번 계산해 box와 class 확률을 곧바로 낸다 [@Redmon2016]. 이미지를 격자로 나누고, 칸마다 box 몇 개와 그 confidence score(신뢰도 점수), class 확률을 예측한다 [@Redmon2016]. 구조는 CNN이다 [@Redmon2016].
 
-학습은 두 단계다. CNN의 앞부분을 ImageNet의 1000개 class 분류로 먼저 학습한 뒤, detection용으로 바꿔 PASCAL VOC라는 detection dataset으로 학습했다 [@Redmon2016]. [1.4장](01-04-training-methods-map.md#22-단계-모델-개발의-어디에서-하나)의 말로 하면 supervised learning으로 pre-training한 뒤 fine-tuning한 셈이다. YOLO가 다른 detector(검출기)와 어떻게 다른지는 6.5장에서 본다.
+학습은 두 단계다. CNN의 앞부분을 ImageNet의 1000개 class 분류로 먼저 학습한 뒤, detection용으로 바꿔 PASCAL VOC라는 detection dataset으로 학습했다 [@Redmon2016]. [1.4장](01-04-training-methods-map.md#22-단계-모델-개발의-어디에서-하나)의 말로 하면 supervised learning으로 pre-training한 뒤 fine-tuning한 셈이다. YOLO가 다른 detector(검출기)와 어떻게 다른지는 [6.5장](../part06-computer-vision/06-05-detection-classic.md#3-two-stage와-one-stage-r-cnn에서-retinanet까지)에서 본다.
 
 ### 2.3 SAM: prompt로 찾을 대상을 정한다
 
@@ -49,7 +49,7 @@ SAM은 이미지와 prompt(프롬프트)를 함께 받아 mask(마스크)를 내
 
 SAM은 세 부품으로 이루어진다 [@Kirillov2023]. 모델 안에서 입력을 읽어 숫자 배열로 바꾸는 부분을 encoder(인코더), 그 숫자 배열에서 출력을 만드는 부분을 decoder(디코더)라고 한다. SAM에서는 image encoder가 이미지를, prompt encoder가 prompt를 각각 숫자 배열로 바꾸면, 가벼운 mask decoder가 둘을 합쳐 mask를 낸다 [@Kirillov2023]. 모델 안에서 입력을 나타내는 숫자 배열을 [1.1장](01-01-ai-ml-dl.md#32-deep-learning은-feature를-layer마다-쌓아-배운다)에서 representation(표현)이라 했다. embedding(임베딩)은 넓게는 모델 안 어느 layer에서든 꺼낸, 입력을 나타내는 숫자 배열을 가리켜 representation과 거의 같은 뜻으로 쓰인다 [@Google2026]. 흔히는 embedding layer라는 layer가 나무 종류 같은 범주마다 하나씩 학습해 두는 숫자 배열을 가리킨다 [@Google2026]. 비슷한 것은 embedding도 비슷하게 배우므로, 두 embedding을 비교해 얼마나 비슷한지 잴 수 있다 [@Google2026]. SAM과 CLIP도 encoder가 내놓는 숫자 배열을 embedding이라 부른다 [@Kirillov2023; @Radford2021]. embedding은 [5.4장](../part05-architectures/05-04-embeddings-tokens.md)에서 자세히 본다. image encoder는 미리 학습해 둔 ViT([1.2장 §2.2](01-02-naming-axes.md#22-구조-모델-안의-계산이-어떻게-짜여-있나))를 고해상도 입력에 맞게 조금 고쳐 쓴다 [@Kirillov2023].
 
-연구진은 모델을 labeling(라벨링) 작업 안에 넣어 dataset과 모델을 함께 키웠고, 이것을 data engine이라 불렀다 [@Kirillov2023]. 그렇게 모은 SA-1B dataset은 이미지 1,100만 장과 mask 11억 개이고, 그 mask의 99.1%는 모델이 자동으로 만들었다 [@Kirillov2023]. [1.4장 §2.4](01-04-training-methods-map.md#24-신호를-만드는-쪽-누가-가르치나)의 표로 말하면 정답을 만드는 쪽에 모델이 들어간 예다. SAM 논문은 segmentation을 위한 foundation model(파운데이션 모델)을 목표로 삼았다 [@Kirillov2023]. mask를 내는 방식은 6.7장에서 본다.
+연구진은 모델을 labeling(라벨링) 작업 안에 넣어 dataset과 모델을 함께 키웠고, 이것을 data engine이라 불렀다 [@Kirillov2023]. data engine이 만든 mask 11억 개의 99.1%는 모델이 자동으로 만들었고, 공개한 SA-1B dataset(이미지 1,100만 장)에는 그 자동 mask만 넣었다 [@Kirillov2023]. [1.4장 §2.4](01-04-training-methods-map.md#24-신호를-만드는-쪽-누가-가르치나)의 표로 말하면 정답을 만드는 쪽에 모델이 들어간 예다. SAM 논문은 segmentation을 위한 foundation model(파운데이션 모델)을 목표로 삼았다 [@Kirillov2023]. mask를 내는 방식은 [6.7장](../part06-computer-vision/06-07-segmentation.md#4-sam-prompt로-mask)에서 본다.
 
 ## 3. 글을 다루는 모델: BERT·GPT
 
@@ -144,7 +144,7 @@ flowchart TB
 3. **큰 모델이 다른 모델의 부품이나 출발점이 된다.** [1.2장 §2.6](01-02-naming-axes.md#26-규모와-활용-얼마나-크고-어떻게-쓰나)의 foundation model이 이런 모델이고, 그 이름을 붙인 보고서는 BERT와 GPT-3를 예로 든다 [@Bommasani2021]. 넓은 데이터로 한 번 크게 학습해 두면 여러 task에 맞춰 다시 쓸 수 있기 때문이다 [@Bommasani2021]. 이런 모델이 산업에서 이루는 층은 1.6장에서 본다.
 4. **사람이 학습용으로 데이터마다 정답을 따로 붙이지 않아도 되는 신호는 데이터를 훨씬 크게 모으기 쉽다.** 사람이 사진마다 class를 붙인 ResNet의 학습 이미지는 128만 장이다 [@He2016]. 인터넷에서 모은 이미지와 글의 쌍으로 배운 CLIP은 4억 쌍이니, 이미지 수로 약 300배다 [@Radford2021]. label이 없는 글에서 정답을 만드는 BERT는 33억 단어, GPT-3는 3,000억 token으로 배웠다 [@Devlin2019; @Brown2020]. Whisper는 덜 깨끗한 인터넷 자막을 받아들여 68만 시간을 모았고 [@Radford2023], SAM은 mask를 만드는 일을 모델에 맡겨 11억 개까지 늘렸다 [@Kirillov2023]. 단위가 달라 숫자끼리 바로 비교할 수는 없지만, §4.3에서 본 정답의 질과 양의 맞바꿈이 이 표의 여러 모델에서 나타난다.
 
-이 책이 직접 만드는 모델도 이 표의 세 행과 같은 칸에 놓인다. 6.2장의 작은 image classifier(분류기)는 ResNet, 9.7장과 14.4장의 detection model(검출 모델)은 YOLO v1, 8.6장과 14.3장의 작은 language model은 GPT 행이다.
+이 책이 직접 만드는 모델도 이 표의 세 행과 같은 칸에 놓인다. [6.2장](../part06-computer-vision/06-02-build-cnn-classifier.md)의 작은 image classifier(분류기)는 ResNet, 9.7장과 14.4장의 detection model(검출 모델)은 YOLO v1, 8.6장과 14.3장의 작은 language model은 GPT 행이다.
 
 ## 6. 이름이 모델 하나인가 계열인가
 
