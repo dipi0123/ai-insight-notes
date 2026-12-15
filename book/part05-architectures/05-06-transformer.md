@@ -368,7 +368,7 @@ print((block(x + pe[:10])[:, perm] - block(x[:, perm] + pe[:10])).abs().max().it
 
 그림: `D = 64`, 위치 0~63의 표다. 행 하나가 한 위치의 vector이고 주황은 +1, 파랑은 −1이다. 왼쪽 차원은 진동수가 커서 위치마다 빨리 바뀌고, 오른쪽으로 갈수록 느려져 64개 위치 안에서는 거의 바뀌지 않는다.
 
-원 논문은 learned positional embedding으로 바꿔서도 실험했고, 두 방식은 거의 같은 결과를 냈다 [@Vaswani2017]. 영어-독일어 번역의 development set(검증 세트, validation set의 다른 이름, [3.4장 §3](../part03-ml-basics/03-04-data-splits.md#3-이름-validation-set과-dev-set))에서 sinusoid 대신 positional embedding을 쓴 모델은 perplexity(모델이 정답 token에 준 확률로 계산하는 지표로 낮을수록 좋다, 7.4장) 4.92·BLEU 25.7이고, base 모델은 4.92·25.8이다 [@Vaswani2017]. sinusoidal 버전을 고른 까닭은 학습 때 본 것보다 긴 sequence에도 통할지도 모르기 때문이다 [@Vaswani2017]. 원 논문은 이것을 「may」로 쓴 추측으로 남겼고 측정하지 않았다.
+원 논문은 learned positional embedding으로 바꿔서도 실험했고, 두 방식은 거의 같은 결과를 냈다 [@Vaswani2017]. 영어-독일어 번역의 development set(검증 세트, validation set의 다른 이름, [3.4장 §3](../part03-ml-basics/03-04-data-splits.md#3-이름-validation-set과-dev-set))에서 sinusoid 대신 positional embedding을 쓴 모델은 perplexity(모델이 정답 token에 준 확률로 계산하는 지표로 낮을수록 좋다, [7.4장 §2.1](../part07-language-models/07-04-language-model-evaluation.md#21-정의-cross-entropy의-exp)) 4.92·BLEU 25.7이고, base 모델은 4.92·25.8이다 [@Vaswani2017]. sinusoidal 버전을 고른 까닭은 학습 때 본 것보다 긴 sequence에도 통할지도 모르기 때문이다 [@Vaswani2017]. 원 논문은 이것을 「may」로 쓴 추측으로 남겼고 측정하지 않았다.
 
 ### 5.3 learned positional embedding
 
@@ -394,7 +394,7 @@ IndexError index out of range in self
 
 행 512개인 표는 위치 0~511을 받아 `(512, 16)`을 내고, 위치 1,000개를 넣으면 `IndexError`가 난다. 위치 512~999에는 꺼낼 행이 없다. 표를 늘려도 새 행은 학습되지 않은 초기값이다. 학습 데이터의 길이도 중요하다. BERT는 pre-training step의 90%를 sequence 길이 128로 학습하고 나머지 10%를 길이 512로 학습해 positional embedding을 배운다 [@Devlin2019]. [5.4장 §2.2](05-04-embeddings-tokens.md#22-쓰인-행만-gradient를-받는다)에서 본 대로 embedding은 쓰인 행만 gradient를 받으므로, 위치 128~511의 행은 그 10%의 step에서만 학습된다.
 
-원 논문이 embedding weight에 $\sqrt{d_{\text{model}}}$을 곱한다는 것은 [5.4장 §6.2](05-04-embeddings-tokens.md#62-weight-tying)에서 보았고, 논문은 그 까닭을 적지 않았다. 위치 정보를 넣는 다른 방법, 곧 상대 위치를 쓰는 방법과 rotary position embedding(RoPE)은 7.5장에서 본다.
+원 논문이 embedding weight에 $\sqrt{d_{\text{model}}}$을 곱한다는 것은 [5.4장 §6.2](05-04-embeddings-tokens.md#62-weight-tying)에서 보았고, 논문은 그 까닭을 적지 않았다. 위치 정보를 넣는 다른 방법, 곧 상대 위치를 쓰는 방법과 rotary position embedding(RoPE)은 [7.5장 §4](../part07-language-models/07-05-modern-llm-architecture.md#4-rope)에서 본다.
 
 > **핵심** attention과 FFN은 위치를 보지 않아, mask 없는 block은 입력의 순서를 바꾸면 출력의 순서를 똑같이 바꿀 뿐이다. 그래서 embedding에 위치 정보를 더한다. sinusoidal positional encoding은 진동수가 다른 sine·cosine이고, offset $k$만큼의 이동이 차원 쌍마다의 회전이다. learned positional embedding은 위치마다 학습한 표라서 표의 행 수가 최대 길이다.
 
@@ -497,7 +497,7 @@ self_attn.v_proj.weight [192, 576] BF16
 | `mlp.up_proj.weight` | `[1536, 576]` | FFN의 `D` → $d_{\text{ff}}$ matrix |
 | `mlp.down_proj.weight` | `[576, 1536]` | FFN의 $\mathbf{W}_2$ |
 
-자리는 같지만 원래 block과 다른 것이 다섯 있다. 이름과 shape만 적고, 왜 이렇게 바꾸는지는 7.5장에서 본다.
+자리는 같지만 원래 block과 다른 것이 다섯 있다. 이름과 shape만 적고, 왜 이렇게 바꾸는지는 [7.5장](../part07-language-models/07-05-modern-llm-architecture.md#1-원래-block에서-smollm2-block까지)에서 본다.
 
 - **bias가 없다.** `config.json`의 `attention_bias`는 false이고 [@HuggingFace2025], LlamaConfig의 `mlp_bias` 기본값도 False다 [@HuggingFace2026m]. 위 출력의 tensor 9개도 모두 `weight`다.
 - **$\mathbf{W}_K$·$\mathbf{W}_V$가 작다.** `config.json`은 `num_attention_heads` 9, `num_key_value_heads` 3이다 [@HuggingFace2025]. LlamaConfig는 `head_dim`이 주어지지 않으면 `hidden_size // num_attention_heads`로 정하므로 [@HuggingFace2026m], head 하나의 차원은 $576 / 9 = 64$다. `k_proj`·`v_proj`의 출력 크기는 `num_key_value_heads`와 `head_dim`의 곱이고 [@HuggingFace2026m], $3 \cdot 64 = 192$다. 원래 block의 $\mathbf{W}_K$·$\mathbf{W}_V$는 `(D, D)`다.

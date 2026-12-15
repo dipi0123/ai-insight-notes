@@ -120,7 +120,7 @@ shape의 `W`는 이미지 너비다. §4부터 나오는 굵은 대문자 $\math
 
 ### 3.2 문장: token id에서 vector 열로
 
-글은 먼저 token(토큰)으로 나뉜다. [1.2장 §2.1](../part01-big-picture/01-02-naming-axes.md#21-분야-어떤-데이터를-다루나)에서 본 대로 token은 language model(언어 모델)이 글을 처리하는 단위로, 단어 하나나 단어 조각 하나에 해당한다. 모델이 아는 token 전체의 목록을 vocabulary(어휘)라 하고, 그 크기를 `V`로 쓴다. 각 token은 vocabulary 안의 번호인 token id(토큰 ID)로 바뀐다. 글을 token으로 나누고 번호를 매기는 방법은 7.1장에서 본다.
+글은 먼저 token(토큰)으로 나뉜다. [1.2장 §2.1](../part01-big-picture/01-02-naming-axes.md#21-분야-어떤-데이터를-다루나)에서 본 대로 token은 language model(언어 모델)이 글을 처리하는 단위로, 단어 하나나 단어 조각 하나에 해당한다. 모델이 아는 token 전체의 목록을 vocabulary(어휘)라 하고, 그 크기를 `V`로 쓴다. 각 token은 vocabulary 안의 번호인 token id(토큰 ID)로 바뀐다. 글을 token으로 나누고 번호를 매기는 방법은 [7.1장](../part07-language-models/07-01-tokenization.md)에서 본다.
 
 번호는 크기를 비교할 수 있는 수가 아니라 이름표일 뿐이다. 그래서 번호 대신, token마다 one-hot encoding(원-핫 인코딩)으로 만든 one-hot vector로 나타낸다 [@Goodfellow2016]. token id가 $i$인 token의 one-hot vector는 길이가 `V`이고 $i$번째 원소만 1, 나머지는 0이다. 이 공간의 차원은 vocabulary 크기 `V`이고, 서로 다른 두 token의 one-hot vector는 어느 쌍이든 Euclidean distance(유클리드 거리)가 $\sqrt{2}$로 같다 [@Goodfellow2016]. 두 one-hot vector는 차이가 1과 −1인 자리 두 곳만 다르므로, 차이를 제곱해 더하고 제곱근을 씌우면 $\sqrt{1^2 + (-1)^2} = \sqrt{2}$다. 이 거리를 재는 식은 §4.3에서 본다. 거리가 모두 같으니 one-hot vector만으로는 어느 token끼리 비슷한지 알 수 없다.
 

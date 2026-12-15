@@ -560,9 +560,9 @@ recurrence 방식은 state $\mathbf{h}$를 batch·길이·channel·$N$ 크기로
 | 생성 때 token 하나 | hidden state 하나를 갱신, $T$와 상관없다 | 앞 위치 전부의 key·value(값)를 본다, $T$에 비례 | state 하나를 갱신, $T$와 상관없다 | state 하나를 갱신, $T$와 상관없다 |
 | 먼 위치의 정보를 고르는 법 | 고정 크기 hidden state에 압축 | 모든 위치를 score로 직접 고른다, 압축하지 않는다 | 간격으로만 정해진 kernel, 내용과 상관없다 | 입력에 따라 state에 들일지·남길지를 고른다 |
 
-RNN과 self-attention 열의 계산량은 [5.5장 §7.1](05-05-attention.md#71-곱셈-수)에서 센 것이다. 그 절에서 attention의 score와 가중합은 $2T^2D$로 길이의 제곱에 비례했다. decoder-only Transformer의 attention은 학습 때 길이에 대해 이차로 늘고, autoregressive 생성 때는 길이에 비례하는 크기의 cache가 필요하다 [@Dao2024]. 생성 때 앞 위치의 key·value를 저장해 두고 다시 쓰는 KV cache는 7.2장에서 본다. Mamba 논문은 이것을 sequence 모델링을 context 압축으로 보는 관점에서 정리한다: attention은 context를 압축하지 않아서 효과적이지만 비효율적이고, 생성 때 context 전체를 저장해야 한다 [@Gu2023]. recurrent 모델은 state 크기가 유한해 생성의 한 step이 상수 시간이고 학습이 선형 시간이지만, 효과는 state가 context를 얼마나 잘 압축하느냐에 달려 있다 [@Gu2023].
+RNN과 self-attention 열의 계산량은 [5.5장 §7.1](05-05-attention.md#71-곱셈-수)에서 센 것이다. 그 절에서 attention의 score와 가중합은 $2T^2D$로 길이의 제곱에 비례했다. decoder-only Transformer의 attention은 학습 때 길이에 대해 이차로 늘고, autoregressive 생성 때는 길이에 비례하는 크기의 cache가 필요하다 [@Dao2024]. 생성 때 앞 위치의 key·value를 저장해 두고 다시 쓰는 KV cache는 [7.2장 §4](../part07-language-models/07-02-llm-generation.md#4-kv-cache)에서 본다. Mamba 논문은 이것을 sequence 모델링을 context 압축으로 보는 관점에서 정리한다: attention은 context를 압축하지 않아서 효과적이지만 비효율적이고, 생성 때 context 전체를 저장해야 한다 [@Gu2023]. recurrent 모델은 state 크기가 유한해 생성의 한 step이 상수 시간이고 학습이 선형 시간이지만, 효과는 state가 context를 얼마나 잘 압축하느냐에 달려 있다 [@Gu2023].
 
-channel $D = 64$, state $N = 16$인 layer 하나가 생성 때 들고 가는 SSM state는 $DN = 1{,}024$개 숫자다. 같은 폭 64의 attention layer가 앞 위치 4,096개의 key와 value를 모두 들고 가면 $2 \cdot 4096 \cdot 64 = 524{,}288$개로, 512배다. Mamba 논문도 생성 throughput(처리량)이 높은 까닭으로 KV cache가 없어 batch를 크게 쓸 수 있다는 점을 든다(§8.3) [@Gu2023]. 긴 문맥을 다루는 다른 방법들은 7.5장에서 본다.
+channel $D = 64$, state $N = 16$인 layer 하나가 생성 때 들고 가는 SSM state는 $DN = 1{,}024$개 숫자다. 같은 폭 64의 attention layer가 앞 위치 4,096개의 key와 value를 모두 들고 가면 $2 \cdot 4096 \cdot 64 = 524{,}288$개로, 512배다. Mamba 논문도 생성 throughput(처리량)이 높은 까닭으로 KV cache가 없어 batch를 크게 쓸 수 있다는 점을 든다(§8.3) [@Gu2023]. 긴 문맥을 다루는 다른 방법들은 [7.5장 §7.2](../part07-language-models/07-05-modern-llm-architecture.md#72-구조로-다루는-방법들)에서 본다.
 
 ### 8.2 실험: CPU에서 잰 세 계산
 

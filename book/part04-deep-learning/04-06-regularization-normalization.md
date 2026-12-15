@@ -436,7 +436,7 @@ PyTorch의 `nn.LayerNorm`은 `normalized_shape`로 준 마지막 몇 개 축에�
 
 그림: 주황 칸이 평균과 variance 하나를 함께 구하는 값의 묶음이다. ①은 feature마다 batch의 $B$개 값, ②는 channel마다 모든 예제의 모든 위치($B \cdot H \cdot W$개 값), ③은 예제 하나의 위치 하나에서 $D$개 값이다.
 
-Transformer에서 LayerNorm을 어디에 두는지(pre-norm과 post-norm)는 [5.6장 §4](../part05-architectures/05-06-transformer.md#4-pre-norm과-post-norm), 평균을 빼지 않고 크기만 맞추는 RMSNorm은 7.5장에서 본다. LayerNorm이 모든 구조에서 BatchNorm만큼 잘 되는 것은 아니다. Ba 등의 convolutional network 예비 실험에서 layer normalization은 normalization이 없는 기준보다 빨랐지만 batch normalization이 더 나았다 [@Ba2016]. 저자들은 convolution 층에서 이미지 가장자리 근처의 hidden unit이 드물게 켜져 같은 층의 다른 unit과 통계가 크게 다르므로, 층의 unit이 비슷하게 기여한다는 가정이 맞지 않는다고 설명한다 [@Ba2016].
+Transformer에서 LayerNorm을 어디에 두는지(pre-norm과 post-norm)는 [5.6장 §4](../part05-architectures/05-06-transformer.md#4-pre-norm과-post-norm), 평균을 빼지 않고 크기만 맞추는 RMSNorm은 [7.5장 §2](../part07-language-models/07-05-modern-llm-architecture.md#21-평균을-빼지-않는다)에서 본다. LayerNorm이 모든 구조에서 BatchNorm만큼 잘 되는 것은 아니다. Ba 등의 convolutional network 예비 실험에서 layer normalization은 normalization이 없는 기준보다 빨랐지만 batch normalization이 더 나았다 [@Ba2016]. 저자들은 convolution 층에서 이미지 가장자리 근처의 hidden unit이 드물게 켜져 같은 층의 다른 unit과 통계가 크게 다르므로, 층의 unit이 비슷하게 기여한다는 가정이 맞지 않는다고 설명한다 [@Ba2016].
 
 ### 5.2 직접 구현과 group normalization
 

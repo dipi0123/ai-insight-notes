@@ -96,11 +96,11 @@
 ## 7부. language model과 평가
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |
 |---|---|---|---|---|---|---|
-| 7.1 | tokenization | L3 | 5.4 | 글은 어떻게 토큰으로 쪼개지나? BPE·WordPiece는 무엇인가? 언어마다 토큰 수가 왜 다른가? | `book/part07-language-models/07-01-tokenization.md` | 계획 |
-| 7.2 | LLM이 글을 만드는 과정 | L3 | 5.7, 7.1 | decoder-only 언어 모델은 입력을 받아 어떻게 다음 토큰을 고르나? KV cache는 무엇을 아끼나? | `book/part07-language-models/07-02-llm-generation.md` | 계획 |
-| 7.3 | decoding: 다음 token을 고르는 방법 | L3 | 7.2 | greedy·beam search·temperature·top-p는 출력을 어떻게 바꾸나? | `book/part07-language-models/07-03-decoding.md` | 계획 |
-| 7.4 | language model의 평가 | L3 | 2.4, 3.6, 7.3 | perplexity는 무엇을 재나? BLEU·ROUGE, 벤치마크 정답률, 사람 평가, LLM 평가는 각각 언제 쓰나? | `book/part07-language-models/07-04-language-model-evaluation.md` | 계획 |
-| 7.5 | 현대 LLM의 구조 변형: RMSNorm·RoPE·MoE·long context | L4 | 7.2 | 현대 LLM 블록은 원래 Transformer와 무엇이 다른가(RMSNorm·SwiGLU·RoPE 등)? MoE는 왜 토큰당 계산량을 크게 늘리지 않고 파라미터를 늘릴 수 있나? 긴 문맥은 어떤 구조 변경으로 다루나? | `book/part07-language-models/07-05-modern-llm-architecture.md` | 계획 |
+| 7.1 | tokenization | L3 | 5.4 | 글은 어떻게 토큰으로 쪼개지나? BPE·WordPiece는 무엇인가? 언어마다 토큰 수가 왜 다른가? | `book/part07-language-models/07-01-tokenization.md` | 초고 · Claude |
+| 7.2 | LLM이 글을 만드는 과정 | L3 | 5.7, 7.1 | decoder-only 언어 모델은 입력을 받아 어떻게 다음 토큰을 고르나? KV cache는 무엇을 아끼나? | `book/part07-language-models/07-02-llm-generation.md` | 초고 · Claude |
+| 7.3 | decoding: 다음 token을 고르는 방법 | L3 | 7.2 | greedy·beam search·temperature·top-p는 출력을 어떻게 바꾸나? | `book/part07-language-models/07-03-decoding.md` | 초고 · Claude |
+| 7.4 | language model의 평가 | L3 | 2.4, 3.6, 7.3 | perplexity는 무엇을 재나? BLEU·ROUGE, 벤치마크 정답률, 사람 평가, LLM 평가는 각각 언제 쓰나? | `book/part07-language-models/07-04-language-model-evaluation.md` | 초고 · Claude |
+| 7.5 | 현대 LLM의 구조 변형: RMSNorm·RoPE·MoE·long context | L4 | 7.2 | 현대 LLM 블록은 원래 Transformer와 무엇이 다른가(RMSNorm·SwiGLU·RoPE 등)? MoE는 왜 토큰당 계산량을 크게 늘리지 않고 파라미터를 늘릴 수 있나? 긴 문맥은 어떤 구조 변경으로 다루나? | `book/part07-language-models/07-05-modern-llm-architecture.md` | 초고 · Claude |
 
 ## 8부. pre-training
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |

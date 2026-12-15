@@ -203,7 +203,7 @@ B는 R과 상관없이 틀리게 만든 극단이고, A는 R을 그대로 따라
 
 > **핵심** 모델이 만든 기준 label로 잰 점수는 그 모델과의 agreement다. 높은 점수는 「기준 모델과 비슷하다」를 뜻하지, 「현실에서 맞힌다」를 뜻하지 않는다.
 
-language model(언어 모델)의 답을 다른 language model이 채점하는 평가는 7.4장에서, 큰 모델의 label로 작은 모델을 학습하는 일과 그 label과의 일치도가 뜻하는 것은 9.6장에서 본다.
+language model(언어 모델)의 답을 다른 language model이 채점하는 평가는 [7.4장 §6.3](../part07-language-models/07-04-language-model-evaluation.md#63-llm-as-a-judge)에서, 큰 모델의 label로 작은 모델을 학습하는 일과 그 label과의 일치도가 뜻하는 것은 9.6장에서 본다.
 
 ## 5. regression의 metric: MSE·RMSE·MAE
 

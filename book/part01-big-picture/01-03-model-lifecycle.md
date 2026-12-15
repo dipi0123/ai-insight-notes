@@ -134,7 +134,7 @@ inference를 언제 하느냐에 따라 두 방식이 있다 [@Google2026].
 | 결과 | weight 파일 | 예측 |
 | 소프트웨어에 빗대면 | 빌드 | 실행 |
 
-§2.4의 학습 반복에서 1단계가 forward pass이고, 3단계에서 weight마다 고칠 방향을 구하는 계산이 backpropagation이다. language model이 답을 쓸 때는 token(토큰)을 하나씩 만들므로 답 하나에 forward pass를 여러 번 한다(7.2). backpropagation의 원리는 [4.3장](../part04-deep-learning/04-03-backpropagation.md)에서 다룬다.
+§2.4의 학습 반복에서 1단계가 forward pass이고, 3단계에서 weight마다 고칠 방향을 구하는 계산이 backpropagation이다. language model이 답을 쓸 때는 token(토큰)을 하나씩 만들므로 답 하나에 forward pass를 여러 번 한다([7.2장 §2.1](../part07-language-models/07-02-llm-generation.md#21-고르고-붙이고-다시-넣는다)). backpropagation의 원리는 [4.3장](../part04-deep-learning/04-03-backpropagation.md)에서 다룬다.
 
 학습은 큰 계산을 한 번에 몰아서 한다. inference는 한 번은 작아도 서비스하는 내내 쌓인다. Google이 2019·2020·2021년 4월의 한 주씩 machine learning에 쓴 에너지를 재 보니, 세 해 모두 약 5분의 3이 inference, 5분의 2가 학습이었다. 연구·개발·테스트·서비스를 모두 합친 수치다 [@Patterson2022]. 그래서 모델을 설계할 때는 학습 비용과 함께 inference 비용도 따진다(14.1).
 

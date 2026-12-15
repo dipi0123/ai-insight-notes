@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 364" width="400" height="364">
+<rect width="400" height="364" fill="white"/>
+<text x="10.0" y="22.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#4a5568" >prompt 뒤 첫 token과 둘째 token</text>
+<circle cx="16" cy="160" r="6" fill="#4a5568"/>
+<line x1="16.0" y1="160.0" x2="90.0" y2="70.0" stroke="#dd6b20" stroke-width="3" />
+<text x="94.0" y="75.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#dd6b20" >"nice" 0.5</text>
+<line x1="186.0" y1="70.0" x2="228.0" y2="40.0" stroke="#dd6b20" stroke-width="3" />
+<text x="232.0" y="45.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#dd6b20"  font-weight="bold">"." 0.4 → 0.20</text>
+<line x1="186.0" y1="70.0" x2="228.0" y2="70.0" stroke="#4a5568" stroke-width="1.5" />
+<text x="232.0" y="75.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black" >"and" 0.3 → 0.15</text>
+<line x1="186.0" y1="70.0" x2="228.0" y2="100.0" stroke="#4a5568" stroke-width="1.5" />
+<text x="232.0" y="105.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black" >"," 0.3 → 0.15</text>
+<line x1="16.0" y1="160.0" x2="90.0" y2="160.0" stroke="#2b6cb0" stroke-width="3" />
+<text x="94.0" y="165.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#2b6cb0" >"very" 0.4</text>
+<line x1="186.0" y1="160.0" x2="228.0" y2="130.0" stroke="#2b6cb0" stroke-width="3" />
+<text x="232.0" y="135.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#2b6cb0"  font-weight="bold">"nice" 0.9 → 0.36</text>
+<line x1="186.0" y1="160.0" x2="228.0" y2="160.0" stroke="#4a5568" stroke-width="1.5" />
+<text x="232.0" y="165.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black" >"cold" 0.05 → 0.02</text>
+<line x1="186.0" y1="160.0" x2="228.0" y2="190.0" stroke="#4a5568" stroke-width="1.5" />
+<text x="232.0" y="195.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black" >"warm" 0.05 → 0.02</text>
+<line x1="16.0" y1="160.0" x2="90.0" y2="250.0" stroke="#4a5568" stroke-width="1.5" />
+<text x="94.0" y="255.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#4a5568" >"cold" 0.1</text>
+<line x1="186.0" y1="250.0" x2="228.0" y2="220.0" stroke="#4a5568" stroke-width="1.5" />
+<text x="232.0" y="225.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black" >"." 0.6 → 0.06</text>
+<line x1="186.0" y1="250.0" x2="228.0" y2="250.0" stroke="#4a5568" stroke-width="1.5" />
+<text x="232.0" y="255.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black" >"and" 0.2 → 0.02</text>
+<line x1="186.0" y1="250.0" x2="228.0" y2="280.0" stroke="#4a5568" stroke-width="1.5" />
+<text x="232.0" y="285.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black" >"," 0.2 → 0.02</text>
+<line x1="16.0" y1="320.0" x2="40.0" y2="320.0" stroke="#dd6b20" stroke-width="3" />
+<text x="46.0" y="325.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black" >greedy: nice . = 0.20</text>
+<line x1="16.0" y1="344.0" x2="40.0" y2="344.0" stroke="#2b6cb0" stroke-width="3" />
+<text x="46.0" y="349.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black" >beam 폭 2: very nice = 0.36</text>
+</svg>

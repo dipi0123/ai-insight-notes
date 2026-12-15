@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 408" width="400" height="408">
+<rect width="400" height="408" fill="white"/>
+<defs><marker id="a4a5568" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<text x="102.5" y="24.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >원래 block(2017)</text>
+<rect x="10" y="40" width="185" height="30" rx="4" fill="white" stroke="#4a5568"/>
+<text x="102.5" y="60.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >입력 + sinusoidal PE</text>
+<rect x="10" y="84" width="185" height="60" rx="4" fill="white" stroke="#4a5568"/>
+<text x="102.5" y="104.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >multi-head attention</text>
+<text x="102.5" y="134.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >bias 있음, head h개</text>
+<line x1="102.5" y1="70.0" x2="102.5" y2="83.0" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a4a5568)"/>
+<rect x="10" y="158" width="185" height="30" rx="4" fill="white" stroke="#4a5568"/>
+<text x="102.5" y="178.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >더하기 → LayerNorm</text>
+<line x1="102.5" y1="144.0" x2="102.5" y2="157.0" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a4a5568)"/>
+<rect x="10" y="202" width="185" height="60" rx="4" fill="white" stroke="#4a5568"/>
+<text x="102.5" y="222.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >FFN: ReLU, matrix 둘</text>
+<text x="102.5" y="252.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >d_ff = 4D, bias 있음</text>
+<line x1="102.5" y1="188.0" x2="102.5" y2="201.0" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a4a5568)"/>
+<rect x="10" y="276" width="185" height="30" rx="4" fill="white" stroke="#4a5568"/>
+<text x="102.5" y="296.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >더하기 → LayerNorm</text>
+<line x1="102.5" y1="262.0" x2="102.5" y2="275.0" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a4a5568)"/>
+<text x="297.5" y="24.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >SmolLM2 block</text>
+<rect x="205" y="40" width="185" height="30" rx="4" fill="#fbd38d" stroke="#4a5568"/>
+<text x="297.5" y="60.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >입력(위치 표 없음)</text>
+<rect x="205" y="84" width="185" height="30" rx="4" fill="#fbd38d" stroke="#4a5568"/>
+<text x="297.5" y="104.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >RMSNorm</text>
+<line x1="297.5" y1="70.0" x2="297.5" y2="83.0" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a4a5568)"/>
+<rect x="205" y="128" width="185" height="60" rx="4" fill="#fbd38d" stroke="#4a5568"/>
+<text x="297.5" y="148.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >attention, q·k에 RoPE</text>
+<text x="297.5" y="178.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >key·value head 3개</text>
+<line x1="297.5" y1="114.0" x2="297.5" y2="127.0" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a4a5568)"/>
+<rect x="205" y="202" width="185" height="30" rx="4" fill="white" stroke="#4a5568"/>
+<text x="297.5" y="222.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >더하기</text>
+<line x1="297.5" y1="188.0" x2="297.5" y2="201.0" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a4a5568)"/>
+<rect x="205" y="246" width="185" height="30" rx="4" fill="#fbd38d" stroke="#4a5568"/>
+<text x="297.5" y="266.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >RMSNorm</text>
+<line x1="297.5" y1="232.0" x2="297.5" y2="245.0" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a4a5568)"/>
+<rect x="205" y="290" width="185" height="30" rx="4" fill="#fbd38d" stroke="#4a5568"/>
+<text x="297.5" y="310.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >SwiGLU: matrix 셋</text>
+<line x1="297.5" y1="276.0" x2="297.5" y2="289.0" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a4a5568)"/>
+<rect x="205" y="334" width="185" height="30" rx="4" fill="white" stroke="#4a5568"/>
+<text x="297.5" y="354.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >더하기</text>
+<line x1="297.5" y1="320.0" x2="297.5" y2="333.0" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a4a5568)"/>
+<rect x="10" y="382" width="14" height="14" fill="#fbd38d" stroke="#4a5568"/>
+<text x="30.0" y="394.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#4a5568" >원래 block과 다른 부품</text>
+</svg>

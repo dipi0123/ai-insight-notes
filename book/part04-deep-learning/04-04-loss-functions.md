@@ -354,7 +354,7 @@ print(round(Z.abs().max().item(), 3), round(torch.softmax(Z, dim=1).max().item()
 0.838 0.21
 ```
 
-첫 loss는 2.3304로 $\log 10$과 가깝다. logit의 절댓값은 가장 커도 0.838이고 softmax 확률도 가장 커야 0.21이라, 예측이 거의 고르다. [4.2장 §4.3](04-02-neurons-mlp.md#43-학습-39장의-xor을-feature-없이)의 binary classification도 학습 전 loss가 0.6838로 $\log 2 = 0.6931$ 근처였다. 그래서 첫 loss는 쉬운 점검이 된다. 첫 loss가 $\log K$보다 훨씬 크면 정답 확률이 $1/K$보다 훨씬 작은 예측, 곧 크게 확신한 채 틀린 예측이 섞여 있다는 뜻이다. 그럴 때 무엇을 의심하는지는 [4.7장 §7](04-07-training-stability.md#7-진단-순서)에서 본다. language model(언어 모델)의 loss를 읽는 법은 7.4장에서 본다.
+첫 loss는 2.3304로 $\log 10$과 가깝다. logit의 절댓값은 가장 커도 0.838이고 softmax 확률도 가장 커야 0.21이라, 예측이 거의 고르다. [4.2장 §4.3](04-02-neurons-mlp.md#43-학습-39장의-xor을-feature-없이)의 binary classification도 학습 전 loss가 0.6838로 $\log 2 = 0.6931$ 근처였다. 그래서 첫 loss는 쉬운 점검이 된다. 첫 loss가 $\log K$보다 훨씬 크면 정답 확률이 $1/K$보다 훨씬 작은 예측, 곧 크게 확신한 채 틀린 예측이 섞여 있다는 뜻이다. 그럴 때 무엇을 의심하는지는 [4.7장 §7](04-07-training-stability.md#7-진단-순서)에서 본다. language model(언어 모델)의 loss를 perplexity로 읽는 법은 [7.4장 §2.2](../part07-language-models/07-04-language-model-evaluation.md#22-손-계산-평균-선택지-수)에서 본다.
 
 ### 4.2 MSE는 정답 단위의 제곱이다
 

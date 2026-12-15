@@ -129,7 +129,7 @@ encoder의 출력 `out`은 `(B, T, D)` = `(2, 6, 16)`이다. 위치 0의 vector 
 
 BERT 논문은 두 구조를 이렇게 대비한다. BERT의 Transformer는 양방향 self-attention을 쓰고, GPT의 Transformer는 각 token이 왼쪽 문맥만 볼 수 있는 제한된 self-attention을 쓴다 [@Devlin2019]. GPT의 「decoder」는 원 논문의 decoder에서 cross-attention을 뺀 것이다. 볼 encoder 출력이 없으니 block은 causal mask를 건 self-attention과 FFN뿐이고, 모양은 5.6장의 block에 causal mask를 건 것과 같다. T5 논문도 encoder 없는 Transformer decoder를 다음 step 예측만으로 학습한 language model로 쓸 수 있다고 쓴다 [@Raffel2020].
 
-**출력.** 위치마다 그 위치까지의 token만 보고 다음 token의 logit을 낸다. §1.3에서 본 대로 위치 $t$의 출력은 위치 0~$t$의 입력으로만 정해지므로, 위치 $t$의 출력으로 위치 $t + 1$의 token을 맞히게 해도 정답을 베낄 수 없다. 그래서 길이 $T$인 열 하나로 다음 token 맞히기 $T$개를 한 번에 계산한다([5.5장 §5.1](05-05-attention.md#51-causal-mask)). 이 학습 목표가 next-token prediction(다음 토큰 예측)이고 8.2장에서 본다. 학습한 모델로 token을 하나씩 이어 만드는 과정과 그때 앞 계산을 다시 쓰는 KV cache는 7.2장에서 본다.
+**출력.** 위치마다 그 위치까지의 token만 보고 다음 token의 logit을 낸다. §1.3에서 본 대로 위치 $t$의 출력은 위치 0~$t$의 입력으로만 정해지므로, 위치 $t$의 출력으로 위치 $t + 1$의 token을 맞히게 해도 정답을 베낄 수 없다. 그래서 길이 $T$인 열 하나로 다음 token 맞히기 $T$개를 한 번에 계산한다([5.5장 §5.1](05-05-attention.md#51-causal-mask)). 이 학습 목표가 next-token prediction(다음 토큰 예측)이고 8.2장에서 본다. 학습한 모델로 token을 하나씩 이어 만드는 과정과 그때 앞 계산을 다시 쓰는 KV cache는 [7.2장 §2](../part07-language-models/07-02-llm-generation.md#2-한-token씩-이어-쓰기)와 [§4](../part07-language-models/07-02-llm-generation.md#4-kv-cache)에서 본다.
 
 **GPT-2와 GPT-3.** GPT-2는 GPT의 세부를 대체로 따르되 몇 가지를 고쳤다 [@Radford2019]. layer normalization을 각 sub-block의 입력으로 옮기고, 마지막 self-attention block 뒤에 layer normalization을 하나 더했다 [@Radford2019]. [5.6장 §4.1](05-06-transformer.md#41-layernorm의-두-자리)의 pre-norm과 마지막 LayerNorm이다. vocabulary는 50,257개로, context 크기(모델이 한 번에 받는 token 수)는 512에서 1024 token으로 늘렸다 [@Radford2019]. 보고서의 표 2는 parameter 117M·345M·762M·1542M, layer 12·24·36·48, $d_{\text{model}}$ 768·1024·1280·1600인 네 크기를 적는다 [@Radford2019]. GPT-3는 일부 layer의 attention 패턴만 빼면 GPT-2와 같은 모델·구조를 쓴다 [@Brown2020].
 
@@ -257,7 +257,7 @@ decoder 마지막 [0.0, 0.0, 0.0, 2.524]
 
 ## 5. 구조와 쓰임 비교
 
-§2~§4를 한 표로 모은다. 학습 목표는 8.2장, 학습한 모델로 출력을 만드는 inference(추론)는 7.2장, 대표 모델의 자리는 [1.5장 §5](../part01-big-picture/01-05-landmark-models.md#5-여덟-모델을-한-지도에)에서 본다.
+§2~§4를 한 표로 모은다. 학습 목표는 8.2장, 학습한 모델로 출력을 만드는 inference(추론)는 [7.2장 §2](../part07-language-models/07-02-llm-generation.md#2-한-token씩-이어-쓰기), 대표 모델의 자리는 [1.5장 §5](../part01-big-picture/01-05-landmark-models.md#5-여덟-모델을-한-지도에)에서 본다.
 
 | | encoder-only (BERT형) | decoder-only (GPT형) | encoder-decoder (T5형) |
 |---|---|---|---|
@@ -266,7 +266,7 @@ decoder 마지막 [0.0, 0.0, 0.0, 2.524]
 | 출력 | 위치마다 앞뒤를 본 vector | 위치마다 다음 token logit | decoder 위치마다 다음 token logit |
 | 대표 쓰임 | 문장 classification, token마다 label 붙이기 | 글 이어 쓰기, 입력과 출력을 이어 붙인 task | 번역, 음성 인식처럼 입력과 출력이 따로 있는 task |
 | 학습 목표의 예(8.2장) | 가린 token 맞히기(masked language modeling) | next-token prediction | decoder 쪽에서 출력 token 맞히기(T5는 denoising 목표) |
-| inference(7.2장) | 입력을 한 번 계산한다 | token을 하나씩 이어 만든다 | encoder는 한 번, decoder가 token을 하나씩 이어 만든다 |
+| inference([7.2장 §2](../part07-language-models/07-02-llm-generation.md#2-한-token씩-이어-쓰기)) | 입력을 한 번 계산한다 | token을 하나씩 이어 만든다 | encoder는 한 번, decoder가 token을 하나씩 이어 만든다 |
 | 대표 모델 | BERT | GPT, SmolLM2 | 원래 Transformer, T5, Whisper |
 
 Zhao 등은 large language model(LLM, 대규모 언어 모델) 서베이에서 주류 구조를 대략 encoder-decoder, causal decoder, prefix decoder 셋으로 나눈다 [@Zhao2023]. causal decoder는 단방향 attention mask로 각 token이 과거 token과 자기 자신만 보게 하고, GPT 계열이 이 구조다 [@Zhao2023]. prefix decoder는 prefix token에는 양방향 attention을, 생성하는 token에는 단방향 attention만 하도록 mask를 바꾸고, 입력을 읽는 쪽과 출력을 만드는 쪽이 같은 parameter를 공유한다 [@Zhao2023]. §3.3의 prefix LM과 같은 mask다. 같은 서베이의 arXiv v19(2026년 3월 버전)는 encoder-decoder로 만든 LLM은 소수라고 쓰고 [@Zhao2023], 대부분의 LLM이 causal decoder 구조로 개발되지만 다른 구조보다 나은 까닭에 대한 이론적 분석은 아직 없다고 쓴다 [@Zhao2023].

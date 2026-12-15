@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 352" width="400" height="352">
+<rect width="400" height="352" fill="white"/>
+<line x1="46" y1="300.0" x2="386" y2="300.0" stroke="#cbd5e0"/>
+<text x="40.0" y="305.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568" >0</text>
+<line x1="46" y1="240.5" x2="386" y2="240.5" stroke="#cbd5e0"/>
+<text x="40.0" y="245.5" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568" >2</text>
+<line x1="46" y1="181.0" x2="386" y2="181.0" stroke="#cbd5e0"/>
+<text x="40.0" y="186.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568" >4</text>
+<line x1="46" y1="121.5" x2="386" y2="121.5" stroke="#cbd5e0"/>
+<text x="40.0" y="126.5" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568" >6</text>
+<line x1="46" y1="62.0" x2="386" y2="62.0" stroke="#cbd5e0"/>
+<text x="40.0" y="67.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568" >8</text>
+<line x1="216.0" y1="62" x2="216.0" y2="300" stroke="#4a5568" stroke-dasharray="4 3"/>
+<text x="220.0" y="76.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#4a5568" >8,192</text>
+<text x="46.0" y="320.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >0k</text>
+<text x="131.0" y="320.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >4k</text>
+<text x="216.0" y="320.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >8k</text>
+<text x="301.0" y="320.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >12k</text>
+<text x="386.0" y="320.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >16k</text>
+<text x="216.0" y="342.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >위치(token)</text>
+<text x="14.0" y="181.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" transform="rotate(-90 14 181.0)">token당 NLL (nat)</text>
+<polyline fill="none" stroke="#dd6b20" stroke-width="2" points="56.6,253.5 77.9,254.6 99.1,256.8 120.4,259.3 141.6,259.3 162.9,262.7 184.1,260.9 205.4,258.0 226.6,256.4 247.9,259.0 269.1,249.2 290.4,226.9 311.6,206.4 332.9,146.9 354.1,95.9 375.4,60.7"/>
+<circle cx="56.6" cy="253.5" r="2.5" fill="#dd6b20"/>
+<circle cx="77.9" cy="254.6" r="2.5" fill="#dd6b20"/>
+<circle cx="99.1" cy="256.8" r="2.5" fill="#dd6b20"/>
+<circle cx="120.4" cy="259.3" r="2.5" fill="#dd6b20"/>
+<circle cx="141.6" cy="259.3" r="2.5" fill="#dd6b20"/>
+<circle cx="162.9" cy="262.7" r="2.5" fill="#dd6b20"/>
+<circle cx="184.1" cy="260.9" r="2.5" fill="#dd6b20"/>
+<circle cx="205.4" cy="258.0" r="2.5" fill="#dd6b20"/>
+<circle cx="226.6" cy="256.4" r="2.5" fill="#dd6b20"/>
+<circle cx="247.9" cy="259.0" r="2.5" fill="#dd6b20"/>
+<circle cx="269.1" cy="249.2" r="2.5" fill="#dd6b20"/>
+<circle cx="290.4" cy="226.9" r="2.5" fill="#dd6b20"/>
+<circle cx="311.6" cy="206.4" r="2.5" fill="#dd6b20"/>
+<circle cx="332.9" cy="146.9" r="2.5" fill="#dd6b20"/>
+<circle cx="354.1" cy="95.9" r="2.5" fill="#dd6b20"/>
+<circle cx="375.4" cy="60.7" r="2.5" fill="#dd6b20"/>
+<text x="10.0" y="20.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#dd6b20" >(가) 그대로</text>
+<polyline fill="none" stroke="#2b6cb0" stroke-width="2" points="56.6,253.0 77.9,254.0 99.1,256.2 120.4,258.4 141.6,258.2 162.9,261.7 184.1,259.7 205.4,257.3 226.6,255.6 247.9,259.1 269.1,258.1 290.4,259.6 311.6,262.7 332.9,260.0 354.1,257.3 375.4,259.1"/>
+<circle cx="56.6" cy="253.0" r="2.5" fill="#2b6cb0"/>
+<circle cx="77.9" cy="254.0" r="2.5" fill="#2b6cb0"/>
+<circle cx="99.1" cy="256.2" r="2.5" fill="#2b6cb0"/>
+<circle cx="120.4" cy="258.4" r="2.5" fill="#2b6cb0"/>
+<circle cx="141.6" cy="258.2" r="2.5" fill="#2b6cb0"/>
+<circle cx="162.9" cy="261.7" r="2.5" fill="#2b6cb0"/>
+<circle cx="184.1" cy="259.7" r="2.5" fill="#2b6cb0"/>
+<circle cx="205.4" cy="257.3" r="2.5" fill="#2b6cb0"/>
+<circle cx="226.6" cy="255.6" r="2.5" fill="#2b6cb0"/>
+<circle cx="247.9" cy="259.1" r="2.5" fill="#2b6cb0"/>
+<circle cx="269.1" cy="258.1" r="2.5" fill="#2b6cb0"/>
+<circle cx="290.4" cy="259.6" r="2.5" fill="#2b6cb0"/>
+<circle cx="311.6" cy="262.7" r="2.5" fill="#2b6cb0"/>
+<circle cx="332.9" cy="260.0" r="2.5" fill="#2b6cb0"/>
+<circle cx="354.1" cy="257.3" r="2.5" fill="#2b6cb0"/>
+<circle cx="375.4" cy="259.1" r="2.5" fill="#2b6cb0"/>
+<text x="200.0" y="20.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#2b6cb0" >(나) dynamic</text>
+<polyline fill="none" stroke="#805ad5" stroke-width="2" points="56.6,159.5 77.9,151.4 99.1,165.0 120.4,168.9 141.6,170.1 162.9,176.1 184.1,166.1 205.4,161.4 226.6,161.4 247.9,172.0 269.1,161.3 290.4,162.7 311.6,160.9 332.9,169.7 354.1,167.5 375.4,170.9"/>
+<circle cx="56.6" cy="159.5" r="2.5" fill="#805ad5"/>
+<circle cx="77.9" cy="151.4" r="2.5" fill="#805ad5"/>
+<circle cx="99.1" cy="165.0" r="2.5" fill="#805ad5"/>
+<circle cx="120.4" cy="168.9" r="2.5" fill="#805ad5"/>
+<circle cx="141.6" cy="170.1" r="2.5" fill="#805ad5"/>
+<circle cx="162.9" cy="176.1" r="2.5" fill="#805ad5"/>
+<circle cx="184.1" cy="166.1" r="2.5" fill="#805ad5"/>
+<circle cx="205.4" cy="161.4" r="2.5" fill="#805ad5"/>
+<circle cx="226.6" cy="161.4" r="2.5" fill="#805ad5"/>
+<circle cx="247.9" cy="172.0" r="2.5" fill="#805ad5"/>
+<circle cx="269.1" cy="161.3" r="2.5" fill="#805ad5"/>
+<circle cx="290.4" cy="162.7" r="2.5" fill="#805ad5"/>
+<circle cx="311.6" cy="160.9" r="2.5" fill="#805ad5"/>
+<circle cx="332.9" cy="169.7" r="2.5" fill="#805ad5"/>
+<circle cx="354.1" cy="167.5" r="2.5" fill="#805ad5"/>
+<circle cx="375.4" cy="170.9" r="2.5" fill="#805ad5"/>
+<text x="10.0" y="40.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#805ad5" >(다) linear</text>
+<polyline fill="none" stroke="#2f855a" stroke-width="2" points="56.6,253.5 77.9,254.6 99.1,256.8 120.4,259.3 141.6,259.3 162.9,262.7 184.1,260.9 205.4,258.0 226.6,249.0 247.9,255.5 269.1,257.8 290.4,257.0 311.6,261.5 332.9,259.8 354.1,257.7 375.4,259.2"/>
+<circle cx="56.6" cy="253.5" r="2.5" fill="#2f855a"/>
+<circle cx="77.9" cy="254.6" r="2.5" fill="#2f855a"/>
+<circle cx="99.1" cy="256.8" r="2.5" fill="#2f855a"/>
+<circle cx="120.4" cy="259.3" r="2.5" fill="#2f855a"/>
+<circle cx="141.6" cy="259.3" r="2.5" fill="#2f855a"/>
+<circle cx="162.9" cy="262.7" r="2.5" fill="#2f855a"/>
+<circle cx="184.1" cy="260.9" r="2.5" fill="#2f855a"/>
+<circle cx="205.4" cy="258.0" r="2.5" fill="#2f855a"/>
+<circle cx="226.6" cy="249.0" r="2.5" fill="#2f855a"/>
+<circle cx="247.9" cy="255.5" r="2.5" fill="#2f855a"/>
+<circle cx="269.1" cy="257.8" r="2.5" fill="#2f855a"/>
+<circle cx="290.4" cy="257.0" r="2.5" fill="#2f855a"/>
+<circle cx="311.6" cy="261.5" r="2.5" fill="#2f855a"/>
+<circle cx="332.9" cy="259.8" r="2.5" fill="#2f855a"/>
+<circle cx="354.1" cy="257.7" r="2.5" fill="#2f855a"/>
+<circle cx="375.4" cy="259.2" r="2.5" fill="#2f855a"/>
+<text x="200.0" y="40.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#2f855a" >(라) 8,192씩 두 번</text>
+</svg>

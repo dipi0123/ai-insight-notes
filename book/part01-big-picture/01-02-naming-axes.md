@@ -43,7 +43,7 @@
 
 VLM은 이미지와 글을 함께 다루는 모델이다. VLM 입문서 한 편은 이미지와 글을 받아 글을 내는 모델, 이미지와 글을 짝지어 배우는 모델, 글로 이미지를 만드는 모델을 모두 VLM으로 다룬다 [@Bordes2024].
 
-language model은 분야 이름이면서 과제 이름이기도 하다. token(토큰)은 language model이 글을 처리하는 단위로, 단어 하나나 단어 조각 하나에 해당한다(7.1). language model이라는 이름은 글을 다룬다는 뜻과 함께, 글 속에서 token이 나올 확률을 계산하는 일을 가리킨다. 글을 만드는 language model은 흔히 앞의 token들을 보고 다음 token이 나올 확률을 계산하도록 배운다(7.2).
+language model은 분야 이름이면서 과제 이름이기도 하다. token(토큰)은 language model이 글을 처리하는 단위로, 단어 하나나 단어 조각 하나에 해당한다([7.1장 §1](../part07-language-models/07-01-tokenization.md#1-단어도-글자도-아닌-까닭)). language model이라는 이름은 글을 다룬다는 뜻과 함께, 글 속에서 token이 나올 확률을 계산하는 일을 가리킨다. 글을 만드는 language model은 흔히 앞의 token들을 보고 다음 token이 나올 확률을 계산하도록 배운다([7.2장 §1.3](../part07-language-models/07-02-llm-generation.md#13-logits의-위치와-다음-token)).
 
 ### 2.2 구조: 모델 안의 계산이 어떻게 짜여 있나
 
@@ -70,7 +70,7 @@ class는 모델이 구별하는 부류 하나다. 예를 들어 사진 속 동�
 
 | 이름 | 만드는 방법 | 자세히 |
 |---|---|---|
-| autoregressive model(자기회귀 모델) | 앞에서 만든 출력을 보고 다음 조각을 하나씩 이어 붙인다. language model이 글을 token 하나씩 만드는 방식이다 | 7.2 |
+| autoregressive model(자기회귀 모델) | 앞에서 만든 출력을 보고 다음 조각을 하나씩 이어 붙인다. language model이 글을 token 하나씩 만드는 방식이다 | [7.2](../part07-language-models/07-02-llm-generation.md#21-고르고-붙이고-다시-넣는다) |
 | diffusion model(확산 모델) | 데이터에 noise(잡음)를 조금씩 더해 망가뜨리는 과정을 거꾸로 되돌리도록 배운다. 만들 때는 noise에서 시작해 noise를 조금씩 제거하며 이미지를 완성한다 [@Ho2020] | 11.5 |
 | generative adversarial network(GAN, 생성적 적대 신경망) | 데이터를 만드는 neural network(신경망)와, 데이터가 학습 데이터에서 왔는지 만든 것인지 가려내는 neural network를 함께 배운다. 만드는 쪽은 가려내는 쪽이 틀리도록, 가려내는 쪽은 맞게 가려내도록 배우며 서로 경쟁한다. 다 배운 뒤에는 만드는 쪽에 무작위 noise를 넣어 새 데이터를 만든다 [@Goodfellow2014] | 11.4 |
 | variational autoencoder(VAE, 변분 오토인코더) | 데이터를 representation(표현)으로 바꾸는 부분과, representation에서 데이터를 다시 만드는 부분을 함께 배운다. 이때 데이터에서 얻은 representation이 무작위로 뽑는 값과 크게 다르지 않도록 함께 맞춰 배운다. 그래서 다 배운 뒤에는 representation을 무작위로 뽑아 다시 만드는 부분에 넣어도 새 데이터가 나온다 [@Kingma2013] | 11.4 |
@@ -90,7 +90,7 @@ diffusion은 구조 이름이 아니다. diffusion model 안에는 noise를 제�
 
 | 이름 | 뜻 | 자세히 |
 |---|---|---|
-| large language model(LLM, 대규모 언어 모델) | parameter가 아주 많은 language model. 보통 수백억~수천억 개 규모의 Transformer language model을 가리킨다 [@Zhao2023]. 몇 개부터 「large」인지는 §3.4에서 본다 | 7.2 |
+| large language model(LLM, 대규모 언어 모델) | parameter가 아주 많은 language model. 보통 수백억~수천억 개 규모의 Transformer language model을 가리킨다 [@Zhao2023]. 몇 개부터 「large」인지는 §3.4에서 본다 | [7.2](../part07-language-models/07-02-llm-generation.md#13-logits의-위치와-다음-token) |
 | foundation model(파운데이션 모델) | 넓은 데이터로 대규모 학습해 여러 task에 맞춰 고쳐 쓸 수 있는 모델. 2021년 Stanford 대학의 연구 보고서가 이름 붙였다 [@Bommasani2021] | 1.6 |
 | pre-trained model(사전학습 모델) | pre-training을 마쳐 다른 task의 출발점으로 쓰는 모델 | 8.1 |
 

@@ -210,7 +210,7 @@ print(np.bincount(draws) / len(draws))       # 뽑힌 비율
 [0.70068 0.20085 0.09847]
 ```
 
-10번 던진 평균은 2.8로 expectation 3.5와 꽤 다르고, 10만 번 던진 평균은 3.498이다. 10번 던진 평균을 1만 번 구해 그 standard deviation을 재면 0.539로, $\sigma/\sqrt{10} \approx 0.540$과 거의 같다. categorical distribution에서 10만 번 뽑은 비율도 확률 0.7·0.2·0.1에 가깝다. `p`는 더해서 1이어야 하므로, NumPy 문서는 `p`를 그 합으로 나눠 정규화한 뒤 넘기라고 권한다 [@NumPy2026]. language model이 다음 token의 distribution에서 token 하나를 고르는 방법은 7.3장에서 본다.
+10번 던진 평균은 2.8로 expectation 3.5와 꽤 다르고, 10만 번 던진 평균은 3.498이다. 10번 던진 평균을 1만 번 구해 그 standard deviation을 재면 0.539로, $\sigma/\sqrt{10} \approx 0.540$과 거의 같다. categorical distribution에서 10만 번 뽑은 비율도 확률 0.7·0.2·0.1에 가깝다. `p`는 더해서 1이어야 하므로, NumPy 문서는 `p`를 그 합으로 나눠 정규화한 뒤 넘기라고 권한다 [@NumPy2026]. language model이 다음 token의 distribution에서 token 하나를 고르는 방법은 [7.3장 §4.1](../part07-language-models/07-03-decoding.md#41-distribution에서-뽑기)에서 본다.
 
 모델을 평가할 때도 같은 생각을 쓴다. test set(테스트 세트)에서 잰 평균 오차는 test 예제들의 sample mean이라, 예제 수가 그 어림이 얼마나 정확한지를 정한다 [@Goodfellow2016]. 실험 결과를 seed 여러 개로 돌려 평균과 standard deviation을 함께 적는 것도 한 번의 결과가 표본 하나일 뿐이기 때문이다. 실험 기록은 12.2장에서 본다. 데이터에서 sample mean을 빼고 standard deviation으로 나눠 평균 0, standard deviation 1로 맞추는 standardization(표준화)도 이 장의 두 통계량을 쓴다. 입력을 이렇게 맞추는 일은 [4.6장 §1.2](../part04-deep-learning/04-06-regularization-normalization.md#12-입력-normalization은-모델-밖에서-한다)과 [6.1장 §3.1](../part06-computer-vision/06-01-image-data.md#31-channel마다-train-통계로)에서 본다.
 
@@ -242,7 +242,7 @@ $$P(X_1, \dots, X_n) = P(X_1) \prod_{i=2}^{n} P(X_i \mid X_1, \dots, X_{i-1})$$
 
 $\prod$는 곱하기를 모은 기호로, $\sum$이 더하기를 모은 것과 같다. 이것을 chain rule of probability(확률의 연쇄 법칙)라 하며, conditional probability의 정의에서 바로 나온다 [@Goodfellow2016].
 
-language model은 token 열에 대한 probability distribution을 정한다 [@Goodfellow2016]. token은 단어·문자·byte 등일 수 있고 언제나 discrete하다 [@Goodfellow2016]. chain rule of probability를 token 열에 쓰면, 문장 전체의 확률은 「앞 token들이 주어질 때 다음 token이 나올 확률」의 곱으로 정확히 쪼개진다. 예를 들어 「I like cats」의 확률은 $P(\text{I})\,P(\text{like} \mid \text{I})\,P(\text{cats} \mid \text{I like})$이다. 세 확률이 0.2, 0.1, 0.05라면 문장의 확률은 $0.2 \cdot 0.1 \cdot 0.05 = 0.001$이다. 그래서 다음 token의 확률만 잘 맞히는 모델이 있으면 어떤 문장의 확률이든 계산할 수 있다. language model이 글을 만드는 과정은 7.2장에서 본다.
+language model은 token 열에 대한 probability distribution을 정한다 [@Goodfellow2016]. token은 단어·문자·byte 등일 수 있고 언제나 discrete하다 [@Goodfellow2016]. chain rule of probability를 token 열에 쓰면, 문장 전체의 확률은 「앞 token들이 주어질 때 다음 token이 나올 확률」의 곱으로 정확히 쪼개진다. 예를 들어 「I like cats」의 확률은 $P(\text{I})\,P(\text{like} \mid \text{I})\,P(\text{cats} \mid \text{I like})$이다. 세 확률이 0.2, 0.1, 0.05라면 문장의 확률은 $0.2 \cdot 0.1 \cdot 0.05 = 0.001$이다. 그래서 다음 token의 확률만 잘 맞히는 모델이 있으면 어떤 문장의 확률이든 계산할 수 있다. language model이 글을 만드는 과정은 [7.2장 §1.1](../part07-language-models/07-02-llm-generation.md#11-생성은-chain-rule-of-probability를-왼쪽부터-채우는-것)에서 본다.
 
 학습 데이터에도 확률의 가정이 붙는다. dataset(데이터셋)의 예제는 서로 independent하고, 학습 데이터와 test set은 같은 probability distribution에서 뽑혔다고 가정한다 [@Goodfellow2016]. 이 두 가정을 합쳐 i.i.d.(independent and identically distributed, 독립 동일 분포) 가정이라 하고, 모든 예제를 만들어 내는 그 공통의 distribution을 data-generating distribution(데이터 생성 분포)이라 부른다 [@Goodfellow2016]. [1.3장 §2.2](../part01-big-picture/01-03-model-lifecycle.md#22-데이터-수집-서비스에서-만날-입력을-닮게)의 distribution shift(분포 변화)는 이 가정의 둘째 부분, 곧 학습 때와 실제 입력의 distribution이 같다는 가정이 깨진 경우다.
 
@@ -291,7 +291,7 @@ with np.errstate(divide="ignore"):
 -inf
 ```
 
-곱은 0.0이 되어 정보가 모두 사라졌지만, log의 합 $200 \cdot \log 0.01 \approx -921.03$은 문제없이 계산된다. 0의 log는 $-\infty$로 처리되고, 이 값이 이어지는 계산에 쓰이면 결과가 not-a-number(`nan`)가 될 수 있다 [@Goodfellow2016]. 그래서 확률을 다루는 코드는 확률 대신 log 확률을 들고 다니는 경우가 많다. language model의 평가에 쓰는 perplexity는 7.4장에서, 글을 만들 때의 log 확률은 7.2장에서 다시 나온다.
+곱은 0.0이 되어 정보가 모두 사라졌지만, log의 합 $200 \cdot \log 0.01 \approx -921.03$은 문제없이 계산된다. 0의 log는 $-\infty$로 처리되고, 이 값이 이어지는 계산에 쓰이면 결과가 not-a-number(`nan`)가 될 수 있다 [@Goodfellow2016]. 그래서 확률을 다루는 코드는 확률 대신 log 확률을 들고 다니는 경우가 많다. language model의 평가에 쓰는 perplexity는 [7.4장 §2.1](../part07-language-models/07-04-language-model-evaluation.md#21-정의-cross-entropy의-exp)에서, 글을 만들 때의 log 확률은 [7.2장 §1.1](../part07-language-models/07-02-llm-generation.md#11-생성은-chain-rule-of-probability를-왼쪽부터-채우는-것)에서, prompt를 조건으로 응답 token만 더한 값은 [7.3장 §1.3](../part07-language-models/07-03-decoding.md#13-응답의-sequence-log-확률)에서 다시 나온다.
 
 ## 7. likelihood와 maximum likelihood
 
@@ -373,7 +373,7 @@ flowchart LR
   Z["logits<br/>[2.0, 1.0, 0.1]"] --> S["softmax"] --> P["categorical distribution<br/>[0.659, 0.242, 0.099]"] --> C["고르기<br/>가장 큰 class, 또는 distribution에서 sampling"]
 ```
 
-그림: 모델의 마지막 layer가 낸 logits가 softmax를 거쳐 categorical distribution이 되고, 그 distribution에서 답을 고른다. 분류는 보통 확률이 가장 큰 class를 고르고, 글을 만들 때 다음 token을 고르는 방법은 7.3장에서 본다.
+그림: 모델의 마지막 layer가 낸 logits가 softmax를 거쳐 categorical distribution이 되고, 그 distribution에서 답을 고른다. 분류는 보통 확률이 가장 큰 class를 고르고, 글을 만들 때 다음 token을 고르는 방법은 [7.3장 §1](../part07-language-models/07-03-decoding.md#1-고르는-규칙의-두-종류)에서 본다.
 
 ### 8.2 모든 logit에 같은 수를 더해도 결과가 같다
 
@@ -428,7 +428,7 @@ $$\sigma(x) = \frac{1}{1 + \exp(-x)}$$
 
 ### 8.5 temperature
 
-logit을 어떤 수 $T$로 나눈 뒤 softmax를 하기도 한다. $T$를 temperature(온도)라 하며, 보통 1로 두고, $T$를 높이면 class에 대한 probability distribution이 더 부드러워진다 [@Hinton2015]. logit $[2.0, 1.0, 0.1]$에서 $T = 0.5$이면 $[0.864, 0.117, 0.019]$로 가장 큰 class에 더 몰리고, $T = 2$이면 $[0.502, 0.304, 0.194]$로 평평해진다. 나눗셈은 logit 사이의 차이를 줄이거나 키우므로, §8.2에서 본 대로 결과가 바뀐다. temperature는 distillation(9.6장)과 글을 만들 때의 다음 token 고르기(7.3장)에서 다시 나온다.
+logit을 어떤 수 $T$로 나눈 뒤 softmax를 하기도 한다. $T$를 temperature(온도)라 하며, 보통 1로 두고, $T$를 높이면 class에 대한 probability distribution이 더 부드러워진다 [@Hinton2015]. logit $[2.0, 1.0, 0.1]$에서 $T = 0.5$이면 $[0.864, 0.117, 0.019]$로 가장 큰 class에 더 몰리고, $T = 2$이면 $[0.502, 0.304, 0.194]$로 평평해진다. 나눗셈은 logit 사이의 차이를 줄이거나 키우므로, §8.2에서 본 대로 결과가 바뀐다. temperature는 distillation(9.6장)과 글을 만들 때의 다음 token 고르기([7.3장 §4.2](../part07-language-models/07-03-decoding.md#42-temperature))에서 다시 나온다.
 
 ## 9. softmax 출력은 확률인가
 

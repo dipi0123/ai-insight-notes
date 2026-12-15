@@ -287,7 +287,7 @@ print(diff[:, :, :3].max().item(), diff[:, :, 3:].max().item())
 
 첫 줄은 직접 구현이 PyTorch와 맞는지 본다. `F.scaled_dot_product_attention`에 boolean mask를 줄 때는 True가 attention에 참여하는 칸이다 [@PyTorch2026p]. 그래서 막을 칸이 True인 `blocked`를 뒤집은 `~blocked`를 넘겼다. 문서의 참고 구현도 boolean `attn_mask`의 False인 칸을 $-\infty$로 채운 tensor로 바꿔 score에 더한다 [@PyTorch2026p]. `is_causal=True`를 주면 mask를 만들지 않아도 된다. 참고 구현은 이때 `(L, S)` 크기의 아래 삼각형(대각선 포함) boolean matrix를 만들어 그 밖의 칸을 $-\infty$로 채운다 [@PyTorch2026p]. 두 방법 모두 직접 구현과 $1.2 \times 10^{-7}$ 차이다. 문서는 `attn_mask`와 `is_causal`을 함께 주면 오류가 난다고 쓴다 [@PyTorch2026p]. 둘은 함께 주지 않는다.
 
-둘째 줄이 causal mask의 성질이다. 위치 3과 4의 q·k·v를 모두 바꿨더니, 위치 0~2의 출력은 최대 차이가 정확히 0.0이었다. 막은 칸의 weight가 0이라 바뀐 key와 value가 앞 위치의 출력에 0을 곱해 더해질 뿐이기 때문이다. 바꾼 위치 3과 4의 출력은 1.36까지 달라졌다. 이 성질 덕분에 길이 $T$인 정답 열을 한 번에 넣고도 위치마다 「앞만 보고 다음을 맞히는」 문제 $T$개를 동시에 학습할 수 있다. 이 성질을 쓰는 구조는 [5.7장 §3.1](05-07-encoder-decoder.md#31-causal-self-attention만-쌓은-구조)에서, 학습 목표는 8.2장, 생성은 7.2장에서 본다.
+둘째 줄이 causal mask의 성질이다. 위치 3과 4의 q·k·v를 모두 바꿨더니, 위치 0~2의 출력은 최대 차이가 정확히 0.0이었다. 막은 칸의 weight가 0이라 바뀐 key와 value가 앞 위치의 출력에 0을 곱해 더해질 뿐이기 때문이다. 바꾼 위치 3과 4의 출력은 1.36까지 달라졌다. 이 성질 덕분에 길이 $T$인 정답 열을 한 번에 넣고도 위치마다 「앞만 보고 다음을 맞히는」 문제 $T$개를 동시에 학습할 수 있다. 이 성질을 쓰는 구조는 [5.7장 §3.1](05-07-encoder-decoder.md#31-causal-self-attention만-쌓은-구조)에서, 학습 목표는 8.2장, 생성은 [7.2장 §2](../part07-language-models/07-02-llm-generation.md#2-한-token씩-이어-쓰기)에서 본다.
 
 `is_causal=True`는 score가 정사각형이 아닐 때, 곧 $T_q \ne T_k$일 때 위 왼쪽에 맞춘 causal mask가 된다 [@PyTorch2026p]. 위 왼쪽에 맞춘다는 것은 query $i$가 key 0~$i$만 본다는 뜻이다. $T_q = 2$, $T_k = 4$에서 돌려 보면 query 0은 key 0에만, query 1은 key 0과 1에만 0보다 큰 weight를 주었다. query가 key 열의 마지막 $T_q$개 위치에 해당한다면 오른쪽 아래에 맞춰 query 0이 key 0~2를, query 1이 key 0~3을 봐야 한다. query와 key의 길이가 다를 때 어느 칸을 막아야 하는지는 쓰임새에 따라 다르므로, 그런 경우에는 mask를 직접 만들어 확인한다.
 
@@ -464,7 +464,7 @@ for T in (128, 512, 2048, 8192):
 
 - **보는 범위를 줄인다.** Vaswani 등은 아주 긴 sequence에서는 self-attention이 출력 위치를 중심으로 한 크기 $r$의 주변만 보도록 제한할 수 있다고 쓴다 [@Vaswani2017]. 그러면 최대 경로 길이가 $O(n/r)$로 늘어나고, 원 논문은 이것을 후속 연구로 남겼다 [@Vaswani2017]. 이미지를 겹치지 않는 창으로 나눠 창 안의 위치끼리만 보는 구조는 [6.3장 §4](../part06-computer-vision/06-03-vit-swin.md#4-swin-창-안에서만-attention)에서 본다.
 - **score를 메모리에 다 두지 않는다.** FlashAttention은 계산을 작은 조각으로 나눠, 큰 $T \times T$ attention matrix를 graphics processing unit(GPU, 그래픽 처리 장치)의 주 메모리에 쓰고 읽지 않는 exact attention 알고리즘으로, 근사가 아니다 [@Dao2022]. forward에서 softmax의 분모에 해당하는 값을 저장해 두고 backward에서 attention을 다시 계산하므로, 표준 attention보다 메모리를 덜 쓰고 그 메모리가 sequence 길이 $T$에 선형이다 [@Dao2022]. §7.2의 「저장하거나 다시 계산한다」에서 다시 계산하는 쪽을 고른 셈이다. 이런 구현은 13.2장에서 본다. §7.3과 같은 조건의 CPU 실행을 `torch.profiler`로 보면, PyTorch 2.11.0의 SDPA는 CPU용 flash attention 연산 `aten::_scaled_dot_product_flash_attention_for_cpu`를 불렀다. 근사 없이 모든 score를 계산하므로, §7.3에서 SDPA 시간의 slope도 직접 구현처럼 2에 가까웠다.
-- **생성에서 앞 계산을 다시 쓴다.** 한 token씩 생성할 때 쓰는 KV cache는 7.2장에서 본다.
+- **생성에서 앞 계산을 다시 쓴다.** 한 token씩 생성할 때 쓰는 KV cache는 [7.2장 §4](../part07-language-models/07-02-llm-generation.md#4-kv-cache)에서 본다.
 - **attention을 쓰지 않는다.** 길이에 따라 state를 차례로 갱신하는 state space model(상태 공간 모델)은 [5.9장 §8](05-09-other-architectures.md#8-rnntransformerssm-비교)에서 attention과 비교한다.
 
 > **핵심** projection은 $4TD^2$로 길이에 비례하고, score와 가중합은 $2T^2D$로 길이의 제곱에 비례한다. 둘은 $T = 2D$에서 같아진다. score 하나는 $4BhT^2$ 바이트라 $T$가 두 배면 메모리가 네 배이고, CPU에서 잰 attention 핵심의 시간도 $T$가 두 배일 때 약 4배로 늘었다.

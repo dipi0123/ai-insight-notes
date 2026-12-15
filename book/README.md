@@ -129,11 +129,11 @@
 
 ### 7부. language model과 평가
 
-- 7.1 tokenization · L3
-- 7.2 LLM이 글을 만드는 과정 · L3
-- 7.3 decoding: 다음 token을 고르는 방법 · L3
-- 7.4 language model의 평가 · L3
-- 7.5 현대 LLM의 구조 변형: RMSNorm·RoPE·MoE·long context · L4
+- [7.1 tokenization](part07-language-models/07-01-tokenization.md) · L3
+- [7.2 LLM이 글을 만드는 과정](part07-language-models/07-02-llm-generation.md) · L3
+- [7.3 decoding: 다음 token을 고르는 방법](part07-language-models/07-03-decoding.md) · L3
+- [7.4 language model의 평가](part07-language-models/07-04-language-model-evaluation.md) · L3
+- [7.5 현대 LLM의 구조 변형: RMSNorm·RoPE·MoE·long context](part07-language-models/07-05-modern-llm-architecture.md) · L4
 
 ### 8부. pre-training
 

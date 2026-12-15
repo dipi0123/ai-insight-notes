@@ -284,7 +284,7 @@ torch.Size([1, 5, 49152])
 
 transformers에 없는 모델 코드를 쓰는 custom model은 `from_pretrained()`에 `trust_remote_code=True`를 줘야 불러지고, 이때는 저장소의 코드가 내 기계에서 실행되므로 악성 코드를 실행하지 않게 주의해야 한다 [@HuggingFace2026e]. 그런 모델은 코드가 바뀌었을 수 있으니 특정 commit hash로 불러오기를 권한다 [@HuggingFace2026e]. safetensors가 weight 파일에서 막은 코드 실행을, 이 옵션은 다시 허용하는 셈이다. 이 장의 모델은 transformers에 들어 있는 `LlamaForCausalLM`이라 이 옵션이 필요 없었다.
 
-논문 시점(2020년)의 transformers는 글을 token으로 나누는 기본 구현으로 Rust로 쓴 빠른 라이브러리 tokenizers를 썼다 [@Wolf2020]. tokenizer가 글을 어떤 규칙으로 나누는지는 7.1장에서 본다.
+논문 시점(2020년)의 transformers는 글을 token으로 나누는 기본 구현으로 Rust로 쓴 빠른 라이브러리 tokenizers를 썼다 [@Wolf2020]. tokenizer가 글을 어떤 규칙으로 나누는지는 [7.1장 §2](../part07-language-models/07-01-tokenization.md#2-tokenizer의-파이프라인)에서 본다.
 
 ### 5.2 datasets: 받아서 캐시하고 나눠 준다
 
@@ -339,7 +339,7 @@ flowchart TD
 | 라이브러리 | 대신해 주는 것 | 가리는 것 | 직접 보는 곳 |
 |---|---|---|---|
 | huggingface_hub | 파일 목록, 내려받기, revision별 캐시 | 캐시의 위치와 모양 | §4 |
-| transformers | 설정에서 구조 만들기, weight 채우기, tokenizer 불러오기 | tokenizer 규칙, 구조의 세부, dtype 같은 기본 설정값 | [5.7장 §3.2](../part05-architectures/05-07-encoder-decoder.md#32-실물-decoder-only-smollm2), [5.8장](../part05-architectures/05-08-build-transformer.md), 7.1장 |
+| transformers | 설정에서 구조 만들기, weight 채우기, tokenizer 불러오기 | tokenizer 규칙, 구조의 세부, dtype 같은 기본 설정값 | [5.7장 §3.2](../part05-architectures/05-07-encoder-decoder.md#32-실물-decoder-only-smollm2), [5.8장](../part05-architectures/05-08-build-transformer.md), [7.1장 §2](../part07-language-models/07-01-tokenization.md#2-tokenizer의-파이프라인) |
 | datasets | dataset 내려받기, Arrow 캐시, split 나누기 | 원본 파일 형식, 저장소에서 받는 파일의 범위 | [6.1장 §1.3](../part06-computer-vision/06-01-image-data.md#13-datasets는-이미지를-파일-바이트로-둔다), [4.11장 §1.2](../part04-deep-learning/04-11-build-training-loop.md#12-받아서-tensor로-바꾸기) |
 
 `from_pretrained` 한 줄 뒤에는 이 장에서 따로 열어 본 일들이 모두 들어 있다. 남이 만든 모델을 빨리 써 볼 때는 이 편리함이 크다. 하지만 모델 안에서 무슨 계산이 일어나는지 배우려면 가려진 부분을 직접 짜 봐야 한다. 그래서 이 책은 [5.8장](../part05-architectures/05-08-build-transformer.md)에서 Transformer를 고수준 라이브러리 없이 짜고, 8.6장과 14.3장에서 작은 language model을 직접 학습한다. Hub와 라이브러리는 그 결과를 공개 모델과 비교하거나, 공개 weight에서 출발해 fine-tuning(파인튜닝)할 때 쓴다.

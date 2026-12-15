@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 306" width="400" height="306">
+<rect width="400" height="306" fill="white"/>
+<line x1="62" y1="250" x2="380" y2="250" stroke="#4a5568"/>
+<line x1="62" y1="30" x2="62" y2="250" stroke="#4a5568"/>
+<line x1="62" y1="250.0" x2="380" y2="250.0" stroke="#cbd5e0"/>
+<text x="56.0" y="255.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568" >0.1</text>
+<line x1="62" y1="176.7" x2="380" y2="176.7" stroke="#cbd5e0"/>
+<text x="56.0" y="181.7" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568" >1</text>
+<line x1="62" y1="103.3" x2="380" y2="103.3" stroke="#cbd5e0"/>
+<text x="56.0" y="108.3" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568" >10</text>
+<line x1="62" y1="30.0" x2="380" y2="30.0" stroke="#cbd5e0"/>
+<text x="56.0" y="35.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568" >100</text>
+<text x="102.0" y="270.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >64</text>
+<text x="221.0" y="270.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >512</text>
+<text x="340.0" y="270.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >2,048</text>
+<text x="221.0" y="292.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" >prompt 길이 T0 (새 token 32개)</text>
+<text x="16.0" y="140.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black" transform="rotate(-90 16 140.0)">초</text>
+<polyline fill="none" stroke="#dd6b20" stroke-width="2" points="102.0,171.8 221.0,132.5 340.0,86.4"/>
+<circle cx="102.0" cy="171.8" r="4" fill="#dd6b20"/>
+<text x="102.0" y="161.8" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#dd6b20" >1.16</text>
+<circle cx="221.0" cy="132.5" r="4" fill="#dd6b20"/>
+<text x="221.0" y="122.5" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#dd6b20" >4.01</text>
+<circle cx="340.0" cy="86.4" r="4" fill="#dd6b20"/>
+<text x="340.0" y="76.4" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#dd6b20" >17.02</text>
+<text x="70.0" y="44.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#dd6b20" >(가) cache 없음</text>
+<polyline fill="none" stroke="#2b6cb0" stroke-width="2" points="102.0,216.1 221.0,203.7 340.0,180.2"/>
+<circle cx="102.0" cy="216.1" r="4" fill="#2b6cb0"/>
+<text x="102.0" y="236.1" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#2b6cb0" >0.29</text>
+<circle cx="221.0" cy="203.7" r="4" fill="#2b6cb0"/>
+<text x="221.0" y="223.7" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#2b6cb0" >0.43</text>
+<circle cx="340.0" cy="180.2" r="4" fill="#2b6cb0"/>
+<text x="340.0" y="200.2" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#2b6cb0" >0.90</text>
+<text x="70.0" y="62.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="#2b6cb0" >(나) KV cache</text>
+</svg>

@@ -39,7 +39,7 @@ print(tuple(batch.shape), tuple(E.shape), tuple(E[batch].shape))
 (1, 7) (49152, 576) (1, 7, 576)
 ```
 
-문장 하나가 token 7개가 됐다. 둘째 token부터는 앞의 띄어쓰기가 token에 붙어 `' cat'`처럼 나오고, 마침표는 따로 token 하나다. 단어 하나가 token 하나라는 보장은 없다. `' tokenization'`은 `' token'`과 `'ization'` 둘로 나뉘었다. 글을 어떤 규칙으로 나누는지는 7.1장에서 본다. 이 장에서 중요한 것은 그 결과가 정수 id의 열이라는 점이다.
+문장 하나가 token 7개가 됐다. 둘째 token부터는 앞의 띄어쓰기가 token에 붙어 `' cat'`처럼 나오고, 마침표는 따로 token 하나다. 단어 하나가 token 하나라는 보장은 없다. `' tokenization'`은 `' token'`과 `'ization'` 둘로 나뉘었다. 글을 어떤 규칙으로 나누는지는 [7.1장 §3.3](../part07-language-models/07-01-tokenization.md#33-smollm2가--tokenization을-나누는-순서)에서 본다. 이 장에서 중요한 것은 그 결과가 정수 id의 열이라는 점이다.
 
 마지막 줄이 shape의 흐름이다. id는 `(B, T)` = `(1, 7)`이고, embedding matrix `E`는 `(V, D)` = `(49152, 576)`이다. `E[batch]`처럼 id tensor로 행을 꺼내면 id 하나가 길이 576인 vector 하나로 바뀌어 `(B, T, D)` = `(1, 7, 576)`이 된다. 이 행 꺼내기가 embedding layer가 하는 일 전부다. 다음 절은 이 matrix가 무엇을 담는지, 학습이 이 matrix의 어디를 바꾸는지 본다.
 
@@ -365,7 +365,7 @@ flowchart TD
 
 그림: weight tying을 한 language model. 같은 `(V, D)` matrix $\mathbf{E}$를 입력에서는 행을 꺼내는 데, 출력에서는 logit을 계산하는 데 쓴다. 사이의 block은 [5.6장 §1](05-06-transformer.md#1-block-한-장의-그림)에서 본다.
 
-Press·Wolf의 실험에서 묶은 embedding은 묶지 않은 모델의 input embedding보다 output embedding에 더 비슷하게 변했다 [@Press2017]. tying은 word2vec에서는 해롭지만 neural network language model에서는 성능을 높였다 [@Press2017]. Penn Treebank의 word 단위 test perplexity(language model 평가 지표로 낮을수록 좋다, 7.4장)에서, 2층 long short-term memory(LSTM, 장단기 메모리, [5.3장](05-03-rnn.md))로 층마다 hidden 크기가 1,500인 Zaremba 등의 large 모델은 parameter 66M에 test perplexity 78.4였고, weight tying을 더하면 parameter 51M에 74.3이었다 [@Press2017]. neural network로 만든 machine translation(기계 번역) 모델에서는 성능을 해치지 않으면서 parameter 수를 원래의 절반 아래로 줄일 수 있었다 [@Press2017]. Transformer를 제안한 Vaswani 등은 학습한 embedding으로 입력 token과 출력 token을 $d_{\text{model}}$차원(이 장의 $D$) vector로 바꾼다 [@Vaswani2017]. 이 두 embedding layer와 softmax 앞 linear 변환이 같은 weight matrix를 함께 쓰고, embedding layer에서는 그 weight에 $\sqrt{d_{\text{model}}}$을 곱한다 [@Vaswani2017].
+Press·Wolf의 실험에서 묶은 embedding은 묶지 않은 모델의 input embedding보다 output embedding에 더 비슷하게 변했다 [@Press2017]. tying은 word2vec에서는 해롭지만 neural network language model에서는 성능을 높였다 [@Press2017]. Penn Treebank의 word 단위 test perplexity(language model 평가 지표로 낮을수록 좋다, [7.4장 §3.1](../part07-language-models/07-04-language-model-evaluation.md#31-tokenizer와-단위))에서, 2층 long short-term memory(LSTM, 장단기 메모리, [5.3장](05-03-rnn.md))로 층마다 hidden 크기가 1,500인 Zaremba 등의 large 모델은 parameter 66M에 test perplexity 78.4였고, weight tying을 더하면 parameter 51M에 74.3이었다 [@Press2017]. neural network로 만든 machine translation(기계 번역) 모델에서는 성능을 해치지 않으면서 parameter 수를 원래의 절반 아래로 줄일 수 있었다 [@Press2017]. Transformer를 제안한 Vaswani 등은 학습한 embedding으로 입력 token과 출력 token을 $d_{\text{model}}$차원(이 장의 $D$) vector로 바꾼다 [@Vaswani2017]. 이 두 embedding layer와 softmax 앞 linear 변환이 같은 weight matrix를 함께 쓰고, embedding layer에서는 그 weight에 $\sqrt{d_{\text{model}}}$을 곱한다 [@Vaswani2017].
 
 ### 6.3 SmolLM2에서 확인하기
 

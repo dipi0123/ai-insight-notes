@@ -379,7 +379,7 @@ batch를 매번 새로 뽑으므로, step마다 잰 train loss는 거의 모두 
 - **token accuracy**: 같은 계산에서 정답 위치 8~15마다 logit이 가장 큰 token이 정답인 비율이다. 2,000 × 8 = 16,000개 token으로 잰다.
 - **sequence accuracy**: 앞 9개 token(숫자 8개와 구분 token)만 주고 모델이 뒤 8개를 스스로 이어 쓰게 한 뒤, 8개가 모두 맞은 열의 비율이다.
 
-sequence accuracy의 이어 쓰기는 greedy decoding이다. greedy decoding은 매번 마지막 위치에서 logit이 가장 큰 token 하나를 골라 열 뒤에 붙이는 방법이다. token을 고르는 여러 방법은 7.3장에서 본다. `model.py`의 `greedy`는 앞 9개 token부터 시작해 길이 9, 10, …, 16인 열 전체를 차례로 모델에 넣는다(8번). 앞 위치의 계산을 저장해 두고 다시 쓰는 KV cache는 쓰지 않는다. 생성과 KV cache는 7.2장에서 본다. 마지막으로 넣는 열이 16개라 위치 표 16행 안에서 끝난다.
+sequence accuracy의 이어 쓰기는 greedy decoding이다. greedy decoding은 매번 마지막 위치에서 logit이 가장 큰 token 하나를 골라 열 뒤에 붙이는 방법이다. token을 고르는 여러 방법과 greedy의 한계는 [7.3장](../part07-language-models/07-03-decoding.md)에서 본다. `model.py`의 `greedy`는 앞 9개 token부터 시작해 길이 9, 10, …, 16인 열 전체를 차례로 모델에 넣는다(8번). 앞 위치의 계산을 저장해 두고 다시 쓰는 KV cache는 쓰지 않는다. 생성과 KV cache는 [7.2장 §4](../part07-language-models/07-02-llm-generation.md#4-kv-cache)에서 본다. 마지막으로 넣는 열이 16개라 위치 표 16행 안에서 끝난다.
 
 두 accuracy는 앞 위치에 무엇이 들어가느냐가 다르다. token accuracy는 위치 9~15에 정답 token이 들어 있는 채로 잰다. 학습 때와 같은 조건이다. sequence accuracy는 모델이 앞에서 낸 token이 들어간다. 한 번 틀리면 그 틀린 token이 다음 위치의 입력이 된다. 정답 token을 앞 위치에 넣고 학습하는 것이 [5.3장 §3](05-03-rnn.md#3-입력과-출력의-모양)의 teacher forcing이고, token accuracy는 그 조건에서, sequence accuracy는 모델 출력을 이어 넣는 조건에서 잰다.
 

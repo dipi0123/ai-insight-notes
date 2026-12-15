@@ -310,7 +310,7 @@ cross-entropy와 KL divergence는 뒤의 여러 장에서 이름 그대로 다�
 
 [1.4장 §5](../part01-big-picture/01-04-training-methods-map.md#5-reinforcement-learning과-preference-learning은-왜-함께-묶이나)의 「원래 모델에서 너무 멀어지지 않게」가 이 KL 항이다. reward model은 특정 distribution의 답에서 정확하다 [@Rafailov2023]. KL 제약은 학습 중인 모델이 그 distribution에서 너무 멀리 벗어나지 않게 한다 [@Rafailov2023]. 생성의 다양성을 지키는 것도 이 제약의 몫이다 [@Rafailov2023]. §4에서 본 대로 여기서는 학습 중인 모델이 KL의 앞에 놓인다.
 
-perplexity는 7.4장에서 본다.
+perplexity는 [7.4장 §2.1](../part07-language-models/07-04-language-model-evaluation.md#21-정의-cross-entropy의-exp)에서 본다.
 
 ## 헷갈리기 쉬운 점
 

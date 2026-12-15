@@ -69,7 +69,7 @@ fine-tuning에서는 출력 layer 하나를 더하고, 풀려는 task(과제)의
 
 GPT-1은 여러 층의 Transformer decoder로 만든 language model(언어 모델)이다 [@Radford2018]. BERT와 달리 각 token은 자기 왼쪽 문맥만 참고한다 [@Devlin2019]. 먼저 label이 없는 글에서 앞 token들을 보고 다음 token의 확률을 맞히게 한다 [@Radford2018]. 1.4장의 next-token prediction(다음 토큰 예측)이고, 논문은 이 단계를 generative pre-training이라 부른다 [@Radford2018]. 그다음 task마다 label 데이터로 parameter를 맞춘다 [@Radford2018]. 원 논문은 이 단계를 supervised fine-tuning(SFT, 지도 파인튜닝)이라 부른다 [@Radford2018]. 입력과 바라는 출력의 쌍으로 배우니 [1.4장](01-04-training-methods-map.md#4-대화형-language-model이-만들어지는-순서)의 정의로도 SFT다. BERT의 fine-tuning도 마찬가지다. 다만 task마다 그 task의 label로 하는 학습이라, 대화 모델을 지시와 답의 쌍으로 학습하는 instruction tuning은 아니다.
 
-GPT-3는 parameter 1,750억 개의 autoregressive language model이다 [@Brown2020]. GPT-3 논문은 fine-tuning 없이, task 설명과 예시 몇 개를 입력 글로만 주어 평가했다 [@Brown2020]. GPT-3 논문은 이렇게 입력 글 안의 예시로 task를 푸는 과정을 in-context learning이라 부른다 [@Brown2020]. [1.4장 §2.3](01-04-training-methods-map.md#23-바꾸는-범위-어느-weight를-바꾸나)에서 본, weight(가중치)를 바꾸지 않는 학습이다. 논문은 예시를 입력 글에 들어가는 만큼(보통 10~100개) 주는 조건을 few-shot, 예시 없이 지시만 주는 조건을 zero-shot이라 부른다 [@Brown2020]. 그리고 language model의 크기를 키우면 few-shot 성능이 크게 올라, 때로는 fine-tuning한 기존 최고 방법과 비슷한 수준에 이른다고 보고했다 [@Brown2020]. 큰 모델일수록 입력 글 안의 예시를 더 잘 활용한다는 것이다 [@Brown2020]. GPT-1과 달리 fine-tuning 없이 task를 풀 수 있게 한 바탕이 규모라는 뜻이다. 글을 만드는 과정은 7.2장에서 본다.
+GPT-3는 parameter 1,750억 개의 autoregressive language model이다 [@Brown2020]. GPT-3 논문은 fine-tuning 없이, task 설명과 예시 몇 개를 입력 글로만 주어 평가했다 [@Brown2020]. GPT-3 논문은 이렇게 입력 글 안의 예시로 task를 푸는 과정을 in-context learning이라 부른다 [@Brown2020]. [1.4장 §2.3](01-04-training-methods-map.md#23-바꾸는-범위-어느-weight를-바꾸나)에서 본, weight(가중치)를 바꾸지 않는 학습이다. 논문은 예시를 입력 글에 들어가는 만큼(보통 10~100개) 주는 조건을 few-shot, 예시 없이 지시만 주는 조건을 zero-shot이라 부른다 [@Brown2020]. 그리고 language model의 크기를 키우면 few-shot 성능이 크게 올라, 때로는 fine-tuning한 기존 최고 방법과 비슷한 수준에 이른다고 보고했다 [@Brown2020]. 큰 모델일수록 입력 글 안의 예시를 더 잘 활용한다는 것이다 [@Brown2020]. GPT-1과 달리 fine-tuning 없이 task를 풀 수 있게 한 바탕이 규모라는 뜻이다. 글을 만드는 과정은 [7.2장 §2](../part07-language-models/07-02-llm-generation.md#2-한-token씩-이어-쓰기)에서 본다.
 
 ## 4. modality를 잇는 모델: CLIP·Stable Diffusion·Whisper
 
@@ -150,7 +150,7 @@ flowchart TB
 
 GPT·YOLO·Stable Diffusion은 여러 버전을 묶는 이름이고, 버전마다 구조·크기·학습이 다를 수 있다 [@Redmon2017]. §3.2에서 본 대로 GPT-1은 task마다 fine-tuning했지만 GPT-3는 fine-tuning 없이 in-context learning으로 task를 풀었다. YOLO도 v1은 box를 곧바로 예측했지만, YOLO v2는 미리 정해 둔 기준 box인 anchor box(앵커 박스)를 바탕으로 box를 예측하도록 구조를 바꿨다 [@Redmon2017].
 
-Stable Diffusion v1 안에서도 v1-4는 v1-2의 weight에서 시작해 고른 데이터로 더 fine-tuning한 버전이다 [@CompVis2022]. 논문과 공개 모델이 다를 수도 있다. latent diffusion 원 논문의 text-to-image 모델은 CLIP을 쓰지 않고, 글을 BERT와 같은 방식으로 token으로 쪼갠 뒤(7.1장) Transformer로 읽었다 [@Rombach2022]. 공개된 Stable Diffusion v1-4는 CLIP ViT-L/14의 text encoder를 쓴다 [@CompVis2022]. 그래서 이 장은 Stable Diffusion을 원 논문보다 v1-4의 model card대로 적었다.
+Stable Diffusion v1 안에서도 v1-4는 v1-2의 weight에서 시작해 고른 데이터로 더 fine-tuning한 버전이다 [@CompVis2022]. 논문과 공개 모델이 다를 수도 있다. latent diffusion 원 논문의 text-to-image 모델은 CLIP을 쓰지 않고, 글을 BERT와 같은 방식으로 token으로 쪼갠 뒤([7.1장 §5.1](../part07-language-models/07-01-tokenization.md#51-wordpiece)) Transformer로 읽었다 [@Rombach2022]. 공개된 Stable Diffusion v1-4는 CLIP ViT-L/14의 text encoder를 쓴다 [@CompVis2022]. 그래서 이 장은 Stable Diffusion을 원 논문보다 v1-4의 model card대로 적었다.
 
 이 장의 표는 GPT-1과 GPT-3, YOLO v1, Stable Diffusion v1-4가 기준이다. 모델을 쓸 때는 버전 번호를 함께 보고, 그 버전의 model card나 논문에서 구조·크기·학습 데이터를 확인한다.
 
