@@ -247,8 +247,12 @@ def merge_cases(s: Suite) -> None:
     chap = stage / CH21
     write(chap, fake_chapter(s))
     gl = s.path(GLOSSARY)
-    vit = "| ViT | Vision Transformer | — | 구조 | 이미지를 patch로 잘라 token처럼 늘어놓고 Transformer에 넣는 구조 | [1.2](../part01-big-picture/01-02-naming-axes.md), 6.3 |"
-    gl.write_text(rep(vit, vit.replace("), 6.3 |", "), 6.3, 14.1 |"))(gl.read_text(encoding="utf-8")), encoding="utf-8")
+    # 용어집 행의 글자는 책이 자라며 바뀌므로(장 번호가 링크가 된다) 표기로만 찾아 본 장 칸 끝에 더한다.
+    gl_orig = gl.read_text(encoding="utf-8")
+    gl_new = re.sub(r"^(\| ViT \| .*\S) \|$", r"\1, 14.1 |", gl_orig, count=1, flags=re.M)
+    assert gl_new != gl_orig, "용어집에 ViT 행이 없다"
+    vit_row = next(l for l in gl_new.splitlines() if l.startswith("| ViT |"))
+    gl.write_text(gl_new, encoding="utf-8")
     s.expect("check: 링크 없는 14.1 언급은 통과", ["tools/book.py", "check"], 0, "오류 0건")
     good = {
         "chapter": "14.1", "status": "초고 · Claude",
@@ -310,7 +314,7 @@ def merge_cases(s: Suite) -> None:
     s.check("merge: 새 용어 행", f"| zeta test | — | 제타 시험 | 평가 | 수용 시험용 행 | {link21} |" in gtext)
     grow = {l.split(" | ")[0]: l for l in gtext.splitlines() if l.startswith("| ")}
     s.check("merge: glossary_link", grow.get("| weight", "").endswith(f", {link21} |"))
-    s.check("merge: 링크 없는 언급을 링크로 올림", grow.get("| ViT", "").endswith(f", 6.3, {link21} |"))
+    s.check("merge: 링크 없는 언급을 링크로 올림", grow.get("| ViT", "") == vit_row.replace(", 14.1 |", f", {link21} |"))
     rtext = s.path(REFERENCES).read_text(encoding="utf-8")
     s.check("merge: 참고문헌 키 순서", rtext.index("@Aaa2001") < rtext.index("@Amershi2019"))
     s.check("merge: 미확인 번호", f"| {next_oq} | 수용 시험 항목 | 14.1 | 시험 |" in s.path(OQ).read_text(encoding="utf-8"))

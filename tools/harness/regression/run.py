@@ -15,6 +15,7 @@ import argparse
 import email.message
 import importlib.util
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -109,6 +110,19 @@ def cmd_build(args) -> int:
         raise SystemExit(f"오류  curriculum에 {num} 행이 {len(idx)}개다")
     lines[idx[0]] = setup["curriculum_row"]
     cur.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # 같은 번호의 진짜 장이 저장소에 있으면 사본에서 뺀다. 시험 장은 통합 전이라 그 장을 가리키던 링크는 글자만 남긴다
+    prefix = Path(setup["chapter_file"]).name[:5]
+    for real in sorted((out / "book").glob(f"part*/{prefix}-*.md")):
+        if real.relative_to(out).as_posix() == setup["chapter_file"]:
+            continue
+        real.unlink()
+        link = re.compile(r"\[([^\]\n]+)\]\((?:[^()\s]*/)?" + re.escape(real.name) + r"(?:#[^)\s]*)?\)")
+        for md in sorted(out.rglob("*.md")):
+            old = md.read_text(encoding="utf-8")
+            new = link.sub(r"\1", old)
+            if new != old:
+                md.write_text(new, encoding="utf-8")
+    (out / "workbench/evidence" / f"{num}.md").unlink(missing_ok=True)
     # 하네스 README에서 이 세트를 가리키는 절을 뺀다(사본에는 이 폴더가 없다)
     readme = out / "tools/harness/README.md"
     body = readme.read_text(encoding="utf-8")
