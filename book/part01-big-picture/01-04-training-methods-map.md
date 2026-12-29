@@ -23,19 +23,19 @@
 |---|---|---|
 | supervised learning(지도 학습) | 입력마다 정답인 label(라벨)이 붙어 있다. 예: 사진과 「고양이」 | [3.3](../part03-ml-basics/03-03-learning-signals.md#2-supervised-learning-사람이-붙인-label) |
 | unsupervised learning(비지도 학습) | 정답 없이 데이터 안의 cluster(군집)나 distribution(분포)을 찾는다. 예: 비슷한 고객끼리 묶기 | [3.3](../part03-ml-basics/03-03-learning-signals.md#3-unsupervised-learning-비교할-정답이-없다) |
-| self-supervised learning(자기지도 학습) | label 없는 데이터에서 정답 노릇을 할 것을 만들어 supervised learning처럼 배운다. 예: 문장의 다음 단어 맞히기, 가린 부분 맞히기 | [3.3](../part03-ml-basics/03-03-learning-signals.md#4-self-supervised-learning-데이터에서-정답을-만든다), 8부 |
+| self-supervised learning(자기지도 학습) | label 없는 데이터에서 정답 노릇을 할 것을 만들어 supervised learning처럼 배운다. 예: 문장의 다음 단어 맞히기, 가린 부분 맞히기 | [3.3](../part03-ml-basics/03-03-learning-signals.md#4-self-supervised-learning-데이터에서-정답을-만든다), [8.2](../part08-pretraining/08-02-language-pretraining.md), [8.3](../part08-pretraining/08-03-visual-self-supervised.md) |
 | semi-supervised learning(준지도 학습) | 일부 데이터만 label이 있고, 나머지는 label 없이 함께 쓴다 | [3.10 §2](../part03-ml-basics/03-10-other-learning-paradigms.md#2-semi-supervised-learning), 9.6 |
 | reinforcement learning(RL, 강화 학습) | 정답을 보여 주지 않는다. 모델이 action(행동), 곧 답을 내면 그 결과에 점수인 reward만 준다 | [3.3 §5](../part03-ml-basics/03-03-learning-signals.md#5-reinforcement-learning-정답-대신-reward), 10부 |
 | preference learning(선호 학습) | 두 결과 중 어느 쪽이 나은지 비교한 데이터로 배운다 | 10.4, 10.5 |
 
-[1.2장](01-02-naming-axes.md)의 contrastive learning(대조 학습)은 이 표에 따로 두지 않았다. 맞는 쌍과 틀린 쌍을 가려 배우는 이 방식을 self-supervised learning의 한 기법으로 드는 문헌이 있다 [@Bommasani2021]. 이 책도 그렇게 보고, 8.3장에서 이미지의 self-supervised pre-training 방법 가운데 하나로 다룬다.
+[1.2장](01-02-naming-axes.md)의 contrastive learning(대조 학습)은 이 표에 따로 두지 않았다. 맞는 쌍과 틀린 쌍을 가려 배우는 이 방식을 self-supervised learning의 한 기법으로 드는 문헌이 있다 [@Bommasani2021]. 이 책도 그렇게 보고, [8.3장](../part08-pretraining/08-03-visual-self-supervised.md#3-contrastive-learning-simclr)에서 이미지의 self-supervised pre-training 방법 가운데 하나로 다룬다.
 
 ### 2.2 단계: 모델 개발의 어디에서 하나
 
 | 이름 | 하는 일 | 자세히 |
 |---|---|---|
-| pre-training(사전학습) | 큰 데이터로 넓고 일반적인 representation(표현)을 먼저 배운다 | 8부 |
-| continual pre-training(추가 사전학습) | pre-trained model(사전학습 모델)을 특정 분야 데이터로, pre-training과 같은 방식으로 더 학습한다 | 8.5 |
+| pre-training(사전학습) | 큰 데이터로 넓고 일반적인 representation(표현)을 먼저 배운다 | [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
+| continual pre-training(추가 사전학습) | pre-trained model(사전학습 모델)을 특정 분야 데이터로, pre-training과 같은 방식으로 더 학습한다 | [8.5](../part08-pretraining/08-05-continual-pretraining.md#1-무엇을-더-학습하나) |
 | fine-tuning(파인튜닝) | pre-trained model을 특정 task나 형식에 맞춰 더 학습한다. 이 책은 이 가운데 label 데이터로 하는 supervised 추가 학습을 fine-tuning이라고 부른다(§5 「표준과 관례」) | 9부 |
 | post-training(사후학습) | pre-training 뒤에 모델을 다듬는 학습을 통틀어 부른다. language model에서는 SFT, preference optimization(선호 최적화), reinforcement learning을 포함한다. preference optimization은 나은 답과 못한 답의 쌍으로 모델을 바로 최적화하는 방법들이다(예: direct preference optimization(DPO), §5) | 9~10부 |
 
@@ -43,7 +43,7 @@
 
 | 이름 | 바꾸는 것 | 자세히 |
 |---|---|---|
-| training from scratch(처음부터 학습) | pre-trained weight 없이, 무작위 값으로 정한 weight에서 시작해 모든 weight를 학습한다 | [4.11](../part04-deep-learning/04-11-build-training-loop.md), 8.6 |
+| training from scratch(처음부터 학습) | pre-trained weight 없이, 무작위 값으로 정한 weight에서 시작해 모든 weight를 학습한다 | [4.11](../part04-deep-learning/04-11-build-training-loop.md), [8.6](../part08-pretraining/08-06-build-small-gpt.md#만들-것) |
 | full fine-tuning(전체 파인튜닝) | pre-trained model의 모든 weight를 고친다 | 9.1 |
 | freezing(층 고정) | 일부 layer(층)는 그대로 두고 나머지만 고친다. 보통 입력에 가까운 앞쪽 layer를 고정하고 출력에 가까운 뒤쪽 layer를 고친다. [1.1장 §3.2](01-01-ai-ml-dl.md#32-deep-learning은-feature를-layer마다-쌓아-배운다)에서 본 대로 앞쪽 layer는 단순한 feature(특징)를, 뒤쪽 layer는 그 위에 쌓인 추상적인 feature를 만든다. 이미지 모델의 실험에서 맨 앞 layer의 feature는 여러 데이터와 task에 두루 쓸 수 있었고, 뒤쪽 layer로 갈수록 feature가 원래 task에 맞춰졌다 [@Yosinski2014]. 그래서 task가 바뀌면 주로 뒤쪽을 고친다. 예: 모델 맨 끝에서 최종 출력을 만드는 head만 학습 | 9.1 |
 | parameter-efficient fine-tuning(PEFT, 효율적 파인튜닝) | full fine-tuning보다 훨씬 적은 parameter(파라미터)만 학습한다. 예: LoRA는 원래 weight를 모두 고정하고, 작게 덧붙인 weight만 학습한다 [@Hu2021]. 학습하는 parameter가 적으니 학습에 드는 GPU(그래픽 처리 장치) 메모리가 줄고, task마다 덧붙인 작은 weight만 따로 저장하면 된다 [@Hu2021] | 9.4 |
@@ -58,7 +58,7 @@ head는 task에 맞춰 바꿔 달기도 한다. 예를 들어 ViT는 fine-tuning
 | 사람 | label, 사람이 직접 쓴 demonstration(시범 답), 두 답 중 나은 쪽 고르기 | [6.9](../part06-computer-vision/06-09-labels.md), 9.3, 10.4 |
 | 다른 모델 | distillation(증류), 모델이 예측해 붙인 label인 pseudo-label, synthetic data(합성 데이터), 모델이 매긴 preference | [3.10 §2.2](../part03-ml-basics/03-10-other-learning-paradigms.md#22-self-training), 9.6, 12.4 |
 | environment(환경)나 verifier(검증기) | 게임 점수, 수학 답 검사 프로그램, 코드 테스트 통과 여부 | 10.1, 10.7 |
-| 데이터 자체 | 가린 부분 맞히기, 다음 token(토큰) 맞히기 | 8부 |
+| 데이터 자체 | 가린 부분 맞히기, 다음 token(토큰) 맞히기 | [8.2 §2](../part08-pretraining/08-02-language-pretraining.md#2-next-token-prediction)·[§3](../part08-pretraining/08-02-language-pretraining.md#3-masked-language-modeling), [8.3 §4](../part08-pretraining/08-03-visual-self-supervised.md#4-mae-가린-patch-되살리기) |
 
 environment는 reinforcement learning에서 모델이 action을 하는 바깥 세계다. action을 받을 때마다 상태가 바뀌고, 그 결과에 대한 reward를 돌려준다.
 

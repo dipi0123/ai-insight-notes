@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 676" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">세 방법의 계산 그래프</title>
+  <desc id="d">세 방법이 무엇을 비교하고 어느 부품을 어떻게 바꾸는지 그린 그림이다. ① SimCLR: 한 이미지의 두 view가 같은 encoder와 projector를 지나 InfoNCE loss에 들어가고, batch 안 다른 이미지의 view가 negative다. encoder와 projector는 gradient로 바뀌고 projector는 옮길 때 버린다. ② MAE: 보이는 patch 12개만 encoder에 들어가고, decoder가 공유 mask token 하나와 position embedding으로 49자리를 채워 가린 37개 patch의 pixel을 MSE로 맞힌다. encoder와 decoder는 gradient로 바뀌고 decoder는 버린다. ③ DINO: view 1은 student(encoder와 head)를, view 2는 teacher(같은 구조)를 지난다. teacher 출력에서 center를 빼고 낮은 temperature로 softmax한 분포를 student 분포가 cross-entropy로 맞힌다. teacher 쪽에는 stop-gradient가 있어 gradient가 흐르지 않고, teacher parameter는 student parameter의 EMA로만 바뀐다. 두 view의 역할을 바꾼 항도 더한다. head는 옮길 때 버리고, 두 encoder 가운데 하나만 남긴다.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f855a"/>
+    </marker>
+  </defs>
+  <rect width="340" height="676" fill="#ffffff"/>
+  <text x="12" y="22" font-size="15" font-weight="600" fill="#1f2937">세 방법의 계산 그래프</text>
+  <!-- 범례 -->
+  <rect x="12" y="36" width="28" height="18" rx="3" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="48" y="50" font-size="14" fill="#374151">gradient로 바뀜</text>
+  <rect x="176" y="36" width="28" height="18" rx="3" fill="#c6f6d5" stroke="#2f855a"/>
+  <text x="212" y="50" font-size="14" fill="#374151">EMA로만 바뀜</text>
+  <rect x="12" y="62" width="28" height="18" rx="3" fill="#ffffff" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="48" y="76" font-size="14" fill="#374151">주황 점선: 옮길 때 버림</text>
+
+  <!-- ① SimCLR -->
+  <text x="12" y="116" font-size="14" font-weight="600" fill="#1f2937">① SimCLR: 두 view를 가깝게, 남과 멀게</text>
+  <text x="12" y="153" font-size="14" fill="#1f2937">view 1</text>
+  <line x1="60" y1="148" x2="76" y2="148" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="78" y="130" width="70" height="36" rx="4" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="113" y="153" font-size="14" fill="#2c5282" text-anchor="middle">encoder</text>
+  <line x1="148" y1="148" x2="160" y2="148" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="162" y="130" width="76" height="36" rx="4" fill="#bee3f8" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="200" y="153" font-size="14" fill="#2c5282" text-anchor="middle">projector</text>
+  <text x="12" y="205" font-size="14" fill="#1f2937">view 2</text>
+  <line x1="60" y1="200" x2="76" y2="200" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="78" y="182" width="70" height="36" rx="4" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="113" y="205" font-size="14" fill="#2c5282" text-anchor="middle">encoder</text>
+  <line x1="148" y1="200" x2="160" y2="200" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="162" y="182" width="76" height="36" rx="4" fill="#bee3f8" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="200" y="205" font-size="14" fill="#2c5282" text-anchor="middle">projector</text>
+  <line x1="238" y1="148" x2="252" y2="166" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="238" y1="200" x2="252" y2="184" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="254" y="156" width="74" height="36" rx="4" fill="#f7fafc" stroke="#4a5568"/>
+  <text x="291" y="179" font-size="14" fill="#1f2937" text-anchor="middle">InfoNCE</text>
+  <text x="12" y="244" font-size="14" fill="#374151">위아래 encoder·projector는 같은 weight다</text>
+  <text x="12" y="264" font-size="14" fill="#374151">batch 안 다른 이미지의 view가 negative다</text>
+
+  <!-- ② MAE -->
+  <text x="12" y="306" font-size="14" font-weight="600" fill="#1f2937">② MAE: 가린 patch를 되살리기</text>
+  <text x="12" y="337" font-size="14" fill="#1f2937">보이는</text>
+  <text x="12" y="355" font-size="14" fill="#1f2937">patch 12</text>
+  <line x1="72" y1="342" x2="86" y2="342" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="88" y="324" width="70" height="36" rx="4" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="123" y="347" font-size="14" fill="#2c5282" text-anchor="middle">encoder</text>
+  <line x1="158" y1="342" x2="170" y2="342" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="172" y="324" width="70" height="36" rx="4" fill="#bee3f8" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="207" y="347" font-size="14" fill="#2c5282" text-anchor="middle">decoder</text>
+  <line x1="242" y1="342" x2="254" y2="342" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="256" y="324" width="72" height="36" rx="4" fill="#f7fafc" stroke="#4a5568"/>
+  <text x="292" y="347" font-size="14" fill="#1f2937" text-anchor="middle">MSE</text>
+  <text x="172" y="384" font-size="14" fill="#374151">+ 공유 mask token ×37</text>
+  <text x="172" y="402" font-size="14" fill="#374151">+ position embedding</text>
+  <text x="12" y="430" font-size="14" fill="#374151">loss는 가린 37개 patch의 pixel에서만 잰다</text>
+
+  <!-- ③ DINO -->
+  <text x="12" y="472" font-size="14" font-weight="600" fill="#1f2937">③ DINO: teacher의 분포를 맞히기</text>
+  <text x="12" y="509" font-size="14" fill="#1f2937">view 1</text>
+  <line x1="60" y1="504" x2="76" y2="504" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="78" y="486" width="70" height="36" rx="4" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="113" y="509" font-size="14" fill="#2c5282" text-anchor="middle">encoder</text>
+  <line x1="148" y1="504" x2="160" y2="504" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="162" y="486" width="60" height="36" rx="4" fill="#bee3f8" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="192" y="509" font-size="14" fill="#2c5282" text-anchor="middle">head</text>
+  <text x="232" y="509" font-size="14" fill="#1f2937">÷τ_s</text>
+  <text x="12" y="589" font-size="14" fill="#1f2937">view 2</text>
+  <line x1="60" y1="584" x2="76" y2="584" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="78" y="566" width="70" height="36" rx="4" fill="#c6f6d5" stroke="#2f855a"/>
+  <text x="113" y="589" font-size="14" fill="#22543d" text-anchor="middle">encoder</text>
+  <line x1="148" y1="584" x2="160" y2="584" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="162" y="566" width="60" height="36" rx="4" fill="#c6f6d5" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="192" y="589" font-size="14" fill="#22543d" text-anchor="middle">head</text>
+  <text x="228" y="589" font-size="14" fill="#1f2937">−c, ÷τ_t</text>
+  <line x1="113" y1="524" x2="113" y2="564" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#g)"/>
+  <line x1="192" y1="524" x2="192" y2="564" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#g)"/>
+  <text x="122" y="549" font-size="14" fill="#2f855a">EMA</text>
+  <line x1="270" y1="512" x2="286" y2="530" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="290" y1="578" x2="294" y2="568" stroke="#4a5568" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="262" y="532" width="66" height="34" rx="4" fill="#f7fafc" stroke="#4a5568"/>
+  <text x="295" y="554" font-size="14" fill="#1f2937" text-anchor="middle">CE</text>
+  <text x="300" y="594" font-size="14" fill="#c53030" text-anchor="middle">sg</text>
+  <text x="12" y="626" font-size="14" fill="#374151">위: student, 아래: teacher(같은 구조)</text>
+  <text x="12" y="646" font-size="14" fill="#374151">sg: stop-gradient. teacher로 gradient 없음</text>
+  <text x="12" y="666" font-size="14" fill="#374151">view 1·2의 역할을 바꾼 항도 더한다</text>
+</svg>

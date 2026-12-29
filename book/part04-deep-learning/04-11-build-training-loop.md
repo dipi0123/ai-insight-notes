@@ -143,7 +143,7 @@ validation 5,000장까지 넣어 60,000장으로 구했다면 평균은 0.130660
 
 ### 1.5 Dataset 하위 클래스와 DataLoader
 
-[4.1장 §4](04-01-batch-step-epoch.md#4-shuffle-데이터를-섞어-batch를-만든다)은 이미 tensor로 있는 데이터를 `TensorDataset`으로 묶었다. 이 장은 `Dataset`의 하위 클래스를 직접 짠다. 예제를 낼 때마다 할 일(여기서는 standardize, 「바꿔 보기」에서는 data augmentation(데이터 증강))을 둘 자리가 생기고, 8.6장과 9.3장에서 token(토큰) 데이터를 다룰 때도 같은 모양을 쓴다.
+[4.1장 §4](04-01-batch-step-epoch.md#4-shuffle-데이터를-섞어-batch를-만든다)은 이미 tensor로 있는 데이터를 `TensorDataset`으로 묶었다. 이 장은 `Dataset`의 하위 클래스를 직접 짠다. 예제를 낼 때마다 할 일(여기서는 standardize, 「바꿔 보기」에서는 data augmentation(데이터 증강))을 둘 자리가 생기고, [8.6장](../part08-pretraining/08-06-build-small-gpt.md#3-token-dataset)과 9.3장에서 token(토큰) 데이터를 다룰 때도 같은 모양을 쓴다.
 
 PyTorch의 map-style dataset은 `__getitem__()`과 `__len__()` 프로토콜을 구현하고, 번호(key)에서 데이터 표본으로 가는 map을 나타낸다 [@PyTorch2026c]. `Dataset` 하위 클래스는 key로 표본 하나를 가져오는 `__getitem__()`을 반드시 다시 정의한다 [@PyTorch2026c]. `__len__()`은 선택이지만, 많은 Sampler와 `DataLoader`의 기본 옵션이 dataset 크기를 얻으려고 이를 기대한다 [@PyTorch2026c].
 

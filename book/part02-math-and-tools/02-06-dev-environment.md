@@ -342,7 +342,7 @@ flowchart TD
 | transformers | 설정에서 구조 만들기, weight 채우기, tokenizer 불러오기 | tokenizer 규칙, 구조의 세부, dtype 같은 기본 설정값 | [5.7장 §3.2](../part05-architectures/05-07-encoder-decoder.md#32-실물-decoder-only-smollm2), [5.8장](../part05-architectures/05-08-build-transformer.md), [7.1장 §2](../part07-language-models/07-01-tokenization.md#2-tokenizer의-파이프라인) |
 | datasets | dataset 내려받기, Arrow 캐시, split 나누기 | 원본 파일 형식, 저장소에서 받는 파일의 범위 | [6.1장 §1.3](../part06-computer-vision/06-01-image-data.md#13-datasets는-이미지를-파일-바이트로-둔다), [4.11장 §1.2](../part04-deep-learning/04-11-build-training-loop.md#12-받아서-tensor로-바꾸기) |
 
-`from_pretrained` 한 줄 뒤에는 이 장에서 따로 열어 본 일들이 모두 들어 있다. 남이 만든 모델을 빨리 써 볼 때는 이 편리함이 크다. 하지만 모델 안에서 무슨 계산이 일어나는지 배우려면 가려진 부분을 직접 짜 봐야 한다. 그래서 이 책은 [5.8장](../part05-architectures/05-08-build-transformer.md)에서 Transformer를 고수준 라이브러리 없이 짜고, 8.6장과 14.3장에서 작은 language model을 직접 학습한다. Hub와 라이브러리는 그 결과를 공개 모델과 비교하거나, 공개 weight에서 출발해 fine-tuning(파인튜닝)할 때 쓴다.
+`from_pretrained` 한 줄 뒤에는 이 장에서 따로 열어 본 일들이 모두 들어 있다. 남이 만든 모델을 빨리 써 볼 때는 이 편리함이 크다. 하지만 모델 안에서 무슨 계산이 일어나는지 배우려면 가려진 부분을 직접 짜 봐야 한다. 그래서 이 책은 [5.8장](../part05-architectures/05-08-build-transformer.md)에서 Transformer를 고수준 라이브러리 없이 짜고, [8.6장](../part08-pretraining/08-06-build-small-gpt.md)과 14.3장에서 작은 language model을 직접 학습한다. Hub와 라이브러리는 그 결과를 공개 모델과 비교하거나, 공개 weight에서 출발해 fine-tuning(파인튜닝)할 때 쓴다.
 
 ## 헷갈리기 쉬운 점
 

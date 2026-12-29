@@ -15,6 +15,11 @@
   - `integrate.sh <장>`: 장 하나를 통합한다(해시 → 판정·대장 → lint → merge → toc·check → 근거 대장). 미확인 번호 하한은 `OQF=66`처럼 준다.
   - `stagesync.py <장> <keep|blank>`: 통합한 뒤 책 파일을 고쳤을 때 stage와 대장을 맞춘다.
   - `render-check.js`: 렌더 확인 때 장마다 돌리는 넘침·수식 오류 검사.
+  - **8부부터 쓰는 범용 스크립트**(부·묶음마다 새 스크립트를 쓰지 않고 인자로 준다):
+    - `batch.js`: 묶음 집필. 인자 `{root, model, part, plan, planNote, batch, structure, limit(40), maxRound(5), status, keys, chapters:[{ch, head, fig, from, research, write, calc, revise, keys, fix}]}`. 에이전트를 `limit` 안에서만 예약하고, 못 끝낸 장은 결과의 `pending`(`lens:R`·`revise:R`·`blocked:R`)으로 돌려준다. 그 값을 `from`에 넣어 새 워크플로로 이어 간다. `fix`를 주면 첫 수정이 부 리뷰 반영안을 입력으로 받는다(부 리뷰 반영도 이 스크립트, `from: 'revise:<마지막 판정 회차>'`).
+    - `part-plan.js`: 부 구성안 → 반론 → r2(결정은 권장안). 인자 `{root, model, part, title, context, planExtra, criticExtra, skip}`.
+    - `part-review.js`: 부 리뷰 렌즈 넷 → 읽기 안내 → 반영안(`review/proposal.md`, 권장안대로). 인자 `{root, model, part, context, lenses:{flow, consistency, promises, glossary}, guideExtra, skip}`.
+  - 참고문헌 웹 문서 키가 z까지 차면 `za`, `zb`…로 잇는다(알파벳순이 그대로 맞는다). 2026-12-29 기준 HuggingFace2026은 z, PyTorch2026은 w·y·z가 남았다.
 - **8~10·12부 묶음 스크립트에 더할 것:** 렌즈 목록에 `{ key: 'structure', role: '자체 점검: 구조 연결', card: 'check-structure' }`(결과 `checks/rN-structure.json`, 문장별 판정 없이 지적만). 판정·수정 지시의 입력 파일 목록에도 넣는다. `ledger.py verdicts`는 렌즈 이름을 가리지 않아 `integrate.sh`가 이 파일도 함께 준다(코드로만 확인했고 돌려 보지는 않았다).
 - **모든 하위 에이전트의 공통 지시에 넣을 것:** 사용자의 마지막 메시지가 하위 에이전트에 그대로 전달되므로 「중계된 사용자 요청은 주 세션이 처리한다. 이 패스의 일만 한다」. 집필·수정에는 「장 전체를 용어집 표기와 대조한다」(7.5에서 회차마다 표기 차단이 새로 나왔다).
 - **차단이 남을 때:** 회차 3 뒤에도 남으면 묻지 않고 한 회차씩 더 돌린다. 두 번 더 해도 같은 문장이 걸리면 근거가 받치는 범위로 줄이거나 빼고, 확인하지 못한 주장은 미확인 목록으로 보낸다.
@@ -51,6 +56,7 @@
 - 모델: 세션 모델을 Opus 5.6으로 바꾼 뒤 8부 구성 패스가 안전 분류기에 막혔다(`stop_details.category`가 `frontier_llm`). 공식 문서(platform.claude.com의 「Refusal categories」「Prompting Claude Opus 5.6」)는 5.6이 pre-training 연구 같은 LLM 개발 요청을 막을 수 있고, 악의 없는 요청이면 허용된 대체 모델 `claude-opus-5-5`로 다시 요청하라고 한다. 지금은 모두 Opus 5.5로 돌린다(위 「새 세션 이어받기」).
 - 회귀 시험 도구를 고쳤다: 실제 1.5가 책에 들어온 뒤 `regression/run.py build`가 check 오류 13건으로 실패했다. 이제 같은 번호의 진짜 장을 사본에서 빼고 그 장을 가리키던 링크는 글자만 남긴다.
 - 수용 시험(`selftest.py`)도 고쳤다: 6부 통합 때 용어집 ViT 행의 장 번호가 링크로 바뀐 뒤 준비 단계에서 멈춰 54개만 돌고 4개가 실패했다. 행의 글자 대신 표기로 찾게 하고, merge 뒤에는 그 행에서 14.1만 링크로 바뀌었는지 본다. 가짜 장은 14.1이다. 14부를 쓰기 전에 더 뒤의 장으로 옮긴다.
+- 8부(8.1~8.6)를 끝냈다: 여섯 장 통합, 부 리뷰(차단 0, 권고 32) 반영, check 0/0, 사이트 `--strict` 통과. 8부 커밋과 push까지 했다(「## 8부 진행」). 다음은 9부.
 
 ## 준비 단계에서 바꾼 파일
 | 파일 | 내용 |
@@ -177,6 +183,33 @@ git 밖 보관함(`build/harness/sources/`)에는 도구 점검과 시범 운영
 - 소급 대장의 셸 루프에서 zsh의 `set -- $spec`은 낱말을 나누지 않아 주소에 공백이 섞였고 `fetch.py`가 `http.client.InvalidURL`로 죽었다. 예외 처리에 넣고, 명령은 하나씩 적어 돌린다.
 - 워크플로의 에이전트 하나가 API 연결 오류로 실패해도 같은 스크립트를 `resumeFromRunId`로 다시 돌리면 끝난 에이전트는 캐시에서 온다. 판정만 다시 돌았다(실패한 판정은 21분을 쓰고 끊겼다).
 
+## 8부 진행
+- 구성안 r1(`build/harness/part-08/plan.md`, 워크플로 wf_904c4e3d-fd1)을 받았다. 결정 U1~U6은 ED-22대로 권장안: U1 8.6 선수에 7.3·7.4 더함, U2 8.5가 문맥 늘리기 학습을 맡음(§6, 7.5:513은 통합 때 링크), U3 닫음(1.3:28이 이미 8.4), U4 1.5는 그대로, U5 P1 닫음(8.1 §1 표에 한 행씩), U6 (마1) 받음.
+- (마1)을 받았다: `roneneldan/TinyStories` revision `f54c09fd23315a6f9c86f9dc80f725de7d8f9c64`의 `TinyStoriesV2-GPT4-valid.txt`, 22,502,601 byte, sha256 `6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d`, CDLA-Sharing-1.0. Hugging Face 캐시(`~/.cache/huggingface/hub/datasets--roneneldan--TinyStories/`)에 있다. 코드는 `HF_HUB_OFFLINE=1`로 `hf_hub_download(..., repo_type="dataset", revision=…)`를 부른다.
+- 8.1은 「구조와의 연결」 기준 장이다(D2). ED-22대로 자체 점검을 통과하면 기준 장으로 정한다.
+- 구성안 r2(반론 차단 C1·C2 반영, wf_7009df96-5ef)를 권장안대로 확정했다. curriculum: 8.6 선수에 7.3·7.4, 8.5 선수에 7.5를 더했다. 묶음 [8.1] → [8.2, 8.3] → [8.4, 8.6] → [8.5].
+- 8.1을 batch-08-1로 써서 통합했다: 조사(사실 122) → 집필 → 렌즈 넷·판정 2회차(채택 차단 10 → 0). 문장 498개, 42,996자, 장 해시 5d4d722eaac2. merge 스냅숏 `merge-20261229-042047`, check 오류 0·경고 0. 용어집 +1(linear probe), 참고문헌 +7, 미확인 OQ-067(JFT label). note 제안을 ED-22대로 반영: 앞 장 링크 3곳(3.3:235·5.4:274·6.4:219, 절 앵커까지)과 1.2:95 표 칸, 1.4:37 표의 「8부」 → 8.1 링크, 용어집 representation 정의 앞에 「layer의 출력 vector.」, @HuggingFace2026m 괄호 목록에 output_capturing.py·auto_factory.py. 렌더 확인 차단 0. 에이전트 13개, 토큰 약 366만, 약 2시간 20분. 8.1을 「구조와의 연결」 기준 장으로 정했다(ED-22). 다음 미확인 번호 OQ-068(merge에는 `--oq-floor 67`).
+- 8.2를 통합했다(batch-08-2, 판정 3회차 7 → 2 → 0, 네트워크 오류로 끊긴 에이전트 셋은 같은 run을 resume). 문장 480개, 43,127자, 장 해시 609a5815b7eb. merge 스냅숏 `merge-20261229-083042`, check 오류 0·경고 0. 용어집 +3(next sentence prediction·replaced token detection·span corruption), 참고문헌 +7, 미확인 0. ED-22로 반영: 앞 장 링크 11곳(note의 절 앵커, `relink.py`가 note를 읽는다), 5.7:268 표 칸 「T5는 span corruption, denoising 목표의 하나」, 용어집 풀이 칸 셋(next-token prediction: causal language modeling, CLM / masked language modeling: MLM / objective function: criterion, objective, training objective), @HuggingFace2026m에 data_collator.py.
+- 8.3을 기다리지 않고 batch-08-3(8.4·8.6 집필부터, wf_7bfa03c6-d73, base `build/harness/batch-08-3/base.json`)을 열었다(둘 다 선수 8.2만 기다린다). 8.3 통합이 공유 파일을 바꾸므로 8.4 통합 때는 base를 다시 잰다(바뀐 것이 8.3 merge뿐인지 스냅숏으로 확인한 뒤).
+- 8.3을 통합했다(판정 3회차 17 → 5 → 0). 문장 648개, 60,184자, 장 해시 397cad9ec2f6. base는 batch-08-2/base.json이 8.2 통합으로 낡아(README·용어집·참고문헌·curriculum, 모두 이 묶음의 merge와 오케스트레이터 반영) 통합 직전에 다시 쟀다. merge 스냅숏 `merge-20261229-090039`, check 0/0. 용어집 +8, 참고문헌 +14(Meta2026b·c, He2021b, Chen2020b는 조사 메모대로 둠), 미확인 0. ED-22로 반영: 앞 장 링크 3곳(1.4:31, 3.3:231, 6.7:413, 절 앵커), 용어집 행 여섯(view 두 뜻, teacher·student 정의 일반화와 본 장 8.3, exponential moving average 풀이 EMA, mean absolute error 약어 겹침, linear probe 풀이 linear evaluation). `relink.py`가 note 앵커 끝의 마침표를 떼게 고쳤다.
+- 렌더 확인: 8.2·8.3 모두 375px 넘침 0, 수식 오류 0(`build/harness/batch-08-2/render.md`).
+- 9부 구성안을 8부가 끝나기 전에 시작했다(part-plan.js, wf_e8bef6eb-1ed). 8.4~8.6은 8부 구성안 r2를 기준으로 삼게 했고, 9.7·9.8에 필요한 내려받기는 구성안의 「내려받을 것」 표로 받아 오케스트레이터가 사용자 조건(라이선스 분명, 공식 배포처, 2GB 이하)을 확인하고 받는다.
+- 9부 구성안 r1·반론이 「내려받을 것」 둘을 냈고, 반론이 조건을 확인했다. 사용자 조건(라이선스 분명, 공식 배포처, 2GB 이하)에 맞아 받았다(ED-22): (1) scipy 1.18.1(BSD, PyPI, wheel `scipy-1.18.1-cp314-cp314-macosx_14_0_arm64.whl` 20,466,839 byte, sha256 011413b7426b75012840e35649e00fe0a2c3bae89fed433876e3a99251572efc). `uv pip install --dry-run`으로 scipy 하나만 더해지고 numpy 2.5.5가 그대로인 것을 먼저 봤다(반론 R24). requirements.txt에는 9.7 통합 때 `scipy==1.18.1`을 더한다. (2) `PekingU/rtdetr_r18vd` revision ac77a11ff0170a41b771c03264987f8ce2b0d753(Apache-2.0, model card), 파일 config.json·preprocessor_config.json·model.safetensors(80,904,152 byte, sha256 fe87a5a30f5daf298d10794c7682a63b6107986f97d6a770ba948d89e4340093, API 값과 같음)·README.md. 오프라인으로 불러 parameter 20,174,608개, 출력 logits (1, 300, 80)을 확인했다.
+- 8.4를 통합했다(batch-08-3, 판정 3회차 18 → 3 → 0). 문장 723개, 59,866자, 장 해시 ad148fa72484. 통합 직전 base를 다시 쟀다(8.3 merge와 오케스트레이터 반영 뒤). merge 스냅숏 `merge-20261229-114248`, check 0/0. 용어집 +5(data mixture, deduplication, Jaccard similarity, memorization, MinHash), 참고문헌 +12(Eldan2023, HuggingFace2026zi TinyStories 카드 포함), 미확인 0. ED-22로 반영: 앞 장 링크 2곳(8.3:324, 1.3:28 표 칸 #1-파이프라인-한눈에), 용어집 data cleaning 정의에 pre-training 데이터 쪽 한 문장.
+- 8.6 통합 때 맞출 것: 8.6의 references_add @HuggingFace2026zi가 8.4판과 괄호 목록이 다르다(8.6은 TinyStoriesV2-GPT4-train.txt의 LFS pointer·Hub API tree를 더 적음). 8.6 delta에서 빼고 기존 행 괄호 목록을 합친다. @Eldan2023은 같은 줄이라 merge가 그대로 받는다(같지 않으면 빼고 기존 키).
+- batch-08-4(8.5, 집필부터, wf_2d793500-5be, base `build/harness/batch-08-4/base.json`)을 열었다. 8.5에는 @Eldan2023·@HuggingFace2026zi(TinyStories 카드)를 기존 키로 쓰게 했다.
+- 9부 구성안 r2가 끝났다(wf_e8bef6eb-1ed, `build/harness/part-09/plan.md`, 반론 차단 5 반영). 사용자에게 남긴 것 없음. 묶음 [9.1] → [9.3, 9.4] → [9.2, 9.5] → [9.6, 9.7] → [9.8]. D15: 9부는 8부 부 리뷰가 끝난 뒤에 연다(§10.1). curriculum 변경 둘(9.5 선수 `9.1` → `3.10, 9.1`, 9.7 선수 `6.6, 6.9, 9.1` → `6.6, 6.9, 6.10, 9.1`)은 8.5·8.6 통합 뒤(공유 파일 base를 흔들지 않게) 넣는다. 통합 때 할 일: 9.2 통합 때 용어집 demonstration 행 한 문장(D6), 9.7 통합 때 1.5:147·6.10:165 문장(D10)과 requirements.txt `scipy==1.18.1`(D2). 9.8은 8.6 L seed 5 checkpoint를 먼저 만든다(git 밖).
+- 8.6을 통합했다(batch-08-3, 판정 3회차 13 → 2 → 0). 문장 523개, 46,517자, 장 해시 428e2c54926f. merge 스냅숏 `merge-20261229-122120`, check 0/0. 용어집 +1(sequence packing), 참고문헌 +2(Grattafiori2024, LinuxFoundation2026), 미확인 +2(OQ-068 TinyStories V2 valid 파일의 생성 출처, OQ-069 CDLA-Sharing에서 학습한 weight가 Results인지). @HuggingFace2026zi는 수정 패스가 이미 references_add에서 빼 기존 키를 썼다. ED-22로 반영: 앞 장 링크 7곳(1.4:46 표 칸, 1.5:147, 2.6:345, 4.11:146, 5.8:54, 7.1:651, 7.4:559, note의 절 앵커), 참고문헌 괄호 목록 넷(@PyTorch2026f adamw.py, @PyTorch2026j torch.save, @HuggingFace2026r Quicktour, @HuggingFace2026s tokenizer/mod.rs). 용어집 padding 행 제안은 이미 sequence 쪽 뜻이 있어 버렸다. `relink.py`가 note 안의 여러 「파일:행 … → …#앵커」를 다 읽게 고쳤다.
+- 다음 미확인 번호는 OQ-072(merge에 --oq-floor 71).
+- 8.5 집필 패스가 「보류」로 돌려줬다(wf_2d793500-5be): (1) MPS 확인 실행 두 번이 lr 1e-3 조건 (B)·(C)에서 NLL 최대 0.0532 달랐다(`build/harness/8.5/runs/rerun-diff.txt`, (A)는 한 칸 마지막 자리만), (2) 다른 작업과 겹쳐 확인 실행이 41분·37분. 구성안 D3의 8.5행은 「멈추고 보고」지만 ED-22로 권장안 (가) 「실행 사이 차이를 밝힌 원고를 받는다」로 정했다. 까닭: H1·H2 판정과 M1·M2 (b)의 결론은 두 실행에서 같고 차이보다 훨씬 크며, 가를 수 없는 두 비교((C) − (B)의 새 분야와 (a))는 본문 §3.4가 이미 「가를 수 없다」고 밝혔다. 다시 돌리기는 같아진다는 보장이 없고 결정론 모드는 17분에 step 50도 못 갔다. 30분 한도는 혼자 돌릴 때의 어림(163초 × 9 ≈ 24.5분)으로 본다. 부 리뷰 끝에 사용자에게 알릴 결정이다.
+- 9부 curriculum 선수 변경 둘을 넣었다(9.5 `3.10, 9.1`, 9.7 `6.6, 6.9, 6.10, 9.1`). check 0/0.
+- 9.8 준비: 8.6 README 명령(`train.py --size L --steps 3000 --save-at 250,1000,3000`)으로 L seed 5 checkpoint를 `build/book-code/08-06-build-small-gpt/`(git 밖)에 다시 만들었다. 989초(8.5 점검과 겹침), step 3,000 val NLL 2.2399로 8.6 본문과 같다. tokenizer.json 265,671 byte, sha256 8e78b667…8393. 기록 `build/harness/part-09/prep/l-seed5.txt`.
+- 8.5 통합 끝(batch-08-4, wf_42d798f3-b60): 회차 20 → 1 → 0, 문장 539개, 46,690자, 장 해시 5a273bb67f8b, 사본 merge-20261229-153957. 용어집 +1(domain adaptation), 참고문헌 +7, 미확인 +2(OQ-070·OQ-071). 첫 통합 시도는 validate가 s-af955f를 「불일치」로 막았다: 2회차 구조 렌즈의 차단 지적을 2회차 수정이 고쳤지만(대장 refs에 Chen2023·Xiong2024 §1을 더함) 문장 본문이 그대로라 번호가 같았고, 구조 렌즈는 문장별 판정 없이 지적만 내므로 3회차가 다시 지적하지 않아도 2회차 지적이 열린 채 남았다. `tools/harness/ledger.py` verdicts를 고쳐, 문장별 판정이 없는 렌즈는 더 늦은 회차가 그 문장을 다시 지적하지 않으면 앞 회차 지적을 닫힌 것으로 본다(selftest 108개 모두 통과. 처음 돌렸을 때의 실패 6개는 막힌 통합이 8.5 파일만 book/에 복사해 둔 상태의 사본이라 check가 걸린 것이었다). 앞 장 링크 5곳(3.10:284, 7.5:513, 8.1:399, 8.6:270·495)과 1.4:38 표 칸, 용어집 replay 본 장 +8.5, @HuggingFace2025 괄호에 「파일 목록(Files and versions)」. check 0/0. 렌더 확인 끝(build/harness/batch-08-4/render.md, 그림 둘 스크린숏 확인).
+- 8부 부 리뷰 끝(wf_d03c1385-9ce, 인자 build/harness/wf/tmp/review08-args.json): 네 렌즈 차단 0, 권고 37(겹침 합치고 G1 버려 32). 읽기 안내 `build/harness/part-08/review/reading-guide.md`, 반영안 `proposal.md`(사용자에게 남김 없음). 공유 파일 반영(ED-22): 용어집 새 행 22개(merge 변경분 `build/harness/part-08/review/delta-shared.json`, 사본 merge-20261229-163540, 행의 사실은 8부 본문과 대조함. extrapolation 정의의 「짝을 이룬다」는 「반대다」로, binomial의 「independent한 시행」은 「서로 independent하게」로 고침), 기존 행 다섯(contrastive learning·distillation·momentum·mask·data cleaning), curriculum 8.3 선수 +8.2와 8.3 메타 줄, 1.4:26·61 링크. check 0/0. `build/harness/wf/stagesync.py`가 `sentences`의 JSON을 stdout으로 읽던 것을 `--json` 파일로 읽게 고쳤다. 여섯 장 stage를 book과 맞춘 뒤(base `build/harness/batch-08-5/base.json`) 장 수정을 둘로 나눠 띄움: batch-08-5a [8.1, 8.2, 8.3](wf_33a108de-ec1, 인자 build/harness/wf/tmp/fix08-a.json), batch-08-5b [8.4, 8.5, 8.6](wf_ae06dce9-223, fix08-b.json). 8.6 L 재생성 기록은 `build/harness/8.6/runs/l-seed5-rebuild.txt`로 옮겼다.
+- 8부 부 리뷰 반영 끝: batch-08-5a(24 에이전트, 8.1 r3·8.2 r5·8.3 r4에서 차단 0), batch-08-5b(30 에이전트, 8.4 r5·8.5 r4·8.6 r5에서 차단 0). 이미 통합된 장을 다시 통합하는 `build/harness/wf/reintegrate.sh`를 만들었다(공유 파일에 이미 있는 용어집 행·참고문헌 키·미확인 항목을 변경분에서 빼고 `delta-reint.json`으로 merge). 여섯 장 모두 다시 통합(공유 파일 +0, check 0/0, lint 오류 0, 경고는 8.1·8.3의 「k-최근접」 오탐 둘). 8.4 `minhash.py`·`dedup_code.py`는 변수 이름(b → c, P → M)과 출력 한 줄을 더했고 r4 두 번 실행 기록과 book 파일 재실행 출력이 같다. 8.6 코드 셋은 docstring만. 렌더 확인 `build/harness/batch-08-5/render.md`(여섯 장과 1.4, 차단 0). 사이트 `--strict` 문제 없음.
+- 9부를 열 때 할 일(반영안 정한 것 16): 9.8 준비물의 시간(9부 구성안:1065·1137)을 8.6 README의 잰 값으로 바꾼다. N5 grep(8.4~8.6의 9부 약속)을 남긴다. 다음: 8.4 통합 → batch-08-4(8.5, 집필부터) → 8.6 통합 → 8.5 통합 → 부 리뷰.
+- (지난 실행) batch-08-1(8.1 전체, wf_be0a873b-8da, base `build/harness/batch-08-1/base.json`), 조사만 먼저: 8.2·8.3(wf_3ba4d331-fe8), 8.4·8.5·8.6(wf_c55bcee0-951). 조사만 한 장은 선수 장 통합 뒤 `batch.js`에 `from: 'write'`로 잇는다. 조사 결과: 8.1 사실 122, 8.2 112, 8.3 161, 8.4 129, 8.5 114, 8.6 94(모두 통과, 집필 대기). 조사가 올린 「목록 밖·403」(tandfonline의 Robins 1995, openreview 봇 확인, CVF 403, aclanthology 연결 끊김)은 ED-22 권장안대로 목록을 넓히거나 우회하지 않고, 이미 받은 대체 1차 출처(DeLange2021 §3.1, arXiv 판)로 받친다. 통합 때 맞출 키: Meta2026b·c(8.3, MAE·DINO 저장소), LinuxFoundation2026(8.6, CDLA 본문), He2021b(MAE), Chen2020·Chen2020b(SimCLR·SimSiam), 8.1과 8.2·8.3이 함께 낼 수 있는 Devlin2019·Radford2018·Liu2019 등. 새 웹 문서 키 배정: 8.1 HF z·za·zb/PT w·y, 8.2 HF zc~ze/PT z·za, 8.3 HF zf~zh/PT zb·zc, 8.4 HF zi~zk/PT zd·ze, 8.5 HF zl~zn/PT zf·zg, 8.6 HF zo~zq/PT zh·zi.
+
 ## 장별 단계
 | 장 | 단계 | 장 해시(앞 12자) | 문장 | 비고 |
 |---|---|---|---|---|
@@ -210,13 +243,12 @@ git 밖 보관함(`build/harness/sources/`)에는 도구 점검과 시범 운영
 - 남은 유형의 설계안 후보: 2.2·2.4, 4.3·5.5, 9.4, 14.2, 14.3.
 
 ## 다음 미확인 번호
-OQ-067. merge에는 `--oq-floor 66`.
+OQ-072. merge에는 `--oq-floor 71`.
 
 ## 다음 단계
-1. 8부 구성안. `build/harness/part-08/plan.md`가 없으면 `build/harness/wf/part08-plan.js`로 구성안과 반론을 받는다. 앞선 구성 패스가 해 본 시험 학습의 코드와 출력은 `build/harness/part-08/trial/`에 있다. `plan.md`만 있고 반론이 없으면 반론만 돌린다.
-2. 반론을 반영해 r2를 만들고, 결정 항목은 권장안대로 정해 이 기록에 적는다. curriculum의 선수·질문 변경도 이때 반영한다.
-3. 묶음마다 조사 → 집필 → 렌즈·판정 → 수정 → 통합 → 렌더 확인. 묶음이 끝날 때마다 이 기록을 고친다.
-4. 부 리뷰 → 반영 → `toc`·`check` → 커밋·push → 부 보고. 기다리지 않고 다음 부를 연다.
-5. 9~15부를 같은 절차로 한다. 14부를 쓰기 전에 수용 시험의 가짜 장(14.1)을 옮긴다.
-6. 책 전체 마지막 점검: 부를 건너는 흐름과 약속, 용어집·참고문헌·미확인 목록, 「남은 확인거리」, 책 코드 실행, 사이트 빌드. 1부 여섯 장을 ED-21 기준으로 다시 보는 일도 여기서 한다.
-7. 끝나면 결론만 정본으로 옮기고 이 파일과 설계안을 지운다(§9).
+1. 9부: 구성안 r2(`build/harness/part-09/plan.md`)는 권장안대로 확정했다. 묶음 [9.1] → [9.3, 9.4] → [9.2, 9.5] → [9.6, 9.7] → [9.8]. 열 때 N5 grep과 9.8 준비물 시간 고치기(위 「9부를 열 때 할 일」).
+2. 묶음마다 조사 → 집필 → 렌즈·판정 → 수정 → 통합(`integrate.sh`, 새 장) → 렌더 확인. 묶음이 끝날 때마다 이 기록을 고친다.
+3. 부 리뷰(`part-review.js`) → 공유 파일 반영 → 장 수정(`batch.js`의 `fix`, `from: 'revise:<마지막 판정 회차>'`, 먼저 `stagesync.py <장> keep`) → 다시 통합(`reintegrate.sh`) → 렌더 → `toc`·`check` → 커밋·push → 부 보고. 기다리지 않고 다음 부를 연다.
+4. 10~15부를 같은 절차로 한다. 부마다 구성안은 `part-plan.js`. 14부를 쓰기 전에 수용 시험의 가짜 장(14.1)을 옮긴다.
+5. 책 전체 마지막 점검: 부를 건너는 흐름과 약속, 용어집·참고문헌·미확인 목록, 「남은 확인거리」, 책 코드 실행, 사이트 빌드. 1부 여섯 장을 ED-21 기준으로 다시 보는 일, 장 번호로만 남은 앞 장 언급(약 345곳, 코드 README 포함)을 링크로 바꿀지도 여기서 정한다.
+6. 끝나면 결론만 정본으로 옮기고 이 파일과 설계안을 지운다(§9).

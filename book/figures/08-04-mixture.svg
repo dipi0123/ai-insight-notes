@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 474" width="340" height="474">
+<rect width="340" height="474" fill="white"/>
+<rect x="10" y="9" width="14" height="14" fill="#2b6cb0"/>
+<text x="30.0" y="21.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black">A val(7부 원고)</text>
+<rect x="170" y="9" width="14" height="14" fill="#dd6b20"/>
+<text x="190.0" y="21.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black">B val(책 코드)</text>
+<text x="10.0" y="46.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black">① val NLL(nat)</text>
+<line x1="50" y1="190.0" x2="326" y2="190.0" stroke="#cbd5e0"/>
+<text x="44.0" y="195.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">2.5</text>
+<line x1="50" y1="164.0" x2="326" y2="164.0" stroke="#cbd5e0"/>
+<text x="44.0" y="169.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">3.0</text>
+<line x1="50" y1="138.0" x2="326" y2="138.0" stroke="#cbd5e0"/>
+<text x="44.0" y="143.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">3.5</text>
+<line x1="50" y1="112.0" x2="326" y2="112.0" stroke="#cbd5e0"/>
+<text x="44.0" y="117.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">4.0</text>
+<line x1="50" y1="86.0" x2="326" y2="86.0" stroke="#cbd5e0"/>
+<text x="44.0" y="91.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">4.5</text>
+<line x1="50" y1="60.0" x2="326" y2="60.0" stroke="#cbd5e0"/>
+<text x="44.0" y="65.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">5.0</text>
+<polyline points="81.5,102.4 150.5,109.4 219.5,114.1 288.5,112.9" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+<line x1="81.5" y1="103.3" x2="81.5" y2="101.8" stroke="black" stroke-width="1.5"/>
+<circle cx="81.5" cy="102.4" r="4" fill="#2b6cb0"/>
+<line x1="150.5" y1="109.7" x2="150.5" y2="108.8" stroke="black" stroke-width="1.5"/>
+<circle cx="150.5" cy="109.4" r="4" fill="#2b6cb0"/>
+<line x1="219.5" y1="114.5" x2="219.5" y2="113.3" stroke="black" stroke-width="1.5"/>
+<circle cx="219.5" cy="114.1" r="4" fill="#2b6cb0"/>
+<line x1="288.5" y1="113.1" x2="288.5" y2="112.4" stroke="black" stroke-width="1.5"/>
+<circle cx="288.5" cy="112.9" r="4" fill="#2b6cb0"/>
+<polyline points="87.5,72.8 156.5,129.6 225.5,153.5 294.5,162.3" fill="none" stroke="#dd6b20" stroke-width="2"/>
+<line x1="87.5" y1="73.6" x2="87.5" y2="71.4" stroke="black" stroke-width="1.5"/>
+<circle cx="87.5" cy="72.8" r="4" fill="#dd6b20"/>
+<line x1="156.5" y1="130.0" x2="156.5" y2="128.9" stroke="black" stroke-width="1.5"/>
+<circle cx="156.5" cy="129.6" r="4" fill="#dd6b20"/>
+<line x1="225.5" y1="153.7" x2="225.5" y2="153.3" stroke="black" stroke-width="1.5"/>
+<circle cx="225.5" cy="153.5" r="4" fill="#dd6b20"/>
+<line x1="294.5" y1="162.8" x2="294.5" y2="161.8" stroke="black" stroke-width="1.5"/>
+<circle cx="294.5" cy="162.3" r="4" fill="#dd6b20"/>
+<text x="84.5" y="210.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">0</text>
+<text x="153.5" y="210.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">2</text>
+<text x="222.5" y="210.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">8</text>
+<text x="291.5" y="210.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">16</text>
+<text x="188.0" y="232.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black">batch 32행 가운데 B 행 수 n_B</text>
+<text x="10.0" y="268.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black">② B val − B train(nat)</text>
+<line x1="50" y1="412.0" x2="326" y2="412.0" stroke="#cbd5e0"/>
+<text x="44.0" y="417.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">-0.2</text>
+<line x1="50" y1="386.0" x2="326" y2="386.0" stroke="#cbd5e0"/>
+<text x="44.0" y="391.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">0.0</text>
+<line x1="50" y1="360.0" x2="326" y2="360.0" stroke="#cbd5e0"/>
+<text x="44.0" y="365.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">0.2</text>
+<line x1="50" y1="334.0" x2="326" y2="334.0" stroke="#cbd5e0"/>
+<text x="44.0" y="339.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">0.4</text>
+<line x1="50" y1="308.0" x2="326" y2="308.0" stroke="#cbd5e0"/>
+<text x="44.0" y="313.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">0.6</text>
+<line x1="50" y1="282.0" x2="326" y2="282.0" stroke="#cbd5e0"/>
+<text x="44.0" y="287.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">0.8</text>
+<polyline points="84.5,396.6 153.5,371.5 222.5,336.9 291.5,298.1" fill="none" stroke="#dd6b20" stroke-width="2"/>
+<line x1="84.5" y1="397.9" x2="84.5" y2="395.7" stroke="black" stroke-width="1.5"/>
+<circle cx="84.5" cy="396.6" r="4" fill="#dd6b20"/>
+<line x1="153.5" y1="372.3" x2="153.5" y2="370.5" stroke="black" stroke-width="1.5"/>
+<circle cx="153.5" cy="371.5" r="4" fill="#dd6b20"/>
+<line x1="222.5" y1="337.8" x2="222.5" y2="336.4" stroke="black" stroke-width="1.5"/>
+<circle cx="222.5" cy="336.9" r="4" fill="#dd6b20"/>
+<line x1="291.5" y1="298.7" x2="291.5" y2="297.5" stroke="black" stroke-width="1.5"/>
+<circle cx="291.5" cy="298.1" r="4" fill="#dd6b20"/>
+<text x="84.5" y="432.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">0</text>
+<text x="153.5" y="432.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">2</text>
+<text x="222.5" y="432.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">8</text>
+<text x="291.5" y="432.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">16</text>
+<text x="188.0" y="454.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black">batch 32행 가운데 B 행 수 n_B</text>
+</svg>

@@ -105,12 +105,12 @@
 ## 8부. pre-training
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |
 |---|---|---|---|---|---|---|
-| 8.1 | pre-training과 representation learning | L3 | 3.3, 5.6 | 왜 먼저 큰 데이터로 넓게 배우나? 층마다 어떤 표현이 쌓이기에 사전학습한 모델을 다른 과제로 옮겨 쓸 수 있나? | `book/part08-pretraining/08-01-pretraining-representation.md` | 계획 |
-| 8.2 | 언어 pre-training objective: next-token prediction과 masked prediction | L3 | 7.2, 8.1 | 다음 토큰 예측과 마스크 예측은 모델에게 무엇을 배우게 하나? BERT형과 GPT형은 왜 다른 목표로 학습하나? | `book/part08-pretraining/08-02-language-pretraining.md` | 계획 |
-| 8.3 | 시각 self-supervised pre-training: contrastive learning·MAE·DINO | L4 | 6.3, 8.1 | 라벨 없이 이미지 특징을 어떻게 배우나? 대조 학습·MAE·DINO·DINOv2는 무엇을 맞히도록 학습하나? | `book/part08-pretraining/08-03-visual-self-supervised.md` | 계획 |
-| 8.4 | pre-training 데이터: 수집·정제·혼합 | L4 | 8.2 | 사전학습 데이터는 어떻게 모으고 거르나? 중복 제거와 데이터 혼합 비율은 성능에 어떤 영향을 주나? | `book/part08-pretraining/08-04-pretraining-data.md` | 계획 |
-| 8.5 | continual pre-training과 domain adaptation | L4 | 8.4 | 사전학습한 모델을 특정 분야 데이터로 더 사전학습(continual pre-training)하면 무엇이 달라지나? 언제 필요하고 무엇을 조심하나? | `book/part08-pretraining/08-05-continual-pretraining.md` | 계획 |
-| 8.6 | 직접 만들기: 작은 GPT pre-training | L4 | 5.8, 7.1, 8.2 | 토크나이저부터 학습 루프·생성까지 작은 언어 모델을 직접 사전학습하면 어떤 모양인가? 모델 크기와 학습량에 따라 생성 결과는 어떻게 달라지나? | `book/part08-pretraining/08-06-build-small-gpt.md` | 계획 |
+| 8.1 | pre-training과 representation learning | L3 | 3.3, 5.6 | 왜 먼저 큰 데이터로 넓게 배우나? 층마다 어떤 표현이 쌓이기에 사전학습한 모델을 다른 과제로 옮겨 쓸 수 있나? | `book/part08-pretraining/08-01-pretraining-representation.md` | 초고 · Claude |
+| 8.2 | 언어 pre-training objective: next-token prediction과 masked prediction | L3 | 7.2, 8.1 | 다음 토큰 예측과 마스크 예측은 모델에게 무엇을 배우게 하나? BERT형과 GPT형은 왜 다른 목표로 학습하나? | `book/part08-pretraining/08-02-language-pretraining.md` | 초고 · Claude |
+| 8.3 | 시각 self-supervised pre-training: contrastive learning·MAE·DINO | L4 | 6.3, 8.1, 8.2 | 라벨 없이 이미지 특징을 어떻게 배우나? 대조 학습·MAE·DINO·DINOv2는 무엇을 맞히도록 학습하나? | `book/part08-pretraining/08-03-visual-self-supervised.md` | 초고 · Claude |
+| 8.4 | pre-training 데이터: 수집·정제·혼합 | L4 | 8.2 | 사전학습 데이터는 어떻게 모으고 거르나? 중복 제거와 데이터 혼합 비율은 성능에 어떤 영향을 주나? | `book/part08-pretraining/08-04-pretraining-data.md` | 초고 · Claude |
+| 8.5 | continual pre-training과 domain adaptation | L4 | 7.5, 8.4 | 사전학습한 모델을 특정 분야 데이터로 더 사전학습(continual pre-training)하면 무엇이 달라지나? 언제 필요하고 무엇을 조심하나? | `book/part08-pretraining/08-05-continual-pretraining.md` | 초고 · Claude |
+| 8.6 | 직접 만들기: 작은 GPT pre-training | L4 | 5.8, 7.1, 7.3, 7.4, 8.2 | 토크나이저부터 학습 루프·생성까지 작은 언어 모델을 직접 사전학습하면 어떤 모양인가? 모델 크기와 학습량에 따라 생성 결과는 어떻게 달라지나? | `book/part08-pretraining/08-06-build-small-gpt.md` | 초고 · Claude |
 
 ## 9부. fine-tuning과 adaptation
 | 장 | 제목 | 수준 | 선수 | 이 장의 질문 | 파일 | 상태 |
@@ -119,9 +119,9 @@
 | 9.2 | prompt와 in-context learning | L3 | 7.3, 9.1 | 가중치를 바꾸지 않고 예시만으로 과제를 수행하는 원리는? 파인튜닝과 언제 무엇을 고르나? | `book/part09-finetuning/09-02-prompting-icl.md` | 계획 |
 | 9.3 | supervised fine-tuning(SFT)과 instruction tuning | L4 | 8.2, 9.1 | SFT는 사전학습과 무엇이 같고 무엇이 다른가? 지시 데이터는 어떻게 만들고, 손실은 어느 토큰에만 거나? | `book/part09-finetuning/09-03-sft-instruction-tuning.md` | 계획 |
 | 9.4 | parameter-efficient fine-tuning: LoRA·adapter·prompt tuning | L4 | 9.1 | 모델 전체를 학습하지 않고 일부만 바꿔도 되는 것은 가중치 행렬의 어떤 성질 때문인가? LoRA는 무엇을 학습하나? | `book/part09-finetuning/09-04-peft-lora.md` | 계획 |
-| 9.5 | catastrophic forgetting | L4 | 9.1 | 새 과제를 배우면 이전 능력을 잃는 까닭은? 이를 줄이는 방법은? | `book/part09-finetuning/09-05-catastrophic-forgetting.md` | 계획 |
+| 9.5 | catastrophic forgetting | L4 | 3.10, 9.1 | 새 과제를 배우면 이전 능력을 잃는 까닭은? 이를 줄이는 방법은? | `book/part09-finetuning/09-05-catastrophic-forgetting.md` | 계획 |
 | 9.6 | distillation과 pseudo-label: 큰 모델에게 배우기 | L4 | 3.6, 6.9, 9.1 | 큰 모델의 출력이나 라벨로 작은 모델을 학습하면 무엇을 배우나? 그 라벨과의 일치도는 무엇을 뜻하나? | `book/part09-finetuning/09-06-distillation-pseudo-labels.md` | 계획 |
-| 9.7 | 직접 만들기: pre-trained detection model fine-tuning | L4 | 6.6, 6.9, 9.1 | 공개된 사전학습 검출 모델을 내 데이터에 맞춰 학습하려면 데이터·설정·평가를 어떻게 준비하나? | `book/part09-finetuning/09-07-build-detector-finetune.md` | 계획 |
+| 9.7 | 직접 만들기: pre-trained detection model fine-tuning | L4 | 6.6, 6.9, 6.10, 9.1 | 공개된 사전학습 검출 모델을 내 데이터에 맞춰 학습하려면 데이터·설정·평가를 어떻게 준비하나? | `book/part09-finetuning/09-07-build-detector-finetune.md` | 계획 |
 | 9.8 | 직접 만들기: 작은 language model SFT와 LoRA | L4 | 8.6, 9.3, 9.4 | 사전학습한 작은 언어 모델을 지시 데이터로 SFT하고 LoRA로 학습하면 출력이 어떻게 달라지나? 전체 파인튜닝과 비교하면? | `book/part09-finetuning/09-08-build-sft-lora.md` | 계획 |
 
 ## 10부. reward와 preference로 배우기: reinforcement learning·RLHF·DPO

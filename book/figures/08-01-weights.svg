@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 466" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">단계마다 바뀌는 weight</title>
+  <desc id="d">행은 decoder-only language model의 weight 묶음 넷(embedding, block 1~30과 마지막 RMSNorm, LM head, 새 task head)이고 열은 세 단계(① pre-training, ② linear probe, ③ 모든 weight를 바꾸는 fine-tuning)다. ①에서는 embedding, block, LM head가 gradient로 바뀌고 새 task head는 없다. ②에서는 embedding과 block을 고정하고 LM head는 버리며 새 task head만 바뀐다. ③에서는 embedding, block, 새 task head가 바뀌고 LM head는 버린다. LM head는 embedding과 같은 matrix여서(weight tying), 버린다는 것은 그 matrix를 출력 projection으로 쓰지 않는다는 뜻이다.</desc>
+  <rect width="340" height="466" fill="#ffffff"/>
+  <text x="12" y="22" font-size="15" font-weight="600" fill="#1f2937">단계마다 바뀌는 weight</text>
+  <text x="12" y="48" font-size="14" fill="#374151">① pre-training  ② linear probe</text>
+  <text x="12" y="70" font-size="14" fill="#374151">③ fine-tuning(전부 바꾸는 경우, 9.1장)</text>
+  <text x="155" y="116" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">①</text>
+  <text x="225" y="116" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">②</text>
+  <text x="295" y="116" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">③</text>
+  <!-- 행 1: embedding -->
+  <text x="12" y="153" font-size="14" fill="#1f2937">embedding</text>
+  <rect x="122" y="130" width="66" height="36" rx="4" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="155" y="153" font-size="14" fill="#2c5282" text-anchor="middle">바뀜</text>
+  <rect x="192" y="130" width="66" height="36" rx="4" fill="#e2e8f0" stroke="#4a5568"/>
+  <text x="225" y="153" font-size="14" fill="#1f2937" text-anchor="middle">고정</text>
+  <rect x="262" y="130" width="66" height="36" rx="4" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="295" y="153" font-size="14" fill="#2c5282" text-anchor="middle">바뀜</text>
+  <!-- 행 2: block 1~30 -->
+  <text x="12" y="195" font-size="14" fill="#1f2937">block 1~30</text>
+  <rect x="122" y="172" width="66" height="36" rx="4" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="155" y="195" font-size="14" fill="#2c5282" text-anchor="middle">바뀜</text>
+  <rect x="192" y="172" width="66" height="36" rx="4" fill="#e2e8f0" stroke="#4a5568"/>
+  <text x="225" y="195" font-size="14" fill="#1f2937" text-anchor="middle">고정</text>
+  <rect x="262" y="172" width="66" height="36" rx="4" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="295" y="195" font-size="14" fill="#2c5282" text-anchor="middle">바뀜</text>
+  <!-- 행 3: LM head -->
+  <text x="12" y="237" font-size="14" fill="#1f2937">LM head</text>
+  <rect x="122" y="214" width="66" height="36" rx="4" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="155" y="237" font-size="14" fill="#2c5282" text-anchor="middle">바뀜</text>
+  <rect x="192" y="214" width="66" height="36" rx="4" fill="#feebc8" stroke="#dd6b20"/>
+  <text x="225" y="237" font-size="14" fill="#9c4221" text-anchor="middle">버림</text>
+  <rect x="262" y="214" width="66" height="36" rx="4" fill="#feebc8" stroke="#dd6b20"/>
+  <text x="295" y="237" font-size="14" fill="#9c4221" text-anchor="middle">버림</text>
+  <!-- 행 4: 새 task head -->
+  <text x="12" y="279" font-size="14" fill="#1f2937">새 task head</text>
+  <rect x="122" y="256" width="66" height="36" rx="4" fill="#ffffff" stroke="#a0aec0" stroke-dasharray="4 3"/>
+  <text x="155" y="279" font-size="14" fill="#4a5568" text-anchor="middle">없음</text>
+  <rect x="192" y="256" width="66" height="36" rx="4" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="225" y="279" font-size="14" fill="#2c5282" text-anchor="middle">바뀜</text>
+  <rect x="262" y="256" width="66" height="36" rx="4" fill="#bee3f8" stroke="#2b6cb0"/>
+  <text x="295" y="279" font-size="14" fill="#2c5282" text-anchor="middle">바뀜</text>
+  <!-- 풀이 -->
+  <text x="12" y="320" font-size="14" fill="#374151">바뀜: gradient를 받아 값이 바뀐다</text>
+  <text x="12" y="342" font-size="14" fill="#374151">고정: forward에 쓰지만 바꾸지 않는다</text>
+  <text x="12" y="364" font-size="14" fill="#374151">버림: 출력 projection으로 쓰지 않는다</text>
+  <text x="12" y="386" font-size="14" fill="#374151">block 행에는 마지막 RMSNorm도 넣었다</text>
+  <text x="12" y="412" font-size="14" fill="#374151">LM head는 embedding과 같은 matrix다</text>
+  <text x="12" y="432" font-size="14" fill="#374151">(weight tying). ②③에서 이 matrix는</text>
+  <text x="12" y="452" font-size="14" fill="#374151">입력 embedding으로만 쓰인다</text>
+</svg>

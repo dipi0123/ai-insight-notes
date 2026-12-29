@@ -92,7 +92,7 @@ diffusion은 구조 이름이 아니다. diffusion model 안에는 noise를 제�
 |---|---|---|
 | large language model(LLM, 대규모 언어 모델) | parameter가 아주 많은 language model. 보통 수백억~수천억 개 규모의 Transformer language model을 가리킨다 [@Zhao2023]. 몇 개부터 「large」인지는 §3.4에서 본다 | [7.2](../part07-language-models/07-02-llm-generation.md#13-logits의-위치와-다음-token) |
 | foundation model(파운데이션 모델) | 넓은 데이터로 대규모 학습해 여러 task에 맞춰 고쳐 쓸 수 있는 모델. 2021년 Stanford 대학의 연구 보고서가 이름 붙였다 [@Bommasani2021] | 1.6 |
-| pre-trained model(사전학습 모델) | pre-training을 마쳐 다른 task의 출발점으로 쓰는 모델 | 8.1 |
+| pre-trained model(사전학습 모델) | pre-training을 마쳐 다른 task의 출발점으로 쓰는 모델 | [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
 
 ## 3. 왜 이름이 겹쳐 보이나
 

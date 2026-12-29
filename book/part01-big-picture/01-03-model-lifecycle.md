@@ -25,7 +25,7 @@ flowchart TB
 | 단계 | 하는 일 | 다음 단계로 넘기는 것 | 자세히 |
 |---|---|---|---|
 | 문제 정의 | 무엇을 입력받아 무엇을 출력할지, 곧 task(과제)를 정한다. 몇 점이면 쓸 만한지 성공 기준도 정한다 | task와 목표 점수 | 1.2, [3.6](../part03-ml-basics/03-06-evaluation-design.md#1-평가를-이루는-다섯-부품) |
-| 데이터 수집 | 서비스에서 만날 입력과 닮은 데이터를 모으고, 깨지거나 잘못된 것을 걸러 낸다 | 원본 데이터 | 8.4 |
+| 데이터 수집 | 서비스에서 만날 입력과 닮은 데이터를 모으고, 깨지거나 잘못된 것을 걸러 낸다 | 원본 데이터 | [8.4](../part08-pretraining/08-04-pretraining-data.md#1-파이프라인-한눈에) |
 | labeling | 데이터마다 정답인 label(라벨)을 붙인다 | label이 붙은 dataset(데이터셋) | [6.9](../part06-computer-vision/06-09-labels.md) |
 | 학습 | 데이터로 weight를 정한다 | weight를 담은 파일 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md), [4.11](../part04-deep-learning/04-11-build-training-loop.md) |
 | 평가 | 학습에 쓰지 않은 데이터로 성능을 재고 목표와 비교한다 | 점수와 틀린 사례 | [3.6](../part03-ml-basics/03-06-evaluation-design.md#1-평가를-이루는-다섯-부품), [3.7](../part03-ml-basics/03-07-precision-recall-f1.md#1-confusion-matrix) |

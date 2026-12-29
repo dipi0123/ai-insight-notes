@@ -271,7 +271,7 @@ print(F.cosine_similarity(*first, dim=0).item(), F.cosine_similarity(*last, dim=
 1.0 0.6849147081375122
 ```
 
-두 문장의 마지막 token은 모두 " bank"였다. `hidden_states`의 첫 값은 embedding의 그 행과 최대 차이 0.0으로 같고, 두 문장 사이의 cosine similarity도 1.0이다. 입력 embedding은 문맥을 보지 않는다. 마지막 hidden state는 두 문장 사이의 cosine similarity가 0.685로, 같은 token이라도 앞의 문맥에 따라 달라졌다. [1.5장 §2.3](../part01-big-picture/01-05-landmark-models.md#23-sam-prompt로-찾을-대상을-정한다)에서 본 넓은 뜻의 embedding은 hidden state나 encoder(인코더) 출력까지 가리킨다. 이 장의 「embedding」은 그 가운데 입력 쪽 matrix의 행, 곧 문맥과 상관없는 vector를 가리킨다. 위치 정보를 더하는 법은 [5.6장 §5](05-06-transformer.md#5-위치-정보), layer를 거치며 쌓이는 representation은 8.1장, 이미지와 글을 한 공간에 놓는 embedding은 11.1장에서 본다.
+두 문장의 마지막 token은 모두 " bank"였다. `hidden_states`의 첫 값은 embedding의 그 행과 최대 차이 0.0으로 같고, 두 문장 사이의 cosine similarity도 1.0이다. 입력 embedding은 문맥을 보지 않는다. 마지막 hidden state는 두 문장 사이의 cosine similarity가 0.685로, 같은 token이라도 앞의 문맥에 따라 달라졌다. [1.5장 §2.3](../part01-big-picture/01-05-landmark-models.md#23-sam-prompt로-찾을-대상을-정한다)에서 본 넓은 뜻의 embedding은 hidden state나 encoder(인코더) 출력까지 가리킨다. 이 장의 「embedding」은 그 가운데 입력 쪽 matrix의 행, 곧 문맥과 상관없는 vector를 가리킨다. 위치 정보를 더하는 법은 [5.6장 §5](05-06-transformer.md#5-위치-정보), layer를 거치며 쌓이는 representation은 [8.1장](../part08-pretraining/08-01-pretraining-representation.md#4-layer마다-쌓이는-것), 이미지와 글을 한 공간에 놓는 embedding은 11.1장에서 본다.
 
 > **핵심** embedding 사이의 거리는 학습이 만든다. 비슷한 문맥에 자주 나오는 token이 가까워지고, 그래서 뜻이 비슷한 token이 이웃이 되는 일이 많지만 언제나는 아니다. 입력 embedding은 token마다 하나로 고정되고, 문맥은 그 뒤의 layer가 반영한다.
 

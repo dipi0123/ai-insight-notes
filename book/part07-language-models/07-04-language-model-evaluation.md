@@ -112,7 +112,7 @@ perplexity 31.945
 
 transformers가 안에서 하는 일은 소스로 확인된다. `LlamaForCausalLM.forward`는 labels가 주어지면 logits·labels·vocabulary 크기를 `self.loss_function`에 넘긴다 [@HuggingFace2026m]. class(클래스) 이름이 `ForCausalLM`으로 끝나는 모델은 `ForCausalLMLoss`를 쓴다 [@HuggingFace2026m]. 이 함수는 labels 오른쪽 끝에 무시할 값(`ignore_index`) 하나를 덧붙인 뒤 한 칸 앞으로 당긴다 [@HuggingFace2026m]. 그래서 위치 $t$의 logits는 labels의 $t + 1$번째 token과 짝지어지고, 마지막 위치는 무시된다 [@HuggingFace2026m]. 그다음 `num_items_in_batch`를 넘기지 않으면 reduction을 `"mean"`으로 두고 `nn.functional.cross_entropy`를 부른다 [@HuggingFace2026m]. PyTorch의 `cross_entropy`는 기본값이 `ignore_index=-100`, `reduction='mean'`이다 [@PyTorch2026e]. `ignore_index`로 지정한 target은 무시되고, 평균은 무시되지 않은 target에 대해서만 낸다 [@PyTorch2026e]. 결과적으로 `labels=ids`의 loss는 둘째 token부터 $T - 1$개의 평균 NLL이고, 위에서 손으로 모은 값과 같은 수를 같은 분모로 나눈 것이다.
 
-> **주의** labels를 손으로 한 칸 밀어 넘기면 transformers가 한 번 더 밀어, 위치 $t$의 logits가 $x_{t+2}$와 짝지어진다. `labels=ids`는 「labels를 밀지 않고 그대로 넘긴다」는 뜻이다. 반대로 logits를 직접 다룰 때는 위 블록의 `[:-1]`과 `[1:]`처럼 직접 밀어야 한다. next-token 학습 목표는 8.2장에서, 응답 token에만 loss를 걸고 나머지를 `ignore_index`로 빼는 일은 9.3장에서 본다.
+> **주의** labels를 손으로 한 칸 밀어 넘기면 transformers가 한 번 더 밀어, 위치 $t$의 logits가 $x_{t+2}$와 짝지어진다. `labels=ids`는 「labels를 밀지 않고 그대로 넘긴다」는 뜻이다. 반대로 logits를 직접 다룰 때는 위 블록의 `[:-1]`과 `[1:]`처럼 직접 밀어야 한다. next-token 학습 목표는 [8.2장](../part08-pretraining/08-02-language-pretraining.md#22-글-하나에서-나오는-정답-수)에서, 응답 token에만 loss를 걸고 나머지를 `ignore_index`로 빼는 일은 9.3장에서 본다.
 
 ### 2.4 정답 분포를 아는 원천에서 확인하기
 
@@ -556,7 +556,7 @@ bias를 줄이는 방법도 판단 절차에 넣는다. Zheng 등은 position bi
 | PyTorch와 transformers로 직접 보인 것 | perplexity 정의와 직접 구현(labels=ids와 비교), Markov 원천에서의 확인, window·stride·단위에 따른 SmolLM2 perplexity, BLEU·ROUGE 직접 구현과 손 계산, 객관식 세 규칙과 paired bootstrap |
 | 출처로만 다룬 것 | MMLU·HellaSwag의 구성과 채점, prompt 형식의 효과, human evaluation의 신뢰도, Chatbot Arena, LLM-as-a-judge의 일치도와 bias, contamination의 측정 |
 
-출처로만 다룬 것은 이 책의 코드로 재현하지 않았으므로, 그 수치는 원 논문의 모델·데이터·조건에서 나온 것으로 읽는다. 공개 leaderboard의 수치를 내 문제의 목표로 쓰는 일은 12.1장에서, 학습 중 perplexity를 쓰는 일은 8.6장과 12.5장에서 다시 만난다.
+출처로만 다룬 것은 이 책의 코드로 재현하지 않았으므로, 그 수치는 원 논문의 모델·데이터·조건에서 나온 것으로 읽는다. 공개 leaderboard의 수치를 내 문제의 목표로 쓰는 일은 12.1장에서, 학습 중 perplexity를 쓰는 일은 [8.6장](../part08-pretraining/08-06-build-small-gpt.md#7-크기와-학습량-비교)과 12.5장에서 다시 만난다.
 
 > **핵심** 평가 수치는 그것을 만든 규칙과 함께 쓴다. perplexity는 tokenizer·단위·window, BLEU·ROUGE는 tokenization·참조 수, 정답률은 채점 규칙·prompt·문항 수와 구간, 판단 평가는 기준·판단자·순서다.
 

@@ -308,6 +308,13 @@ def cmd_verdicts(args) -> int:
             slot = seen.setdefault((f.get("sentence", ""), lens), {}).setdefault(r, {"verdict": "", "findings": []})
             slot["findings"].append(((r, f"{lens}/{f.get('id')}"), f.get("severity", "차단")))
     lenses = {lens for (_, lens) in seen}
+    # 문장별 판정 없이 지적만 내는 렌즈(구조 연결)는, 더 늦은 회차의 점검이 그 문장을 다시 지적하지 않았으면 앞 회차 지적이 닫힌 것으로 본다.
+    lens_last: dict[str, int] = {}
+    lens_has_verdicts: dict[str, bool] = {}
+    for r, _, c in checks:
+        lens = c.get("lens", "")
+        lens_last[lens] = max(lens_last.get(lens, 0), r)
+        lens_has_verdicts[lens] = lens_has_verdicts.get(lens, False) or bool(c.get("verdicts"))
     changed = 0
     for sid, e in data.get("sentences", {}).items():
         kind = e.get("kind", "")
@@ -324,6 +331,8 @@ def cmd_verdicts(args) -> int:
         for lens in lenses:
             rounds = seen.get((sid, lens), {})
             if not rounds:
+                continue
+            if not lens_has_verdicts.get(lens) and max(rounds) < lens_last.get(lens, 0):
                 continue
             for key, sev in rounds[max(rounds)]["findings"]:
                 dec = judge.get(key)

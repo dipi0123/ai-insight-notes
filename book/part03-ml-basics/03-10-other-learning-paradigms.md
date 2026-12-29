@@ -281,7 +281,7 @@ $J_B$는 task B의 예제로 잰 평균 loss, $\theta_i$는 $i$번째 parameter,
 
 비교 기준도 정해져 있다. 이전 task 모델에서 시작해 이전 task 성능을 고려하지 않고 각 task를 학습하는 fine-tuning은 catastrophic forgetting을 일으키며 성능의 최소 기준이 된다 [@DeLange2021]. task sequence의 모든 데이터를 한꺼번에 쓰는 joint training은 continual learning의 설정을 어기지만 목표로 삼을 기준 성능을 준다 [@DeLange2021]. §4.3의 A → B가 앞의 것, joint가 뒤의 것이다.
 
-pre-trained model(사전학습 모델)을 새 분야의 데이터로 더 배우는 continual pre-training(추가 사전학습)은 8.5장, 배포한 모델을 새 데이터로 다시 학습하는 운영은 13.6장에서 본다.
+pre-trained model(사전학습 모델)을 새 분야의 데이터로 더 배우는 continual pre-training(추가 사전학습)은 [8.5장](../part08-pretraining/08-05-continual-pretraining.md#1-무엇을-더-학습하나), 배포한 모델을 새 데이터로 다시 학습하는 운영은 13.6장에서 본다.
 
 ## 5. federated learning
 

@@ -510,7 +510,7 @@ dynamic 16384 1.0 0.3333
 
 linear는 길이와 상관없이 모든 차원 쌍의 $\theta_i$가 절반이다. 위치 $m$이 $m/2$인 것처럼 돌므로 16,383은 8,191.5가 되고, 8,191 안의 위치도 모두 절반 각도로 돈다. dynamic은 8,192까지는 기본값 그대로이고, 16,384를 넣으면 괄호 안이 $2 \cdot 2 - 1 = 3$이라 밑이 310,822가 된다. 그러면 첫 쌍(고주파)은 그대로이고, 뒤 쌍으로 갈수록 더 느려져 마지막 쌍(저주파)은 3분의 1이 된다. 마지막 쌍의 각속도는 $b^{-(d_h-2)/d_h}$라 밑을 $3^{d_h/(d_h-2)}$배 하면 정확히 3분의 1이 된다. 고주파는 덜, 저주파는 더 늘인다는 NTK-aware의 생각이 이 숫자로 보인다.
 
-**그 밖에.** FlashAttention은 tiling으로 GPU memory(GPU 메모리) 읽기·쓰기를 줄이는 IO-aware exact attention 알고리즘이다 [@Dao2022]. 같은 attention을 다르게 계산하는 구현이라 모델 구조는 그대로다. [5.5장 §7.4](../part05-architectures/05-05-attention.md#74-t2를-피하는-길)에서 보았고, serving 구현은 13.2장에서 본다. Mamba는 selective SSM으로 만든 attention 없는 구조로 sequence 길이에 선형으로 늘어난다 [@Gu2023]. 비교는 [5.9장 §8](../part05-architectures/05-09-other-architectures.md#8-rnntransformerssm-비교)에 있다. 학습으로 문맥을 늘리는 일은 8.5장에서 본다.
+**그 밖에.** FlashAttention은 tiling으로 GPU memory(GPU 메모리) 읽기·쓰기를 줄이는 IO-aware exact attention 알고리즘이다 [@Dao2022]. 같은 attention을 다르게 계산하는 구현이라 모델 구조는 그대로다. [5.5장 §7.4](../part05-architectures/05-05-attention.md#74-t2를-피하는-길)에서 보았고, serving 구현은 13.2장에서 본다. Mamba는 selective SSM으로 만든 attention 없는 구조로 sequence 길이에 선형으로 늘어난다 [@Gu2023]. 비교는 [5.9장 §8](../part05-architectures/05-09-other-architectures.md#8-rnntransformerssm-비교)에 있다. 학습으로 문맥을 늘리는 일은 [8.5장](../part08-pretraining/08-05-continual-pretraining.md#6-긴-문맥으로-늘리는-학습)에서 본다.
 
 **길게 넣을 수 있어도 다 쓰지는 않는다.** Liu 등은 multi-document QA와 key-value retrieval에서, 관련 정보가 입력의 처음이나 끝에 있을 때 성능이 가장 높고 가운데 있으면 크게 떨어지며 긴 문맥 전용 모델도 그렇다고 보고한다 [@Liu2024]. 관련 정보가 가운데 있을 때 GPT-3.5-Turbo의 multi-document QA 성능은 문서 없이 답할 때(56.1%)보다 낮았다 [@Liu2024]. 문맥을 늘린 버전의 모델이 원래 모델과 성능이 같은 경우가 많아, 문맥을 늘린 모델이 입력을 더 잘 쓰는 것은 아니라고도 적는다 [@Liu2024].
 

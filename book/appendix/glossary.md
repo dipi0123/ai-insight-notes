@@ -14,6 +14,7 @@
 |---|---|---|---|---|---|
 | 0-1 loss | — | 0-1 손실 | 수학 | 맞히면 0, 틀리면 1을 주는 loss. expectation이 error rate이고, 직접 최소화하기 어려워 classification은 대신 다루기 쉬운 loss를 줄인다 | [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
 | 1×1 convolution | — | — | 구조 | kernel이 1×1인 convolution. 위치마다 입력 channel을 섞는 같은 linear layer를 거는 것과 같아, receptive field를 넓히지 않고 channel 수를 바꾼다. parameter는 C_out·C_in + C_out개다 | [5.2](../part05-architectures/05-02-vgg-resnet.md) |
+| ablation | — | 제거 실험 | 평가 | 모델이나 방법의 구성 요소를 하나씩 빼거나 바꿔 학습·평가해, 그 요소가 결과에 얼마나 기여하는지 재는 실험 | 12.2 |
 | accelerator | — | 가속기 | 시스템 | neural network의 계산처럼 특정 종류의 계산을 범용 CPU보다 빠르게 하도록 쓰는 하드웨어. 예: GPU, TPU | [1.6](../part01-big-picture/01-06-industry-stack.md) |
 | accuracy | — | 정확도 | 평가 | 전체 예측 가운데 맞힌 예측의 비율 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md), [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
 | action | — | 행동 | 학습신호 | reinforcement learning에서 모델이 내놓는 행동. language model에서는 생성한 답이 action이다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.1 |
@@ -66,10 +67,12 @@
 | bidirectional RNN | — | 양방향 RNN | 구조 | sequence를 처음부터 읽는 RNN과 끝에서부터 거꾸로 읽는 RNN을 합쳐, time step마다 두 방향의 hidden state를 함께 쓰는 RNN. 출력 전에 입력을 끝까지 읽어야 한다 | [5.3](../part05-architectures/05-03-rnn.md) |
 | binary classification | — | 이진 분류 | 과제 | class가 둘인 classification. 평가할 때는 찾으려는 쪽을 positive class로 정한다 | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
 | binary cross-entropy | — | 이진 교차 엔트로피 | 수학 | class가 둘일 때의 cross-entropy −[y log q + (1 − y) log(1 − q)]. y는 0 또는 1인 정답, q는 label이 1일 확률이다 | [2.4](../part02-math-and-tools/02-04-information-theory.md) |
+| binomial distribution | — | 이항 분포 | 수학 | 성공 확률이 p인 시행을 서로 independent하게 n번 할 때 성공 횟수의 distribution. variance는 np(1 − p)다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
 | bipartite matching | — | 이분 매칭 | 수학 | 두 집합의 원소를 겹치지 않게 하나씩 대응시키는 일. DETR은 예측 query와 정답 사이에서 비용 합이 가장 작은 일대일 대응을 Hungarian algorithm으로 구한다 | [6.10](../part06-computer-vision/06-10-detection-detr.md) |
 | bit | — | — | 수학 | 밑이 2인 log로 잰 정보량의 단위. 확률 1/2인 사건의 정보량이 1 bit이고, 1 bit는 log 2 ≈ 0.693 nat이다 | [2.4](../part02-math-and-tools/02-04-information-theory.md) |
 | bits per byte | BPB | — | 평가 | language model이 평가 글에 준 NLL 합을 ln 2와 그 글의 UTF-8 byte 수로 나눈 값. token 수 대신 byte 수로 나눠 tokenizer가 다른 모델끼리 비교할 수 있다 | [7.4](../part07-language-models/07-04-language-model-evaluation.md) |
 | BLEU | bilingual evaluation understudy | — | 평가 | 후보 글과 참조 글의 n-gram 일치를 참조의 개수로 잘라(clip) corpus 전체에서 센 precision을 n = 1~4에 대해 기하 평균하고, 후보가 참조보다 짧으면 brevity penalty를 곱한 번역 평가 지표. 0~1 사이 값이다 | [7.4](../part07-language-models/07-04-language-model-evaluation.md) |
+| boilerplate | — | 상투 문구 | 데이터 | 웹 페이지에서 본문이 아닌 글. 예: navigation menu, cookie 경고, 연락처. pre-training 데이터 정제의 본문 뽑기와 deduplication에서 걸러진다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
 | boosting | — | 부스팅 | 학습과정 | 약한 모델을 차례로 학습해 더하는 ensemble 방법. 각 모델은 앞 모델들이 틀린 예제나 남긴 오차에 맞춰 학습한다 | [3.9](../part03-ml-basics/03-09-classical-ml.md) |
 | bootstrap | — | 부트스트랩 | 수학 | 데이터에서 같은 수만큼 복원 추출해 dataset을 여러 번 다시 만들고, 그 사이에서 추정값이 흔들리는 정도로 불확실성을 재는 방법. 두 모델에 같은 추출 index를 써서 차이를 재는 것을 paired bootstrap이라 한다 | [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
 | bounding box | box | 경계 상자 | 과제 | 사진 속 물체를 둘러싼 사각형. object detection이 물체의 위치로 출력한다 | [1.2](../part01-big-picture/01-02-naming-axes.md), [6.5](../part06-computer-vision/06-05-detection-classic.md) |
@@ -115,13 +118,14 @@
 | contamination | — | 오염 | 평가 | 평가 데이터(test set·benchmark 문항)가 학습 데이터에 이미 들어가 있는 것. 모델이 외운 글로 평가받는 셈이 된다. test set contamination이라고도 부른다 | [7.4](../part07-language-models/07-04-language-model-evaluation.md), 12.1 |
 | context window | context size, context length | — | 구조 | language model이 다음 token을 계산할 때 한 번에 조건으로 볼 수 있는 앞 token의 최대 수 | [7.2](../part07-language-models/07-02-llm-generation.md) |
 | continual learning | lifelong learning | 연속 학습 | 학습과정 | task나 데이터가 바뀌어 가는 동안 이어서 배우는 방식. 앞서 배운 것을 잊는 문제가 따라온다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md), 9.5 |
-| continual pre-training | — | 추가 사전학습 | 학습과정 | pre-trained model을 특정 분야 데이터로 pre-training과 같은 방식으로 더 학습하는 것 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 8.5 |
+| continual pre-training | — | 추가 사전학습 | 학습과정 | pre-trained model을 특정 분야 데이터로 pre-training과 같은 방식으로 더 학습하는 것 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [8.5](../part08-pretraining/08-05-continual-pretraining.md) |
 | continuous random variable | — | 연속 확률 변수 | 수학 | 실수값을 갖는 random variable | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
-| contrastive learning | — | 대조 학습 | 학습신호 | 맞는 짝과 틀린 짝을 가려내도록 배우는 학습. 예: 어느 설명 글이 어느 사진의 것인지 맞히기 | [1.2](../part01-big-picture/01-02-naming-axes.md), 8.3, 11.1 |
+| contrastive learning | — | 대조 학습 | 학습신호 | positive 쌍은 가깝게, negative 쌍은 멀게 두도록 배우는 학습. 예: 같은 이미지의 두 view를 positive로 두기(SimCLR), 어느 설명 글이 어느 사진의 것인지 맞히기 | [1.2](../part01-big-picture/01-02-naming-axes.md), [8.3](../part08-pretraining/08-03-visual-self-supervised.md), 11.1 |
 | convergence | — | 수렴 | 학습과정 | 반복을 더해도 parameter(또는 loss)가 더 바뀌지 않는 상태. loss만 보면 parameter가 아직 움직이는 중에도 수렴한 것처럼 보일 수 있다 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md) |
 | convex function | — | 볼록 함수 | 수학 | 그래프 위 두 점을 잇는 선분이 그 두 점 사이에서 언제나 그래프보다 아래로 내려가지 않는 함수. local minimum이 모두 global minimum이다 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md) |
 | convolution | — | 합성곱 | 수학 | 작은 kernel을 입력 위로 옮겨 가며 위치마다 창 안의 값과 kernel의 dot product를 계산하는 연산. 수학의 convolution은 kernel을 뒤집지만, deep learning 라이브러리는 뒤집지 않는 cross-correlation을 계산하면서 이 이름으로 부른다 | [5.1](../part05-architectures/05-01-cnn.md) |
 | convolutional layer | — | 합성곱 층 | 구조 | 입력 channel을 모두 보는 (C_in, k, k) filter C_out개를 입력의 모든 위치에 걸어 feature map C_out장을 내는 layer. weight는 (C_out, C_in, k, k), bias는 (C_out,)다 | [5.1](../part05-architectures/05-01-cnn.md) |
+| coreference | — | 상호참조 | 과제 | 글 속의 여러 표현이 같은 대상을 가리키는 관계. 그 관계를 찾는 task를 coreference resolution이라 한다 | [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
 | corpus | — | 말뭉치 | 데이터 | 모델이나 tokenizer를 학습하는 데 쓰는 글 모음 | [7.1](../part07-language-models/07-01-tokenization.md) |
 | cosine annealing | — | — | 학습과정 | learning rate를 cosine 곡선의 반 주기를 따라 최댓값에서 최솟값까지 줄이는 learning rate schedule. 처음과 끝에서는 천천히, 가운데에서는 빨리 준다 | [4.5](../part04-deep-learning/04-05-optimizers-learning-rate.md) |
 | cosine similarity | — | 코사인 유사도 | 수학 | 두 vector의 dot product를 두 norm의 곱으로 나눈 값. 길이와 상관없이 방향이 같은 정도를 −1에서 1 사이로 잰다 | [2.1](../part02-math-and-tools/02-01-vectors-matrices-tensors.md) |
@@ -137,9 +141,11 @@
 | curriculum learning | — | 커리큘럼 학습 | 학습과정 | 쉬운 데이터부터 어려운 데이터 순으로 배우게 짜는 방식 | [1.4](../part01-big-picture/01-04-training-methods-map.md) |
 | CutMix | — | — | 데이터 | 한 이미지의 직사각형 영역을 다른 이미지의 같은 자리 patch로 바꾸고, label도 붙인 넓이 비율대로 섞는 data augmentation. 비율 λ는 Beta(α, α)에서 뽑는다 | [6.1](../part06-computer-vision/06-01-image-data.md) |
 | cutout | — | — | 데이터 | 학습 중 입력 이미지의 무작위 위치에 고정 크기의 정사각형 0 mask를 거는 data augmentation. 가리는 영역의 크기가 중요한 hyperparameter다 | [6.1](../part06-computer-vision/06-01-image-data.md) |
+| DAPT | domain-adaptive pretraining | — | 학습과정 | pre-trained language model을 target domain의 label 없는 큰 corpus로, 처음 pre-training과 같은 objective로 더 학습하는 일. Gururangan 등이 붙인 이름이다 | [8.5](../part08-pretraining/08-05-continual-pretraining.md) |
 | data augmentation | — | 데이터 증강 | 데이터 | 입력을 조금 바꾼 사본을 학습 데이터에 더하는 기법. 보통 정답을 바꾸지 않는(label-preserving) 변환을 쓰고, mixup·CutMix는 정답도 함께 섞는다 | [4.6](../part04-deep-learning/04-06-regularization-normalization.md), [6.1](../part06-computer-vision/06-01-image-data.md) |
-| data cleaning | — | 데이터 정제 | 데이터 | 모은 데이터에서 부정확하거나 지저분한 기록을 걸러 내는 일 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), 8.4 |
+| data cleaning | — | 데이터 정제 | 데이터 | 모은 데이터에서 부정확하거나 지저분한 기록을 걸러 내는 일. pre-training 데이터에서는 본문 뽑기·language identification·품질 거르기·deduplication·개인정보와 유해 글 거르기가 이 일이다 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), [8.4](../part08-pretraining/08-04-pretraining-data.md) |
 | data leakage | — | 데이터 누수 | 데이터 | 예측할 때는 쓸 수 없는 정보(평가 데이터의 통계, 미래의 정보, 정답의 대리 등)가 모델을 만드는 데 들어가 평가 점수가 부풀려지는 것. feature가 정답의 대리인 경우를 target leakage(label leakage)라 한다 | [3.4](../part03-ml-basics/03-04-data-splits.md) |
+| data mixture | — | 데이터 혼합 | 데이터 | 여러 분야(웹 글·코드·책 등)의 데이터를 정한 비율로 섞어 학습 batch를 채우는 것. 분야마다의 비율이 그 분야 평균 loss의 무게가 되고, 작은 분야의 비율을 올리면 그 분야를 더 여러 번 반복한다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
 | data-generating distribution | — | 데이터 생성 분포 | 데이터 | 학습·평가 예제를 모두 만들어 낸다고 가정하는 공통의 probability distribution | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | dataset | — | 데이터셋 | 데이터 | 학습이나 평가에 쓰려고 모아 둔 데이터 묶음 | [1.3](../part01-big-picture/01-03-model-lifecycle.md) |
 | dataset card | — | 데이터셋 카드 | 데이터 | Hugging Face Hub의 dataset repository에 있는 README.md. 라이선스·언어·크기 같은 메타데이터와 dataset 설명을 담는다 | [2.6](../part02-math-and-tools/02-06-dev-environment.md) |
@@ -152,11 +158,13 @@
 | decoder | — | 디코더 | 구조 | 모델 안에서 숫자 배열로부터 출력을 만드는 부분. Transformer의 decoder는 출력을 하나씩, 앞서 만든 출력을 다시 받으며 이어 만든다. tokenizer의 decoder 단계(7.1)는 token을 글로 되돌리는 다른 뜻이다 | [1.5](../part01-big-picture/01-05-landmark-models.md), [5.7](../part05-architectures/05-07-encoder-decoder.md) |
 | decoder-only | — | — | 구조 | encoder와 cross-attention 없이 causal mask를 건 self-attention과 FFN의 Transformer block만 쌓은 구조. 위치마다 그 위치까지의 token만 보고 다음 token의 logit을 낸다. 예: GPT, SmolLM2 | [5.7](../part05-architectures/05-07-encoder-decoder.md) |
 | decoding | — | 디코딩 | 시스템 | language model이 낸 다음 token의 distribution에서 token 하나를 고르는 규칙. 모델 밖에 있어 weight를 바꾸지 않고도 출력을 바꾼다. 확률이 높은 열을 찾는 search(greedy decoding, beam search)와 무작위로 뽑는 sampling이 있다 | [7.3](../part07-language-models/07-03-decoding.md) |
+| deduplication | — | 중복 제거 | 데이터 | 데이터에서 같거나 거의 같은 사본을 찾아 하나만 남기는 일. 글자까지 같은 exact 중복은 hash로, 거의 같은 near-duplicate는 MinHash·LSH 같은 근사 비교로 찾는다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
 | deep learning | — | 딥러닝 | 분야 | 여러 layer를 쌓은 neural network로 feature까지 데이터에서 배우는 machine learning의 한 갈래 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md) |
 | deep learning framework | — | 딥러닝 프레임워크 | 시스템 | 숫자 배열 계산, 미분의 자동 계산, 여러 종류의 칩에서의 실행을 맡아 모델 코드가 칩에 덜 묶이게 하는 라이브러리. 예: PyTorch, JAX, TensorFlow | [1.6](../part01-big-picture/01-06-industry-stack.md), [2.5](../part02-math-and-tools/02-05-pytorch-basics.md) |
 | degradation problem | — | — | 학습과정 | layer를 더 쌓은 plain network의 training error가 얕은 network보다 높아지는 현상. 더한 layer가 identity이면 얕은 network와 같은 함수가 되므로 표현력이 아니라 optimization의 어려움이고, overfitting과 다르다 | [5.2](../part05-architectures/05-02-vgg-resnet.md) |
 | degree | — | 차수 | 데이터 | graph에서 한 node에 이어진 edge의 수, 곧 이웃 수. undirected graph에서는 adjacency matrix의 행 합이다 | [5.9](../part05-architectures/05-09-other-architectures.md) |
 | demonstration | — | 시범 답 | 데이터 | 사람이 직접 써서 보여 주는 바람직한 답. SFT의 학습 데이터가 된다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.3 |
+| denoising autoencoder | — | 잡음 제거 오토인코더 | 구조 | 망가진 입력을 받아 원래 입력을 되살리도록 학습한 autoencoder. BERT의 MLM은 입력 전체가 아니라 가린 token만 맞히고, BART는 원래 문서 전체를 되살린다 | [8.2](../part08-pretraining/08-02-language-pretraining.md) |
 | dense prediction | — | — | 과제 | 두 뜻으로 쓴다. ① detection·segmentation처럼 이미지의 위치마다 답을 내는 task(6.3) ② YOLOv4 논문의 head 분류에서 one-stage detector의 head. two-stage의 head는 sparse prediction이라 부른다(6.4) | [6.3](../part06-computer-vision/06-03-vit-swin.md), [6.4](../part06-computer-vision/06-04-backbone-neck-head.md) |
 | density estimation | — | 밀도 추정 | 과제 | 데이터의 distribution 자체를 배우는 일. 배운 함수 p_model(x)를 x가 연속이면 probability density function, 이산이면 probability mass function으로 읽는다 | [3.3](../part03-ml-basics/03-03-learning-signals.md) |
 | depth | — | 깊이 | 구조 | neural network를 함수의 사슬로 볼 때 그 사슬의 길이. 무엇을 한 단계로 세느냐에 따라 값이 달라지며, 이 책은 hidden layer 수로 말한다 | [4.2](../part04-deep-learning/04-02-neurons-mlp.md) |
@@ -171,15 +179,20 @@
 | diffusion model | — | 확산 모델 | 방식 | 데이터에 noise를 더해 가는 과정을 거꾸로 되돌리도록 배워, noise에서 시작해 데이터를 만드는 generative model | [1.2](../part01-big-picture/01-02-naming-axes.md), 11.5 |
 | dilated convolution | atrous convolution | — | 구조 | kernel 점 사이에 간격(rate r)을 두고 입력을 건너뛰며 읽는 convolution. k×k kernel이 덮는 폭이 k + (k − 1)(r − 1)로 넓어지지만 parameter 수와 계산량은 그대로다. PyTorch의 dilation 인자 | [6.7](../part06-computer-vision/06-07-segmentation.md) |
 | dimensionality reduction | — | 차원 축소 | 과제 | 입력에 관한 정보를 될 수 있는 한 많이 담은 채 더 적은 수의 숫자로 압축하는 일. 대표 알고리즘이 PCA다 | [3.3](../part03-ml-basics/03-03-learning-signals.md) |
+| DINO | self-distillation with no labels | — | 학습과정 | student가 같은 구조의 teacher가 다른 view에 낸 distribution을 cross-entropy로 맞히는 self-supervised 방법. teacher의 parameter는 gradient 없이 student parameter의 exponential moving average로 바뀌고 centering과 sharpening으로 collapse를 막는다. DETR 계열 detector DINO와는 다른 모델이다 | [8.3](../part08-pretraining/08-03-visual-self-supervised.md) |
 | directional derivative | — | 방향 도함수 | 수학 | 길이가 1인 vector 방향으로 움직일 때 함수의 기울기. 그 vector와 gradient의 dot product와 같다 | [2.2](../part02-math-and-tools/02-02-derivatives-gradients.md) |
 | discrete random variable | — | 이산 확률 변수 | 수학 | 가질 수 있는 값의 수가 유한하거나 셀 수 있는 random variable. 값은 정수가 아니라 이름 붙은 상태여도 된다. 예: 주사위 눈, class | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | discretization | — | 이산화 | 수학 | 연속 시간의 식을 step 크기 Δ마다의 이산 식으로 바꾸는 것. SSM은 연속 parameter A·B를 ZOH 같은 규칙으로 Ā·B̄로 바꾼다 | [5.9](../part05-architectures/05-09-other-architectures.md) |
-| distillation | knowledge distillation | 증류 | 학습과정 | 큰 teacher 모델의 출력을 작은 student 모델이 따라 하게 해서 배우는 방법 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.6 |
+| distillation | knowledge distillation | 증류 | 학습과정 | teacher 모델의 출력을 student 모델이 따라 하게 해서 배우는 방법. 보통 이미 학습한 큰 teacher에서 작은 student로 옮긴다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.6 |
 | distribution | — | 분포 | 수학 | 값들이 어떻게 퍼져 있는지, 또는 각 값이 나올 가능성이 얼마인지 나타낸 것 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | distribution shift | — | 분포 변화 | 데이터 | 학습 데이터와 실제 입력의 distribution이 다른 것. 모델 성능이 떨어지는 흔한 원인이다 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), 13.6 |
+| domain | — | 도메인 | 데이터 | 특정 주제나 장르를 특징짓는 데이터의 distribution. 글에서는 의학 논문·뉴스·code처럼 주제나 형식이 같은 글의 묶음을 가리킨다 | [8.5](../part08-pretraining/08-05-continual-pretraining.md) |
+| domain adaptation | — | 도메인 적응 | 학습과정 | 한 domain(source domain)에서 학습한 모델을 주어진 target domain에 맞추는 일. 새 domain마다 다시 학습한다. language model에서는 target domain의 label 없는 글로 continual pre-training하는 domain-adaptive pretraining(DAPT)이 한 방법이다 | [8.5](../part08-pretraining/08-05-continual-pretraining.md) |
+| domain generalization | — | 도메인 일반화 | 학습과정 | 여러 관련 domain에서 얻은 지식으로, 다시 학습하지 않고 학습 때 보지 못한 domain에 적용하려는 일. target domain마다 다시 맞추는 domain adaptation과 다르다 | [8.5](../part08-pretraining/08-05-continual-pretraining.md) |
 | dot product | — | 내적 | 수학 | 차원이 같은 두 vector에서 같은 자리의 원소끼리 곱해 모두 더한 값 | [2.1](../part02-math-and-tools/02-01-vectors-matrices-tensors.md) |
 | double descent | — | 이중 하강 | 학습과정 | 모델 크기(또는 학습 epoch 수)를 늘릴 때 test error가 줄다가, 학습 데이터를 정확히 맞추는 지점 근처에서 커진 뒤 다시 줄어드는 현상 | [3.5](../part03-ml-basics/03-05-overfitting-generalization.md) |
 | downsampling | — | — | 데이터 | 두 뜻으로 쓴다. 데이터에서는 class-imbalanced dataset의 majority class 예제를 줄여 쓰는 일로 undersampling과 같은 뜻이다. CNN에서는 stride나 pooling으로 feature map의 가로세로 해상도를 줄이는 일이다 | [4.4](../part04-deep-learning/04-04-loss-functions.md), [5.1](../part05-architectures/05-01-cnn.md) |
+| downstream | downstream task | — | 학습과정 | 두 뜻으로 쓴다. ① pre-training 뒤에 표현을 옮겨 풀 task(8.4). ② Gupta 등의 continual pre-training에서 이어 학습하는 새 데이터. 앞 pre-training 데이터는 upstream이라 한다(8.5) | [8.4](../part08-pretraining/08-04-pretraining-data.md), [8.5](../part08-pretraining/08-05-continual-pretraining.md) |
 | DPO | direct preference optimization | — | 학습과정 | reward model과 reinforcement learning 과정 없이 preference pair에서 바로 모델을 최적화하는 post-training 방법 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.5 |
 | dropout | — | 드롭아웃 | 학습과정 | 학습 때 원소(unit)를 확률 p로 무작위로 0으로 만드는 regularization. PyTorch는 남은 값에 1/(1 − p)를 곱해 expectation을 맞추고 평가 때는 입력을 그대로 내보낸다. 문헌에 따라 p를 남길 확률로 쓴다 | [4.6](../part04-deep-learning/04-06-regularization-normalization.md) |
 | dtype | data type | 데이터 타입 | 시스템 | 배열이나 tensor의 원소를 담는 숫자 형식. 예: float32, float64, int64 | [2.5](../part02-math-and-tools/02-05-pytorch-basics.md) |
@@ -217,8 +230,10 @@
 | exploding gradient | — | 기울기 폭주 | 학습과정 | backpropagation에서 layer마다 곱해지는 배율이 1보다 커서 입력 쪽 gradient가 지수적으로 커지는 현상. update가 parameter를 멀리 보내 학습을 불안정하게 만든다 | [4.7](../part04-deep-learning/04-07-training-stability.md) |
 | exploitation | — | 활용 | 학습신호 | reinforcement learning에서 reward를 얻으려고 이미 효과를 본 action을 고르는 것. exploration과 맞바꿔야 한다 | [3.3](../part03-ml-basics/03-03-learning-signals.md), 10.1 |
 | exploration | — | 탐색 | 학습신호 | reinforcement learning에서 더 나은 action을 찾으려고 아직 해 보지 않은 action을 시도하는 것. 이미 효과를 본 action을 고르는 exploitation과 맞바꿔야 한다 | [3.3](../part03-ml-basics/03-03-learning-signals.md), 10.1 |
-| exponential moving average | — | 지수 이동 평균 | 수학 | 새 값 x가 올 때마다 m ← ρm + (1 − ρ)x로 고치는 평균. 지난 값을 모두 쓰되 한 단계 오래될 때마다 비중이 ρ배로 준다 | [4.5](../part04-deep-learning/04-05-optimizers-learning-rate.md) |
+| exponential moving average | EMA | 지수 이동 평균 | 수학 | 새 값 x가 올 때마다 m ← ρm + (1 − ρ)x로 고치는 평균. 지난 값을 모두 쓰되 한 단계 오래될 때마다 비중이 ρ배로 준다 | [4.5](../part04-deep-learning/04-05-optimizers-learning-rate.md) |
 | exposure bias | — | — | 학습과정 | 학습 때는 정답 앞 token을, 생성 때는 모델 자신이 만든 token을 다음 입력으로 받아 생기는 입력의 차이. 이 차이가 생성 품질을 얼마나 해치는지는 연구마다 결론이 다르다 | [7.2](../part07-language-models/07-02-llm-generation.md) |
+| extractable | — | 추출 가능 | 평가 | 학습 데이터에 이어져 있는 앞 글을 prompt로 주었을 때 모델이 greedy decoding으로 뒤 글을 그대로 내는 상태. Carlini 등은 앞 글 뒤의 50 token을 정확히 내면 extractable로 센다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
+| extrapolation | — | 외삽 | 수학 | 알려진 값들의 범위 밖의 값을 추정하는 일. 위치를 다루는 language model에서는 학습 길이보다 먼 위치를 계산하는 일을 말한다. 범위 안을 채우는 interpolation과 반대다 | [7.5](../part07-language-models/07-05-modern-llm-architecture.md), [8.5](../part08-pretraining/08-05-continual-pretraining.md) |
 | F1 score | F-score, F-measure | F1 점수 | 평가 | precision과 recall의 harmonic mean 2PR/(P + R) = 2TP/(2TP + FP + FN). 낮은 쪽에 끌리고 TN을 쓰지 않는다. recall에 β배 무게를 주는 일반형을 F-beta score라 한다 | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
 | false negative | FN | 거짓 음성 | 평가 | 정답이 positive인 예제를 negative로 잘못 예측한 경우, 또는 그런 예제의 수 | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
 | false positive | FP | 거짓 양성 | 평가 | 정답이 negative인 예제를 positive로 잘못 예측한 경우, 또는 그런 예제의 수 | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
@@ -273,6 +288,7 @@
 | harmonic mean | — | 조화 평균 | 수학 | 역수의 평균의 역수. 두 값 a, b이면 2ab/(a + b)이고, 작은 값에 끌린다 | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
 | He initialization | Kaiming initialization | — | 학습과정 | ReLU가 pre-activation의 절반을 0으로 만드는 것을 반영해 weight의 variance를 2/n_in(n_in은 layer의 입력 수)으로 두는 weight initialization. ReLU를 쌓아도 activation의 크기가 layer마다 줄거나 커지지 않게 한다 | [4.7](../part04-deep-learning/04-07-training-stability.md) |
 | head | — | — | 구조 | backbone(·neck) 뒤에 붙어 모델 끝에서 최종 출력을 만드는 부분. task에 맞춰 바꿔 단다. multi-head attention 안의 attention head와는 다른 개념이다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [6.4](../part06-computer-vision/06-04-backbone-neck-head.md) |
+| held-out | — | — | 평가 | 학습에 쓰지 않고 떼어 둔 데이터. held-out NLL은 그 데이터에서 잰 NLL이다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
 | Hessian | Hessian matrix | 헤세 행렬 | 수학 | 함수의 2차 partial derivative를 모은 matrix. 방향마다 함수가 얼마나 휘는지 담고, 그 eigenvalue가 gradient descent에 알맞은 learning rate의 규모를 정한다 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md) |
 | hidden layer | — | 은닉층 | 구조 | neural network에서 입력과 output layer 사이에 있는 layer. 학습 데이터가 이 layer의 출력을 직접 정해 주지 않고, 학습이 쓸모 있는 feature를 만들게 한다 | [4.2](../part04-deep-learning/04-02-neurons-mlp.md) |
 | hidden state | — | 은닉 상태 | 구조 | 두 뜻으로 쓴다. ① RNN이 time step마다 지금 입력과 앞의 hidden state로 계산해 다음 time step으로 넘기는 vector. 지금까지 읽은 입력의 고정 크기 요약이다(5.3). ② Transformer 등에서 layer가 token마다 내는 중간 vector. 모으면 shape가 (B, T, D)다(5.4) | [5.3](../part05-architectures/05-03-rnn.md), [5.4](../part05-architectures/05-04-embeddings-tokens.md) |
@@ -294,6 +310,7 @@
 | inductive bias | — | — | 학습과정 | 학습할 데이터를 보기 전에 모델 구조가 미리 정해 두는 가정. CNN은 locality와 translation equivariance를 모든 layer에 넣고, ViT는 patch를 자를 때와 해상도를 바꿀 때만 이미지의 2차원 구조를 쓴다 | [6.3](../part06-computer-vision/06-03-vit-swin.md) |
 | inference | — | 추론 | 시스템 | 학습된 모델의 weight를 고정한 채 새 입력의 출력을 계산하는 일 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), [7.2](../part07-language-models/07-02-llm-generation.md), 13.2 |
 | inference server | — | 추론 서버 | 시스템 | weight를 칩의 메모리에 올려 두고 들어오는 요청마다 inference를 돌려 결과를 돌려주는 서버 소프트웨어 | [1.6](../part01-big-picture/01-06-industry-stack.md), 13.2 |
+| InfoNCE | NT-Xent | — | 학습과정 | positive 하나와 negative 여럿 가운데 positive를 고르게 하는 contrastive loss. similarity를 temperature로 나눈 값에 softmax cross-entropy를 건 꼴이고 SimCLR은 같은 꼴을 NT-Xent라 부른다 | [8.3](../part08-pretraining/08-03-visual-self-supervised.md) |
 | information gain | — | 정보 이득 | 수학 | 질문으로 예제를 나눴을 때 entropy가 줄어드는 양의 expectation. 부모의 entropy에서 자식 entropy를 예제 비율로 가중한 합을 뺀다 | [3.9](../part03-ml-basics/03-09-classical-ml.md) |
 | information theory | — | 정보 이론 | 분야 | 정보의 양을 확률로 재는 수학 분야. entropy·cross-entropy·KL divergence가 여기서 나온다 | [2.4](../part02-math-and-tools/02-04-information-theory.md) |
 | instance segmentation | — | 인스턴스 분할 | 과제 | 물체마다 그 물체에 속한 픽셀 묶음(mask)과 class를 출력하는 task | [1.2](../part01-big-picture/01-02-naming-axes.md), [6.7](../part06-computer-vision/06-07-segmentation.md) |
@@ -306,6 +323,7 @@
 | inverse matrix | — | 역행렬 | 수학 | 정방 matrix A에 앞뒤 어느 쪽으로 곱해도 identity matrix가 되는 matrix A⁻¹. 모든 matrix에 있지는 않다 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md) |
 | inverted residual | — | — | 구조 | channel이 적은 입력을 1×1 convolution으로 넓히고 depthwise convolution으로 거른 뒤 activation function 없는 1×1 convolution으로 다시 좁히며, 좁은 쪽끼리 shortcut으로 잇는 block. MobileNetV2가 쓴다 | [5.2](../part05-architectures/05-02-vgg-resnet.md) |
 | IoU | intersection over union | — | 평가 | 두 box 또는 mask(픽셀 집합)의 교집합 넓이를 합집합 넓이로 나눈 값. 0~1이고 크기에 무관하다. object detection에서 정답 배정·NMS·평가에 쓴다. segmentation에서는 픽셀 수로 센 mask IoU를 쓴다 | [6.5](../part06-computer-vision/06-05-detection-classic.md), [6.8](../part06-computer-vision/06-08-segmentation-evaluation.md) |
+| Jaccard similarity | — | 자카드 유사도 | 수학 | 두 집합의 교집합 크기를 합집합 크기로 나눈 값. 같은 집합이면 1, 겹치는 원소가 없으면 0이다. 글은 이어진 단어 n개의 조각(shingle) 집합으로 바꿔 잰다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
 | Jacobian | Jacobian matrix | 야코비 행렬 | 수학 | vector를 받아 vector를 내는 함수에서 출력 원소마다, 입력 원소마다의 partial derivative를 모은 matrix. 행이 출력, 열이 입력이다 | [2.2](../part02-math-and-tools/02-02-derivatives-gradients.md) |
 | joint probability | — | 결합 확률 | 수학 | 두 개 이상의 random variable이 동시에 각자의 값을 가질 확률 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | joint training | — | — | 학습과정 | 여러 task의 데이터를 모두 모아 한꺼번에 학습하는 것. continual learning에서는 설정을 어기지만 목표로 삼을 기준 성능이 된다 | [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
@@ -323,6 +341,7 @@
 | labeling | annotation | 라벨링 | 데이터 | 데이터마다 label을 붙이는 일 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), [6.9](../part06-computer-vision/06-09-labels.md) |
 | labeling function | — | — | 데이터 | 예제 하나를 받아 사람이 짠 규칙이나 heuristic으로 label을 내거나 판단을 보류하는 함수. weak supervision에서 손으로 붙인 label 대신 쓴다. 예: Snorkel | [3.3](../part03-ml-basics/03-03-learning-signals.md) |
 | labeling guideline | annotation guideline | 라벨링 지침 | 데이터 | 무엇을 어떻게 label하는지 정한 글. class 정의, box를 그리는 법, 애매한 경우의 처리를 예시와 함께 적는다 | [6.9](../part06-computer-vision/06-09-labels.md) |
+| language identification | — | 언어 식별 | 데이터 | 글이 어느 언어로 쓰였는지 가려내는 일. pre-training 데이터 정제에서는 fastText 같은 classifier의 score로 원하는 언어의 문서만 남긴다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
 | language model | LM | 언어 모델 | 과제 | 글 속에서 token이 나올 확률을 계산하는 모델. 글을 만드는 language model은 흔히 앞의 token을 보고 다음 token의 확률을 계산해 글을 이어 쓴다 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), [1.2](../part01-big-picture/01-02-naming-axes.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), [7.2](../part07-language-models/07-02-llm-generation.md) |
 | latent diffusion | — | 잠재 확산 | 방식 | 이미지의 픽셀이 아니라 autoencoder로 압축한 공간(latent 공간)에서 diffusion을 하는 방식. Stable Diffusion이 쓴다 | [1.5](../part01-big-picture/01-05-landmark-models.md), 11.5 |
 | layer | — | 층 | 구조 | 같은 입력을 받아 나란히 계산하는 neuron의 묶음으로, neural network를 이루는 단계 하나. 결과를 다음 layer로 넘긴다 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), [1.2](../part01-big-picture/01-02-naming-axes.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), [4.2](../part04-deep-learning/04-02-neurons-mlp.md) |
@@ -338,6 +357,7 @@
 | likelihood | — | 가능도 | 수학 | 관측한 데이터를 고정하고, 모델이 그 데이터에 준 확률을 parameter의 함수로 본 것 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | linear combination | — | 선형 결합 | 수학 | vector 여러 개에 각각 scalar를 곱해 더한 것 | [2.1](../part02-math-and-tools/02-01-vectors-matrices-tensors.md) |
 | linear model | — | 선형 모델 | 구조 | 출력이 parameter(weight)에 대해 linear인 모델. 입력에 nonlinear basis function을 씌워도 weight에 대해 linear면 linear model이다 | [3.5](../part03-ml-basics/03-05-overfitting-generalization.md) |
+| linear probe | linear probing, linear classifier probe, linear evaluation | — | 평가 | 학습한 모델의 한 layer 출력을 고정하고 그 위에 linear layer 하나만 학습해, 그 representation에서 task가 선형으로 얼마나 읽히는지 재는 방법 | [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
 | linear region | — | — | 구조 | ReLU network가 입력 공간을 나눈 조각 하나. 조각 안에서는 network 전체가 linear function이다 | [4.2](../part04-deep-learning/04-02-neurons-mlp.md) |
 | linear regression | — | 선형 회귀 | 구조 | 입력 feature에 weight를 곱해 더하고 bias를 더한 값 wᵀx + b로 실수를 예측하는 모델 | [3.2](../part03-ml-basics/03-02-build-linear-regression.md), [3.9](../part03-ml-basics/03-09-classical-ml.md) |
 | linear time invariance | LTI | 선형 시불변 | 수학 | 시스템이 linear이고 parameter가 시간에 따라 바뀌지 않는 성질. LTI인 SSM은 recurrence로도 kernel 하나의 convolution으로도 계산할 수 있다 | [5.9](../part05-architectures/05-09-other-architectures.md) |
@@ -360,25 +380,28 @@
 | machine learning | ML | 머신러닝 | 분야 | 동작 규칙을 사람이 짜 넣지 않고 데이터에서 배우게 하는 AI의 방법 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md) |
 | macro average | — | 매크로 평균 | 평가 | class마다 구한 metric을 같은 비중으로 산술 평균한 값. 드문 class의 성능이 크게 드러난다 | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
 | Markov chain | — | 마르코프 연쇄 | 수학 | 다음 상태의 확률이 지금 상태에만 달린 확률 과정. 상태 i에서 j로 갈 확률을 모은 행렬을 transition matrix(전이 행렬)라 한다 | [7.4](../part07-language-models/07-04-language-model-evaluation.md) |
-| mask | — | 마스크 | 과제 | 두 뜻으로 쓴다. ① segmentation이 출력하는 것으로, 사진에서 한 물체나 한 class에 속한 픽셀을 표시한 것(1.2, 6.7). ② attention에서 score의 어느 칸을 softmax 전에 막을지 정하는 것. causal mask, padding mask 등이 있다(5.5) | [1.2](../part01-big-picture/01-02-naming-axes.md), [5.5](../part05-architectures/05-05-attention.md), [6.7](../part06-computer-vision/06-07-segmentation.md) |
+| mask | — | 마스크 | 과제 | 세 뜻으로 쓴다. ① segmentation이 출력하는 것으로, 사진에서 한 물체나 한 class에 속한 픽셀을 표시한 것(1.2, 6.7). ② attention에서 score의 어느 칸을 softmax 전에 막을지 정하는 것. causal mask, padding mask 등이 있다(5.5). ③ pre-training에서 입력의 일부를 가리는 일(masking)이나 가린 자리를 표시하는 token. MLM의 [MASK]와 MAE의 mask token이 그 예다(8.2, 8.3) | [1.2](../part01-big-picture/01-02-naming-axes.md), [5.5](../part05-architectures/05-05-attention.md), [6.7](../part06-computer-vision/06-07-segmentation.md), [8.2](../part08-pretraining/08-02-language-pretraining.md) |
 | mask classification | — | 마스크 분류 | 방식 | segmentation을 픽셀마다 class를 매기는 대신 query마다 (class, binary mask) 쌍을 내는 집합 예측으로 푸는 방식. MaskFormer·Mask2Former가 써서 semantic·instance·panoptic segmentation을 같은 구조로 다룬다 | [6.10](../part06-computer-vision/06-10-detection-detr.md) |
 | masked attention | — | — | 구조 | cross-attention에서 query마다 앞 layer가 예측한 mask의 foreground 위치만 보게 하고, 나머지 위치의 logit을 softmax 전에 −∞로 막는 변형. Mask2Former가 쓴다 | [6.10](../part06-computer-vision/06-10-detection-detr.md) |
-| masked language modeling | — | 마스크 언어 모델링 | 학습신호 | 입력 token의 일부를 가리고 문맥만으로 가린 token을 맞히게 하는 pre-training 목표. BERT가 쓴다 | [1.5](../part01-big-picture/01-05-landmark-models.md), 8.2 |
+| masked autoencoder | MAE | — | 구조 | 이미지 patch의 대부분(예: 75%)을 가리고, 보이는 patch만 받는 encoder와 가벼운 decoder로 가린 patch의 pixel을 되살리는 self-supervised 방법. 약어가 mean absolute error와 같다 | [8.3](../part08-pretraining/08-03-visual-self-supervised.md) |
+| masked language modeling | MLM | 마스크 언어 모델링 | 학습신호 | 입력 token의 일부를 가리고 문맥만으로 가린 token을 맞히게 하는 pre-training 목표. BERT가 쓴다 | [1.5](../part01-big-picture/01-05-landmark-models.md), [8.2](../part08-pretraining/08-02-language-pretraining.md) |
 | master weight | master copy | — | 시스템 | mixed precision에서 optimizer update에 쓰려고 따로 두는 weight의 fp32 사본 | [4.8](../part04-deep-learning/04-08-gpu-memory.md) |
 | matching | — | 매칭 | 평가 | 두 뜻으로 쓴다. ① detection 평가에서 예측과 정답의 대응을 정해 TP·FP·FN을 세는 절차. 점수가 높은 예측부터 IoU가 문턱을 넘는 남은 정답에 하나씩 대응시킨다(6.6) ② 학습에서 loss를 매기려고 예측과 정답을 일대일로 대응시키는 일. DETR은 bipartite matching을 쓴다(6.10) | [6.6](../part06-computer-vision/06-06-detection-evaluation.md), [6.10](../part06-computer-vision/06-10-detection-detr.md) |
 | matrix | — | 행렬 | 수학 | 숫자를 행과 열로 늘어놓은, axis가 2개인 배열 | [2.1](../part02-math-and-tools/02-01-vectors-matrices-tensors.md) |
 | matrix multiplication | — | 행렬 곱 | 수학 | (m, n) matrix와 (n, p) matrix에서 행과 열의 dot product를 모아 (m, p) matrix를 만드는 계산. layer 계산의 중심이다 | [2.1](../part02-math-and-tools/02-01-vectors-matrices-tensors.md) |
 | maximum likelihood estimation | MLE | 최대 가능도 추정 | 학습과정 | 관측한 데이터의 likelihood를 가장 크게 하는 parameter를 고르는 방법. 대부분의 supervised learning의 바탕이다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
-| mean absolute error | MAE | 평균 절대 오차 | 평가 | 예측과 정답의 차이의 절댓값을 예제에 대해 평균한 값. 오차를 제곱하지 않아 MSE보다 outlier에 덜 흔들린다 | [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
+| mean absolute error | MAE | 평균 절대 오차 | 평가 | 예측과 정답의 차이의 절댓값을 예제에 대해 평균한 값. 오차를 제곱하지 않아 MSE보다 outlier에 덜 흔들린다. 약어가 masked autoencoder(MAE)와 같다 | [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
 | mean average precision | mAP | — | 평가 | object detection에서 class별 AP(matching 뒤의 TP·FP로 센 AP)의 평균. IoU threshold 0.5에서 잰 것을 AP50, 0.75를 AP75라 쓰고, COCO 평가 코드는 이것을 IoU threshold 0.5~0.95의 10개에 걸쳐 다시 평균한 값을 「AP」라 출력한다(이 책은 AP@[.5:.95]) | [6.6](../part06-computer-vision/06-06-detection-evaluation.md) |
 | mean intersection over union | mIoU, mean IU | — | 평가 | semantic segmentation에서 class마다 픽셀로 센 IoU = TP/(TP + FP + FN)을 class에 대해 평균한 값. confusion matrix를 데이터 전체에서 쌓아 한 번 나누는 방식과 이미지마다 계산해 평균하는 방식이 있고 두 값은 다르다. 배경을 평균에 넣을지, ignore 픽셀을 어떻게 뺄지도 평가 코드가 정한다 | [6.8](../part06-computer-vision/06-08-segmentation-evaluation.md) |
 | mean squared error | MSE | 평균 제곱 오차 | 평가 | 예측과 정답의 차이를 제곱해 예제에 대해 평균한 값. regression의 loss로 흔히 쓴다 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md), [3.6](../part03-ml-basics/03-06-evaluation-design.md) |
+| memorization | — | 외우기 | 학습과정 | 모델이 학습 데이터의 글을 그대로 내는 것. 학습 글의 앞부분을 prompt로 주었을 때 뒷부분을 그대로 이어 내는지로 잰다. 같은 글이 학습 데이터에 여러 번 들어 있을수록, 모델이 클수록 는다고 보고되었다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
 | memory bandwidth | — | 메모리 대역폭 | 시스템 | 메모리에서 값을 읽고 쓰는 속도. neural network의 계산은 이 속도에 막히는 경우가 많다 | [2.6](../part02-math-and-tools/02-06-dev-environment.md) |
 | memory fragmentation | — | 메모리 단편화 | 시스템 | 빈 메모리가 조각나, 전체 여유가 충분해도 연속된 빈 공간이 모자라 큰 할당이 실패하는 상태 | [4.8](../part04-deep-learning/04-08-gpu-memory.md) |
 | merge | — | — | 데이터 | BPE에서 이웃한 두 기호를 새 기호 하나로 합치는 규칙. 학습은 corpus에서 가장 자주 이웃한 쌍부터 merge 목록을 쌓고, encode는 그 목록의 순서대로 합친다 | [7.1](../part07-language-models/07-01-tokenization.md) |
 | message passing | — | — | 구조 | GNN layer의 계산 틀. node마다 이웃에게서 message를 계산해 순서와 상관없는 연산으로 모으고, 모은 message와 자기 상태로 node 상태를 갱신한다. 이 step을 여러 번 반복하면 더 먼 node의 정보까지 들어온다 | [5.9](../part05-architectures/05-09-other-architectures.md) |
 | micro average | — | 마이크로 평균 | 평가 | class마다의 TP·FP·FN을 모두 더해 metric을 한 번에 계산한 값. 예제마다 class가 하나인 multi-class classification에서 모든 class를 넣은 micro F1은 accuracy와 같다 | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
 | micro-batch | — | 마이크로배치 | 학습과정 | gradient accumulation에서 update 한 번에 쓸 batch를 나눠 차례로 계산하는 작은 batch. 여러 micro-batch의 gradient를 모은 것이 그 update의 gradient가 된다 | [4.8](../part04-deep-learning/04-08-gpu-memory.md) |
+| MinHash | — | — | 데이터 | 집합마다 hash 함수 여러 개의 최솟값을 남겨 짧은 서명으로 줄이는 방법. hash 함수 하나에서 두 집합의 최솟값이 같을 확률이 Jaccard similarity라서, 서명에서 값이 같은 자리의 비율로 Jaccard similarity를 추정한다. 서명을 band로 나눠 비교할 쌍을 줄이는 locality-sensitive hashing(LSH)과 함께 near-duplicate를 찾는 데 쓴다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
 | mini-batch | — | 미니배치 | 학습과정 | 학습 데이터에서 뽑아 loss와 gradient를 한 번에 함께 계산하는 예제 묶음. 보통 batch 하나에 parameter update가 한 번이다. 이 책은 batch와 같은 뜻으로 쓰고, training set 전체를 한 번에 쓰는 경우는 full batch라 부른다 | [4.1](../part04-deep-learning/04-01-batch-step-epoch.md) |
 | mixed precision | — | 혼합 정밀도 | 시스템 | 계산은 주로 16비트 형식으로 하고, weight를 고칠 때 쓰는 사본 같은 일부는 32비트로 두고 학습하는 방식 | [4.8](../part04-deep-learning/04-08-gpu-memory.md) |
 | mixture of experts | MoE | 전문가 혼합 | 구조 | FFN 자리에 expert(작은 FFN) 여럿과 router(token마다 expert별 logit을 내는 linear layer)를 두고, token마다 상위 k개 expert만 계산해 gate 값으로 가중합하는 layer. 전체 parameter는 expert 수와, token 하나의 계산은 k와 함께 자란다 | [7.5](../part07-language-models/07-05-modern-llm-architecture.md) |
@@ -391,7 +414,7 @@
 | model selection | — | 모델 선택 | 학습과정 | 후보 모델(같은 학습의 epoch별 checkpoint나 hyperparameter가 다른 여러 학습) 가운데 하나를 validation set에서 잰 점수로 고르는 일. 고르기에 쓴 점수는 부풀려지므로 성능은 고르기가 끝난 뒤 test set에서 잰다 | [4.10](../part04-deep-learning/04-10-checkpoints-selection.md) |
 | model-assisted labeling | — | 모델 보조 라벨링 | 데이터 | 모델이 먼저 낸 label을 사람이 고치거나 확인해 label을 만드는 방식. 빠르지만 모델의 실수가 정답에 남을 수 있다 | [6.9](../part06-computer-vision/06-09-labels.md) |
 | moment | — | 적률 | 수학 | 확률 변수 거듭제곱의 expectation. Adam은 gradient의 1차 moment(평균)와 2차 moment(제곱의 평균)를 어림해 parameter마다 걸음을 정한다 | [4.5](../part04-deep-learning/04-05-optimizers-learning-rate.md) |
-| momentum | — | 모멘텀 | 학습과정 | 지난 gradient를 오래된 것일수록 지수적으로 작은 비중으로 쌓은 velocity를 두고 그 방향으로 parameter를 옮기는 update rule. 부호가 꾸준한 방향의 걸음은 최대 1/(1 − α)배로 커지고 오가는 방향에서는 velocity가 쌓이지 않는다 | [4.5](../part04-deep-learning/04-05-optimizers-learning-rate.md) |
+| momentum | — | 모멘텀 | 학습과정 | 두 뜻으로 쓴다. ① 지난 gradient를 오래된 것일수록 지수적으로 작은 비중으로 쌓은 velocity를 두고 그 방향으로 parameter를 옮기는 update rule. 부호가 꾸준한 방향의 걸음은 최대 1/(1 − α)배로 커지고 오가는 방향에서는 velocity가 쌓이지 않는다(4.5). ② MoCo에서 key encoder의 parameter를 query encoder parameter의 exponential moving average로 고칠 때의 계수 m. 그렇게 고치는 encoder를 momentum encoder라 한다(8.3) | [4.5](../part04-deep-learning/04-05-optimizers-learning-rate.md), [8.3](../part08-pretraining/08-03-visual-self-supervised.md) |
 | moving average | — | 이동 평균 | 수학 | 차례로 나오는 값에서 직전 k개처럼 window를 옮겨 가며 구한 평균. 학습 로그에서 step loss의 흔들림을 줄여 추세를 보는 데 쓴다 | [4.1](../part04-deep-learning/04-01-batch-step-epoch.md) |
 | MPS | — | — | 시스템 | Metal을 써서 macOS 기기의 GPU에서 계산하게 하는 PyTorch의 device(mps). float64를 지원하지 않는다 | [2.5](../part02-math-and-tools/02-05-pytorch-basics.md) |
 | multi-class classification | — | 다중 클래스 분류 | 과제 | class가 셋 이상이고 예제마다 그중 하나를 정하는 classification | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
@@ -401,8 +424,11 @@
 | multi-task learning | — | 다중 과제 학습 | 학습과정 | 여러 task를 한 모델로 함께 배우는 방식 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
 | multilayer perceptron | MLP, feedforward neural network, feedforward network | 다층 퍼셉트론 | 구조 | fully connected layer를 activation function을 사이에 두고 여러 겹 쌓아, 앞 layer의 출력을 다음 layer의 입력으로 한 방향으로만 넘기는 기본 neural network 구조 | [4.2](../part04-deep-learning/04-02-neurons-mlp.md) |
 | multimodal | — | 멀티모달 | 분야 | 둘 이상의 modality를 함께 다루는 것 | [1.2](../part01-big-picture/01-02-naming-axes.md), 11.2 |
+| mutual information | — | 상호 정보량 | 수학 | 두 확률 변수 가운데 하나를 알면 다른 하나의 불확실성이 얼마나 줄어드는지 재는 양. 두 변수가 서로 관계없으면 0이다. InfoNCE loss는 그 하한과 이어진다 | [8.3](../part08-pretraining/08-03-visual-self-supervised.md) |
 | n-gram | — | — | 데이터 | 이어진 n개 token(또는 단어)의 묶음. BLEU·ROUGE는 생성 글과 참조 글의 n-gram 겹침을 센다 | [7.4](../part07-language-models/07-04-language-model-evaluation.md) |
+| named entity recognition | NER | 개체명 인식 | 과제 | 글에서 사람·기관·장소 같은 이름이 나오는 자리를 찾아 그 종류를 매기는 task | [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
 | nat | — | — | 수학 | 자연로그로 잰 정보량의 단위. 확률 1/e인 사건의 정보량이 1 nat이다 | [2.4](../part02-math-and-tools/02-04-information-theory.md) |
+| natural language inference | — | 자연어 추론 | 과제 | 두 문장이 주어질 때 앞 문장이 뒤 문장을 함의하는지, 모순되는지, 어느 쪽도 아닌지 가리는 task. MultiNLI가 그 dataset의 하나다 | [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
 | natural language processing | NLP | 자연어 처리 | 분야 | 사람의 언어로 쓴 글을 다루는 AI 분야 | [1.2](../part01-big-picture/01-02-naming-axes.md) |
 | neck | — | — | 구조 | backbone과 head 사이에서 backbone의 여러 stage가 낸 feature map을 모아 다듬는 부분. 예: FPN, PANet, BiFPN. detection 문헌과 도구가 쓰는 관례 이름이고, neck 없이 backbone 위에 head를 바로 다는 모델도 있다 | [6.4](../part06-computer-vision/06-04-backbone-neck-head.md) |
 | negative log-likelihood | NLL | 음의 로그 가능도 | 학습과정 | log-likelihood에 음수를 붙인 값. 이것을 줄이는 것이 maximum likelihood와 같아 loss로 쓴다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md), [2.4](../part02-math-and-tools/02-04-information-theory.md) |
@@ -410,7 +436,8 @@
 | Nesterov momentum | Nesterov's accelerated gradient(NAG) | — | 학습과정 | momentum에서 gradient를 지금 velocity만큼 먼저 간 점에서 계산하는 변형 | [4.5](../part04-deep-learning/04-05-optimizers-learning-rate.md) |
 | neural network | — | 신경망 | 구조 | 단순한 계산 layer를 여러 겹 이어 붙인 모델. 뇌의 신경세포에서 이름을 따왔지만 뇌를 흉내 낸 모형은 아니다 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), [1.2](../part01-big-picture/01-02-naming-axes.md), [4.2](../part04-deep-learning/04-02-neurons-mlp.md) |
 | neuron | unit | 뉴런 | 구조 | 입력에 weight를 곱해 더하고 bias를 더한 값에 activation function을 씌워 값 하나를 내는 neural network의 계산 단위. 같은 입력을 받는 neuron을 나란히 둔 것이 layer다 | [4.2](../part04-deep-learning/04-02-neurons-mlp.md) |
-| next-token prediction | — | 다음 토큰 예측 | 학습신호 | 앞의 token들을 보고 다음 token을 맞히는 학습 목표. language model pre-training의 기본 방식이다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 8.2 |
+| next sentence prediction | NSP | 다음 문장 예측 | 학습신호 | 문장 둘을 이어 넣고 둘째 문장이 실제 다음 문장인지 corpus의 무작위 문장인지 맞히는 이진 pre-training 과제. BERT가 masked language modeling과 함께 썼다 | [8.2](../part08-pretraining/08-02-language-pretraining.md) |
+| next-token prediction | causal language modeling, CLM | 다음 토큰 예측 | 학습신호 | 앞의 token들을 보고 다음 token을 맞히는 학습 목표. language model pre-training의 기본 방식이다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [8.2](../part08-pretraining/08-02-language-pretraining.md) |
 | NMS | non-maximum suppression | 비최대 억제 | 방식 | 점수 순으로 box를 남기며, 남긴 box와 threshold보다 많이 겹친 낮은 점수의 box를 지워 한 물체에 겹친 예측을 하나로 줄이는 후처리 | [6.5](../part06-computer-vision/06-05-detection-classic.md) |
 | noise | — | 잡음 | 데이터 | 데이터에 섞인 무작위 값. diffusion model은 noise를 더하고 제거하며 배운다. 학습에서는 batch마다 다른 예제로 잰 gradient·loss의 무작위 흔들림도 noise라 부른다 | [1.2](../part01-big-picture/01-02-naming-axes.md), [4.1](../part04-deep-learning/04-01-batch-step-epoch.md), 11.5 |
 | non-IID | — | — | 데이터 | 데이터를 나눠 가진 client마다 distribution이 달라, i.i.d. 가정이 client 단위로 성립하지 않는 상태. federated learning에서 흔하다 | [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
@@ -422,7 +449,7 @@
 | NumPy | — | — | 시스템 | Python에서 여러 axis의 숫자 배열을 계산하는 라이브러리. 반복을 미리 컴파일된 코드 안에서 처리한다 | [2.5](../part02-math-and-tools/02-05-pytorch-basics.md) |
 | object detection | — | 객체 검출 | 과제 | 사진 속 물체마다 위치(bounding box)·class·confidence score를 출력하는 task | [1.2](../part01-big-picture/01-02-naming-axes.md), [6.5](../part06-computer-vision/06-05-detection-classic.md) |
 | object query | — | — | 구조 | DETR 계열 decoder에 넣는 학습하는 입력 embedding N개. decoder가 query 축의 순서를 보지 않으므로 서로 달라야 하고, query마다 예측 하나(class와 box 또는 mask)를 낸다 | [6.10](../part06-computer-vision/06-10-detection-detr.md) |
-| objective function | criterion | 목적 함수 | 수학 | optimization에서 최소 또는 최대로 만들려는 함수. 최소로 만들 때는 loss·cost function이라고도 부른다 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md) |
+| objective function | criterion, objective, training objective | 목적 함수 | 수학 | optimization에서 최소 또는 최대로 만들려는 함수. 최소로 만들 때는 loss·cost function이라고도 부른다 | [3.1](../part03-ml-basics/03-01-model-loss-optimization.md) |
 | objectness | — | — | 과제 | 그 위치나 anchor에 class와 상관없이 물체가 있는지를 나타내는 점수. RPN과 YOLO 계열 detector가 낸다 | [6.5](../part06-computer-vision/06-05-detection-classic.md) |
 | odds | — | 오즈 | 수학 | 확률 p에 대해 p/(1 − p). positive의 loss에 weight w를 곱하면 최적 예측의 odds가 w배가 된다 | [4.4](../part04-deep-learning/04-04-loss-functions.md) |
 | offline inference | static inference | 오프라인 추론 | 시스템 | 미리 한꺼번에 예측을 계산해 저장해 두고, 요청이 오면 저장한 결과를 꺼내 주는 방식 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), 13.2 |
@@ -454,6 +481,7 @@
 | param group | parameter group | — | 학습과정 | optimizer 안에서 learning rate·weight decay 같은 설정을 함께 쓰는 parameter의 묶음. PyTorch에서는 optimizer에 넘기는 dict 하나가 group 하나다 | [4.5](../part04-deep-learning/04-05-optimizers-learning-rate.md) |
 | parameter | — | 파라미터 | 구조 | 모델 안에서 학습으로 정해지는 숫자를 통틀어 부르는 말. weight가 여기에 속한다 | [1.2](../part01-big-picture/01-02-naming-axes.md), [3.1](../part03-ml-basics/03-01-model-loss-optimization.md) |
 | parameter sharing | tied weights | 파라미터 공유 | 구조 | 같은 parameter를 모델 안 여러 곳에 쓰는 것. convolution은 kernel 하나를 입력의 모든 위치에 써서 parameter 수를 입력 크기와 떼어 놓는다. 계산량은 줄이지 않는다 | [5.1](../part05-architectures/05-01-cnn.md) |
+| part-of-speech | — | 품사 | 과제 | 명사·동사·형용사처럼 단어가 문장에서 하는 문법적 역할의 갈래. 단어마다 이것을 맞히는 task를 part-of-speech tagging이라 한다 | [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
 | partial derivative | — | 편미분 | 수학 | 입력이 여럿인 함수에서 변수 하나만 바꾸고 나머지는 고정할 때의 derivative | [2.2](../part02-math-and-tools/02-02-derivatives-gradients.md) |
 | patch | — | 패치 | 데이터 | 이미지를 잘게 자른 작은 조각. ViT는 patch를 token처럼 늘어놓아 입력한다 | [1.2](../part01-big-picture/01-02-naming-axes.md), [6.3](../part06-computer-vision/06-03-vit-swin.md) |
 | patch embedding | — | — | 구조 | 이미지를 p × p patch로 잘라 편 vector(길이 C·p²)에 모든 patch가 함께 쓰는 linear projection을 걸어 얻은 D차원 vector. kernel과 stride가 p인 convolution과 같은 계산이다. ViT의 입력이 이것이다 | [5.4](../part05-architectures/05-04-embeddings-tokens.md) |
@@ -469,6 +497,7 @@
 | plain network | — | — | 구조 | residual connection 없이 layer를 차례로 쌓은 network. ResNet 논문이 같은 depth의 residual network와 비교하려고 부른 이름이다 | [5.2](../part05-architectures/05-02-vgg-resnet.md) |
 | plateau | — | — | 수학 | gradient가 0에 가까운 넓고 평평한 loss 영역. 그 안에서는 gradient descent가 거의 움직이지 않아 학습이 멈춘 것처럼 보인다 | [4.7](../part04-deep-learning/04-07-training-stability.md) |
 | pointwise mutual information | PMI | 점별 상호 정보량 | 수학 | 두 사건이 함께 일어날 확률을 각자 일어날 확률의 곱으로 나눈 값의 log. 0보다 크면 독립일 때보다 자주 함께 나온다 | [7.4](../part07-language-models/07-04-language-model-evaluation.md) |
+| Poisson distribution | — | 푸아송 분포 | 수학 | 0, 1, 2, …의 정수 값을 갖는 discrete distribution. 평균 λ 하나로 정해지고 variance도 λ다 | [8.2](../part08-pretraining/08-02-language-pretraining.md) |
 | policy | — | 정책 | 학습신호 | reinforcement learning에서 상황마다 어떤 action을 고를지 정하는 행동 방식. language model에서는 모델 자체가 policy다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.1 |
 | polygon | — | 다각형 | 데이터 | 물체의 경계를 꼭짓점 좌표의 목록으로 적은 label. 픽셀마다 안에 드는지를 판정해 mask로 바꾼다 | [6.9](../part06-computer-vision/06-09-labels.md) |
 | pooling | — | 풀링 | 구조 | 창 안 값을 최댓값(max pooling)이나 평균(average pooling) 같은 요약 통계 하나로 바꾸는 layer. parameter가 없고 channel마다 따로 계산하며, 보통 가로세로 크기를 줄인다 | [5.1](../part05-architectures/05-01-cnn.md) |
@@ -483,8 +512,8 @@
 | pre-activation | — | — | 구조 | layer에서 activation function에 넣기 전의 값 z = Wh + b. 여기에 activation function을 씌운 값이 activation이다. ResNet에서는 BN과 ReLU를 weight layer 앞에 두는 block 구성(pre-activation Residual Unit)을 가리키기도 한다 | [4.2](../part04-deep-learning/04-02-neurons-mlp.md), [5.2](../part05-architectures/05-02-vgg-resnet.md) |
 | pre-norm | Pre-LN | — | 구조 | Transformer block에서 sublayer로 들어가는 입력에만 layer normalization을 하고 그 출력을 입력에 더하는 구성, x + F(LN(x)). 덧셈 경로에 normalization이 없어 쌓은 block 뒤에 마지막 layer normalization을 하나 더 둔다. post-norm과 대비된다 | [5.6](../part05-architectures/05-06-transformer.md) |
 | pre-tokenization | — | — | 데이터 | tokenizer가 model 단계 앞에서 글을 「단어」 조각으로 먼저 나누는 단계. 최종 token은 이 조각 안에서만 생기므로 token이 조각의 경계를 넘지 못한다 | [7.1](../part07-language-models/07-01-tokenization.md) |
-| pre-trained model | — | 사전학습 모델 | 규모·활용 | pre-training을 마친 모델. fine-tuning의 출발점이 된다 | [1.2](../part01-big-picture/01-02-naming-axes.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), 8.1 |
-| pre-training | — | 사전학습 | 학습과정 | 큰 데이터로 넓고 일반적인 representation을 먼저 배우는 단계 | [1.2](../part01-big-picture/01-02-naming-axes.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), 8.1 |
+| pre-trained model | — | 사전학습 모델 | 규모·활용 | pre-training을 마친 모델. fine-tuning의 출발점이 된다 | [1.2](../part01-big-picture/01-02-naming-axes.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
+| pre-training | — | 사전학습 | 학습과정 | 큰 데이터로 넓고 일반적인 representation을 먼저 배우는 단계 | [1.2](../part01-big-picture/01-02-naming-axes.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
 | precision | positive predictive value(PPV) | 정밀도 | 평가 | classification metric. positive로 예측한 것 가운데 실제 positive의 비율 TP/(TP + FP). 부동소수점 dtype의 정밀도와 다른 개념이다 | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
 | prediction bias | — | 예측 편향 | 평가 | 예측의 평균이 label 평균에서 얼마나 떨어져 있는지. downsampling으로 class 비율을 바꿔 학습하면 생기므로 upweighting으로 되돌린다 | [4.4](../part04-deep-learning/04-04-loss-functions.md) |
 | preference | — | 선호 | 데이터 | 두 결과 중 어느 쪽이 나은지 고른 판단 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.4 |
@@ -500,9 +529,12 @@
 | probability density function | PDF | 확률 밀도 함수 | 수학 | continuous random variable의 distribution을 나타내는 함수. 값은 0 이상이고 전체 적분이 1이며, 1보다 클 수 있다. 구간에 들 확률은 그 구간의 넓이다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | probability distribution | — | 확률 분포 | 수학 | 가능한 값마다 확률(continuous random variable이면 밀도)을 매긴 것. 확률을 모두 더하거나 밀도를 적분하면 1이다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | probability mass function | PMF | 확률 질량 함수 | 수학 | discrete random variable의 값마다 확률을 주는 함수. 값은 0과 1 사이이고 모두 더하면 1이다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
+| probe | probing | — | 평가 | 학습한 모델의 한 layer 출력을 고정하고 그 위에 작은 classifier를 따로 학습해, 그 출력에 어떤 정보가 담겼는지 재는 방법. linear probe는 그 classifier가 linear layer 하나인 경우다 | [8.1](../part08-pretraining/08-01-pretraining-representation.md), 15.3 |
 | projection | — | 투영 | 구조 | vector에 matrix를 곱해(보통 linear layer로) 다른 차원의 vector로 바꾸는 것. ResNet의 projection shortcut, attention에서 query·key·value를 만드는 linear layer가 그 예다 | [5.2](../part05-architectures/05-02-vgg-resnet.md), [5.5](../part05-architectures/05-05-attention.md) |
+| projection head | projector | — | 구조 | self-supervised pre-training에서 encoder 위에 붙여 loss를 거는 공간으로 보내는 작은 MLP. 학습이 끝나면 버리고 그 앞의 encoder 출력을 쓴다 | [8.3](../part08-pretraining/08-03-visual-self-supervised.md) |
 | prompt | — | 프롬프트 | 규모·활용 | 모델에 넣는 지시나 질문. 보통 글이고, SAM처럼 점·box 같은 위치 정보를 prompt라 부르는 모델도 있다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.2 |
 | promptable segmentation | — | — | 과제 | 점·box·mask·글 같은 prompt로 무엇을 잘라 낼지 가리키면 유효한 mask를 돌려주는 task. prompt가 모호하면 가리킬 수 있는 물체 가운데 적어도 하나에 맞는 mask를 낸다. SAM이 푸는 task다 | [6.7](../part06-computer-vision/06-07-segmentation.md) |
+| proxy model | — | 대리 모델 | 학습과정 | 큰 본 모델의 설정을 정하려고 대신 작게 학습하는 모델. DoReMi는 작은 proxy model로 domain weight를 정하고 그 비율로 더 큰 모델을 학습한다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
 | pseudo-label | — | — | 데이터 | 사람이 아니라 모델이 예측해서 붙인 label | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.6 |
 | PyTorch | — | — | 시스템 | 이 책이 쓰는 deep learning framework. tensor 계산을 바로 실행하고 automatic differentiation과 GPU 가속을 제공한다 | [2.5](../part02-math-and-tools/02-05-pytorch-basics.md) |
 | query | — | 쿼리 | 구조 | attention에서 무엇을 찾는지 나타내는 vector. 입력에 weight matrix를 곱해 만들고, 모든 key와의 dot product로 각 value의 비중을 정한다 | [5.5](../part05-architectures/05-05-attention.md) |
@@ -525,9 +557,11 @@
 | reliability diagram | — | — | 평가 | 예측을 confidence 구간으로 나눠 구간마다 실제 accuracy를 그린 그림. 완전히 calibration된 모델이면 대각선이 된다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
 | ReLU | rectified linear unit | — | 수학 | max{0, z}를 원소마다 적용하는 activation function. 양수에서 derivative가 1이고, hidden layer의 기본 선택으로 권장된다 | [4.2](../part04-deep-learning/04-02-neurons-mlp.md) |
 | repetition penalty | — | — | 시스템 | 이미 나온 token의 점수를 깎아 다시 뽑힐 확률을 낮추는 decoding 규칙. 값 1.0이면 벌점이 없다. CTRL 논문의 식은 점수를 값으로 나누고 transformers 구현은 음수 점수에는 곱하므로 구현마다 결과가 다를 수 있다 | [7.3](../part07-language-models/07-03-decoding.md) |
-| replay | — | — | 학습과정 | continual learning에서 새 task를 배울 때 저장해 둔(또는 생성 모델로 만든) 옛 task의 sample을 섞어 다시 학습해 forgetting을 줄이는 방법 | [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
-| representation | — | 표현 | 구조 | 모델 안에서 입력을 나타내는 숫자 배열. 학습이 잘 되면 비슷한 입력은 비슷한 representation을 갖는다 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), 8.1 |
-| representation learning | — | 표현 학습 | 분야 | feature를 사람이 고르지 않고 데이터에서 배우게 하는 machine learning | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), 8.1 |
+| replaced token detection | — | — | 학습신호 | 작은 generator가 일부 token을 그럴듯한 다른 token으로 바꾼 입력에서, 모든 위치마다 원래 token인지 바뀐 token인지 맞히는 pre-training 목표. ELECTRA가 쓴다 | [8.2](../part08-pretraining/08-02-language-pretraining.md) |
+| replay | — | — | 학습과정 | continual learning에서 새 task를 배울 때 저장해 둔(또는 생성 모델로 만든) 옛 task의 sample을 섞어 다시 학습해 forgetting을 줄이는 방법 | [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md), [8.5](../part08-pretraining/08-05-continual-pretraining.md) |
+| representation | — | 표현 | 구조 | layer의 출력 vector. 모델 안에서 입력을 나타내는 숫자 배열이고, 학습이 잘 되면 비슷한 입력은 비슷한 representation을 갖는다 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), [1.4](../part01-big-picture/01-04-training-methods-map.md), [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
+| representation collapse | collapse | — | 학습과정 | self-supervised learning에서 network가 입력과 상관없이 거의 같은 출력을 내게 되는 것. 두 view의 출력을 같게만 하는 loss는 상수 출력에서도 최솟값이라 생긴다 | [8.3](../part08-pretraining/08-03-visual-self-supervised.md) |
+| representation learning | — | 표현 학습 | 분야 | feature를 사람이 고르지 않고 데이터에서 배우게 하는 machine learning | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
 | residual | — | 잔차 | 수학 | 두 뜻으로 쓴다. ① 예측과 정답의 차이. 이 책은 예측 − 정답으로 쓴다(정답 − 예측으로 쓰는 문헌도 있다). least squares는 그 제곱합을 가장 작게 한다(3.2). ② residual block이 학습하는 𝓕(x) = 𝓗(x) − x. 원하는 mapping 𝓗(x)와 입력 x의 차이다(5.2) | [3.2](../part03-ml-basics/03-02-build-linear-regression.md), [5.2](../part05-architectures/05-02-vgg-resnet.md) |
 | residual block | — | 잔차 블록 | 구조 | layer 몇 개의 출력 F(x)에 입력 x를 더해 F(x) + x를 내는 block. ResNet은 3×3 convolution 둘의 basic block과 1×1·3×3·1×1 convolution의 bottleneck block을 쓰고, shape가 바뀌면 shortcut을 1×1 convolution(projection)이나 0 채우기로 맞춘다 | [5.2](../part05-architectures/05-02-vgg-resnet.md) |
 | residual connection | shortcut connection(원 논문의 이름), skip connection | 잔차 연결 | 구조 | layer 몇 개를 건너뛰어, 그 layer들의 입력을 출력에 그대로 더하는 연결. ResNet이 내놓았다. 넓게는 U-Net의 이어 붙이기([6.7](../part06-computer-vision/06-07-segmentation.md))까지 skip connection이라 부른다 | [1.5](../part01-big-picture/01-05-landmark-models.md), [5.2](../part05-architectures/05-02-vgg-resnet.md) |
@@ -563,6 +597,7 @@
 | segmentation | — | 분할 | 과제 | 두 뜻으로 쓴다. ① 사진의 픽셀마다 class를 매겨 물체의 모양까지 찾는 task를 통틀어 부르는 말(1.2, 6.7). ② tokenization에서 글을 subword 조각으로 나눈 한 가지 방식(7.1) | [1.2](../part01-big-picture/01-02-naming-axes.md), [6.7](../part06-computer-vision/06-07-segmentation.md), [7.1](../part07-language-models/07-01-tokenization.md) |
 | selective state space model | selective SSM | — | 구조 | step 크기 Δ와 B·C를 입력에 따라 바꾸는 SSM. 지금 입력에 따라 state에 무엇을 들이고 남길지 고를 수 있지만, parameter가 time step마다 달라 고정 kernel의 convolution으로 계산할 수 없고 scan으로 계산한다. Mamba가 이것을 쓴 모델이다 | [5.9](../part05-architectures/05-09-other-architectures.md) |
 | self-attention | — | — | 구조 | query·key·value를 모두 같은 sequence에서 만드는 attention. 출력 길이가 입력과 같고, 위치마다 같은 sequence의 모든 위치(causal mask가 있으면 앞 위치)의 정보를 섞는다 | [5.5](../part05-architectures/05-05-attention.md) |
+| self-distillation | — | — | 학습과정 | teacher와 student가 같은 구조인 distillation. DINO는 미리 학습한 teacher 없이 student의 exponential moving average를 teacher로 쓴다 | [8.3](../part08-pretraining/08-03-visual-self-supervised.md) |
 | self-information | — | 자기 정보량 | 수학 | 사건 하나가 일어났을 때 얻는 정보량 −log P(x). 확률이 작을수록 크고, 확률 1인 사건은 0이다. independent한 사건의 정보량은 더해진다 | [2.4](../part02-math-and-tools/02-04-information-theory.md) |
 | self-loop | — | — | 구조 | 두 뜻으로 쓴다. ① graph에서 node를 자기 자신과 잇는 edge. GCN은 adjacency에 identity matrix를 더해 넣는다(5.9). ② RNN 그림에서 어떤 값이 다음 time step의 자기 자신으로 이어지는 연결(5.3) | [5.3](../part05-architectures/05-03-rnn.md), [5.9](../part05-architectures/05-09-other-architectures.md) |
 | self-supervised learning | — | 자기지도 학습 | 학습신호 | label 없는 데이터에서 정답 노릇을 할 것을 만들어 supervised learning처럼 배우는 학습. 예: 다음 단어 맞히기, 가린 부분 맞히기 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [3.3](../part03-ml-basics/03-03-learning-signals.md) |
@@ -570,8 +605,10 @@
 | semantic segmentation | — | 의미론적 분할 | 과제 | 픽셀마다 class를 매기는 task. 같은 class의 물체끼리는 구별하지 않는다 | [1.2](../part01-big-picture/01-02-naming-axes.md), [6.7](../part06-computer-vision/06-07-segmentation.md) |
 | semi-supervised learning | — | 준지도 학습 | 학습신호 | label이 있는 일부 데이터와 label이 없는 데이터를 함께 쓰는 학습 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [3.10](../part03-ml-basics/03-10-other-learning-paradigms.md) |
 | SentencePiece | — | — | 시스템 | 띄어쓰기를 ▁로 바꿔 글의 일부로 다루며, 미리 나눈 단어 없이 원문 문장에서 BPE나 Unigram tokenizer를 학습하는 tokenization 도구 | [7.1](../part07-language-models/07-01-tokenization.md) |
+| sentiment analysis | — | 감성 분석 | 과제 | 글이 드러내는 긍정·부정 같은 감정이나 평가를 가리는 task. 예: 영화 리뷰의 긍정·부정 classification(IMDb) | [8.1](../part08-pretraining/08-01-pretraining-representation.md) |
 | seq2seq | sequence-to-sequence | — | 구조 | 입력 sequence를 길이가 다른 출력 sequence로 옮기는 encoder-decoder 구조. RNN으로 만든 처음 형태는 encoder가 입력을 고정 길이 vector 하나로 요약하고 decoder가 그것으로 출력을 만들었다 | [5.3](../part05-architectures/05-03-rnn.md) |
 | sequence | — | 시퀀스 | 데이터 | 원소의 순서가 뜻을 정하는 데이터. 길이가 예제마다 다를 수 있다. 예: token 열, 음성 구간의 열, time series | [5.3](../part05-architectures/05-03-rnn.md) |
+| sequence packing | packing | — | 데이터 | 길이가 짧은 문서 여럿을 사이에 end-of-sequence token을 두고 이어 붙여, 고정 길이 학습 sequence 하나를 빈자리 없이 채우는 것. padding으로 빈자리를 채우는 방식 대신 쓴다 | [8.6](../part08-pretraining/08-06-build-small-gpt.md) |
 | serving | — | 서빙 | 시스템 | 학습한 모델이 online inference나 offline inference로 예측을 내놓을 수 있게 만드는 일 | [1.3](../part01-big-picture/01-03-model-lifecycle.md), 13.2 |
 | set prediction | — | 집합 예측 | 방식 | 순서가 없는 예측의 집합을 한 번에 내는 문제 설정. detection에서는 크기 N의 예측 집합을 내고, 정답 집합을 ∅(물체 없음)로 N개까지 채워 일대일로 대응시킨 뒤 loss를 계산한다 | [6.10](../part06-computer-vision/06-10-detection-detr.md) |
 | SFT | supervised fine-tuning | 지도 파인튜닝 | 학습과정 | 입력과 바라는 출력을 짝지은 데이터로 더 학습하는 supervised learning 방식의 fine-tuning. 지시와 답의 짝으로 하면 instruction tuning이라 한다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.3 |
@@ -583,6 +620,7 @@
 | sliding window attention | SWA | — | 구조 | 각 token이 앞(또는 양쪽)의 고정 크기 W개 token만 보는 attention. 계산이 길이에 선형이고 cache를 W로 묶을 수 있으며, layer를 쌓으면 창 밖 정보가 간접으로 닿는다. 평가에서 겹치는 window를 stride로 옮겨 점수를 매기는 sliding window(7.4)와는 다르다 | [7.5](../part07-language-models/07-05-modern-llm-architecture.md) |
 | Smooth L1 loss | — | — | 수학 | 오차 r의 절댓값이 β보다 작으면 0.5r²/β, 아니면 r의 절댓값 − 0.5β인 regression loss. Huber loss를 β로 나눈 것과 같아 β = 1이면 둘이 같다. detector의 box regression에 쓴다 | [4.4](../part04-deep-learning/04-04-loss-functions.md) |
 | softmax | — | 소프트맥스 | 수학 | 실수 점수 vector의 원소마다 exp를 하고 그 합으로 나눠, 0 이상이고 합이 1인 categorical distribution으로 바꾸는 함수 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
+| span corruption | — | — | 학습신호 | 입력에서 이어진 token 구간(span)을 골라 구간마다 sentinel token 하나로 바꾸고, 지운 구간들을 이어 맞히게 하는 pre-training 목표. T5가 쓴다 | [8.2](../part08-pretraining/08-02-language-pretraining.md) |
 | sparse interaction | sparse connectivity, sparse weights | — | 구조 | 출력 하나가 입력 전체가 아니라 작은 영역에만 이어진 연결. convolution은 kernel을 입력보다 작게 만들어 이렇게 된다 | [5.1](../part05-architectures/05-01-cnn.md) |
 | special token | — | 특수 토큰 | 데이터 | 글의 조각이 아니라 sequence의 경계나 역할을 표시하려고 vocabulary에 따로 둔 token. tokenize 때 쪼개지지 않는다. 예: BERT의 [CLS]·[SEP] | [7.1](../part07-language-models/07-01-tokenization.md) |
 | specificity | true negative rate(TNR) | 특이도 | 평가 | 실제 negative 가운데 negative로 맞힌 비율 TN/(TN + FP). 1 − specificity가 false positive rate다 | [3.7](../part03-ml-basics/03-07-precision-recall-f1.md) |
@@ -599,9 +637,11 @@
 | step | training step, iteration | — | 학습과정 | 학습에서 parameter를 한 번 고치는(update) 것. 보통 batch 하나에 한 번이고, 여러 batch의 gradient를 모아 update하면 그 여러 batch에 한 번이다 | [4.1](../part04-deep-learning/04-01-batch-step-epoch.md) |
 | stochastic block model | SBM | — | 데이터 | node를 community로 나누고, 두 node를 다른 쌍과 상관없이 두 community로 정한 확률로 잇는 random graph model. cluster를 심어 둔 graph를 만들 수 있어 clustering과 community detection 연구의 표준 모델로 쓰인다 | [5.9](../part05-architectures/05-09-other-architectures.md) |
 | stochastic gradient descent | SGD | 확률적 경사 하강법 | 학습과정 | 데이터 일부로 구한 gradient로 parameter를 고치는 gradient descent | [4.5](../part04-deep-learning/04-05-optimizers-learning-rate.md) |
+| stop word | — | 불용어 | 데이터 | the·be·to·of처럼 어느 글에나 아주 자주 나오는 기능어. Gopher 품질 규칙은 영어 stop word 8개 가운데 둘 이상이 없는 문서를 지운다 | [8.4](../part08-pretraining/08-04-pretraining-data.md) |
+| stop-gradient | — | — | 학습과정 | 한쪽 출력을 상수로 다뤄, 그 출력을 낸 network로 gradient가 흐르지 않게 하는 연산. SimSiam·DINO 같은 self-supervised 방법이 collapse를 막는 데 쓰고, PyTorch에서는 torch.no_grad 안의 forward나 detach로 구현한다 | [8.3](../part08-pretraining/08-03-visual-self-supervised.md) |
 | stratified split | — | 층화 분할 | 데이터 | class마다 따로 나눠, 나눈 각 부분의 class 비율이 전체와 거의 같게 하는 split 방법. 드문 class가 한쪽에 하나도 없는 일을 막는다 | [3.4](../part03-ml-basics/03-04-data-splits.md) |
 | stride | — | — | 구조 | 두 뜻으로 쓴다. ① convolution이나 pooling의 창을 한 번에 옮기는 칸 수. 2이면 출력의 가로세로가 대략 절반이 된다(5.1) ② feature map을 말할 때 그 map 한 칸이 입력에서 몇 픽셀 간격으로 놓이는지. 가로세로가 입력의 4분의 1이면 stride 4다(6.3) | [5.1](../part05-architectures/05-01-cnn.md), [6.3](../part06-computer-vision/06-03-vit-swin.md) |
-| student | student model | 학생 | 학습과정 | distillation에서 teacher의 출력을 따라 하도록 학습하는 더 작은 모델 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.6 |
+| student | student model | 학생 | 학습과정 | distillation에서 teacher의 출력을 따라 하도록 학습하는 모델. 보통 teacher보다 작고, self-distillation에서는 teacher와 같은 구조다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [8.3](../part08-pretraining/08-03-visual-self-supervised.md), 9.6 |
 | stuff | — | — | 과제 | 잔디·하늘·도로처럼 질감이나 재질이 비슷하고 형태가 정해지지 않아 셀 수 없는 영역의 class. panoptic segmentation은 stuff에는 물체 번호를 주지 않는다. 어느 class를 stuff로 할지는 dataset이 정한다 | [6.7](../part06-computer-vision/06-07-segmentation.md) |
 | sub-gradient | — | — | 수학 | 미분할 수 없는 점에서 derivative 대신 쓰는 값. 한 점에서 꺾인 1차원 convex function이면 그 점의 왼쪽과 오른쪽 derivative 사이의 값이다 | [4.2](../part04-deep-learning/04-02-neurons-mlp.md) |
 | sublayer | sub-layer | — | 구조 | Transformer block 안에서 residual connection으로 감싸는 두 부분, 곧 multi-head self-attention과 feed-forward network. 원 논문은 sub-layer라 쓴다 | [5.6](../part05-architectures/05-06-transformer.md) |
@@ -614,8 +654,9 @@
 | synthetic data | — | 합성 데이터 | 데이터 | 실제로 모은 것이 아니라 모델이나 프로그램으로 만들어 낸 학습 데이터 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 12.4 |
 | tabular data | — | 정형 데이터 | 데이터 | 행이 예제이고 열마다 나이·금액처럼 뜻이 다른 값이 든 표 형태의 데이터 | [3.9](../part03-ml-basics/03-09-classical-ml.md) |
 | tanh | hyperbolic tangent | — | 수학 | (e^z − e^(−z))/(e^z + e^(−z))로 실수를 −1과 1 사이로 보내는 함수. 2σ(2z) − 1과 같고 derivative는 1 − tanh²(z)다 | [4.2](../part04-deep-learning/04-02-neurons-mlp.md) |
+| TAPT | task-adaptive pretraining | — | 학습과정 | 그 task의 training set에서 label을 뺀 글로 pre-trained model을 더 pre-training하는 일. DAPT보다 corpus가 훨씬 작지만 task와 더 직접 관련된다 | [8.5](../part08-pretraining/08-05-continual-pretraining.md) |
 | task | — | 과제 | 과제 | 모델이 풀도록 정한 문제의 종류와 그 출력 형식 | [1.1](../part01-big-picture/01-01-ai-ml-dl.md), [1.2](../part01-big-picture/01-02-naming-axes.md), [1.4](../part01-big-picture/01-04-training-methods-map.md) |
-| teacher | teacher model | 교사 | 학습과정 | distillation에서 작은 모델이 따라 할 출력을 내는, 이미 학습한 큰 모델 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 9.6 |
+| teacher | teacher model | 교사 | 학습과정 | distillation에서 student가 따라 할 출력을 내는 모델. 보통은 이미 학습한 큰 모델이고, DINO 같은 self-distillation에서는 student와 같은 구조로 학습 중에 student의 exponential moving average로 만든다 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [8.3](../part08-pretraining/08-03-visual-self-supervised.md), 9.6 |
 | teacher forcing | — | — | 학습과정 | 출력이 다음 time step의 입력으로 들어가는 모델을 학습할 때, 모델 자신의 출력 대신 정답 출력을 다음 입력으로 넣는 방법. 학습 때와 생성 때 받는 입력이 달라질 수 있다 | [5.3](../part05-architectures/05-03-rnn.md), [7.2](../part07-language-models/07-02-llm-generation.md) |
 | temperature | — | 온도 | 수학 | softmax 전에 logit을 나누는 양수. 크면 distribution이 평평해지고 작으면 가장 큰 값 쪽으로 몰린다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md), [7.3](../part07-language-models/07-03-decoding.md) |
 | temperature scaling | — | — | 평가 | logit을 scalar T 하나로 나눠 softmax의 confidence만 고치는 사후 calibration 방법. T는 validation set으로 고르고, 예측 class는 바뀌지 않는다 | [2.3](../part02-math-and-tools/02-03-probability-statistics.md) |
@@ -638,7 +679,7 @@
 | top-p sampling | nucleus sampling | — | 시스템 | 확률이 큰 token부터 더한 합이 p 이상이 되는 가장 작은 집합(nucleus)만 남겨 확률을 다시 나눈 뒤 그 안에서 뽑는 decoding 방법. 남는 수가 distribution의 모양에 따라 step마다 바뀐다 | [7.3](../part07-language-models/07-03-decoding.md) |
 | TPU | tensor processing unit | 텐서 처리 장치 | 시스템 | Google이 neural network 계산을 위해 만든 맞춤 칩. 2017년 논문이 다룬 첫 판은 inference용으로 설계됐다 | [1.6](../part01-big-picture/01-06-industry-stack.md) |
 | training error | — | 학습 오차 | 평가 | training set에서 계산한 error. 학습이 직접 줄이는 값이라 새 데이터의 error보다 낮게 나오기 쉽다 | [3.5](../part03-ml-basics/03-05-overfitting-generalization.md) |
-| training from scratch | — | 처음부터 학습 | 학습과정 | 사전에 학습한 weight 없이 무작위 값에서 시작해 모든 weight를 학습하는 것 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [4.11](../part04-deep-learning/04-11-build-training-loop.md), 8.6 |
+| training from scratch | — | 처음부터 학습 | 학습과정 | 사전에 학습한 weight 없이 무작위 값에서 시작해 모든 weight를 학습하는 것 | [1.4](../part01-big-picture/01-04-training-methods-map.md), [4.11](../part04-deep-learning/04-11-build-training-loop.md), [8.6](../part08-pretraining/08-06-build-small-gpt.md) |
 | training loop | — | 학습 루프 | 학습과정 | 학습을 진행하는 nested loop. 바깥 loop가 epoch을, 안쪽 loop가 batch를 돌며 batch마다 forward pass·loss·gradient·update를 한다 | [4.1](../part04-deep-learning/04-01-batch-step-epoch.md), [4.11](../part04-deep-learning/04-11-build-training-loop.md) |
 | training set | — | 학습 세트 | 평가 | 모델의 parameter를 학습하는 데 쓰는 dataset의 부분집합. validation set·test set과 겹치지 않게 나눈다 | [3.4](../part03-ml-basics/03-04-data-splits.md) |
 | training-serving skew | — | 학습-제공 편향 | 데이터 | 같은 모델이 학습 때 낸 성능과 serving 때 낸 성능의 차이. 학습 pipeline과 serving pipeline의 데이터 처리 방식 불일치(preprocessing 불일치 등), 학습과 serving 사이 데이터의 변화가 원인이 된다 | [6.1](../part06-computer-vision/06-01-image-data.md) |
@@ -675,7 +716,7 @@
 | velocity | — | 속도 | 학습과정 | momentum이 지난 gradient를 오래된 것일수록 작은 비중으로 쌓아 둔 값. parameter는 이 방향으로 움직인다 | [4.5](../part04-deep-learning/04-05-optimizers-learning-rate.md) |
 | verifiable reward | — | 검증 가능한 보상 | 학습신호 | 프로그램으로 맞고 틀림을 확인할 수 있는 reward. 예: 수학 답 일치, 코드 테스트 통과 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.7 |
 | verifier | — | 검증기 | 시스템 | 답이 맞는지 자동으로 확인하는 프로그램이나 모델 | [1.4](../part01-big-picture/01-04-training-methods-map.md), 10.7 |
-| view | — | 뷰 | 시스템 | 원본 배열과 메모리를 함께 쓰는 배열. view를 고치면 원본도 바뀐다 | [2.5](../part02-math-and-tools/02-05-pytorch-basics.md) |
+| view | — | 뷰 | 시스템 | PyTorch에서는 원본 배열과 메모리를 함께 쓰는 배열이고, view를 고치면 원본도 바뀐다. self-supervised learning에서는 한 example에 무작위 data augmentation을 걸어 만든 사본을 view라 한다 | [2.5](../part02-math-and-tools/02-05-pytorch-basics.md), [8.3](../part08-pretraining/08-03-visual-self-supervised.md) |
 | ViT | Vision Transformer | — | 구조 | 이미지를 patch로 잘라 token처럼 늘어놓고 Transformer에 넣는 구조 | [1.2](../part01-big-picture/01-02-naming-axes.md), [6.3](../part06-computer-vision/06-03-vit-swin.md) |
 | Viterbi algorithm | — | — | 수학 | 가능한 경로가 길이에 따라 기하급수로 늘 때, 각 지점까지 확률이 가장 큰 경로 하나만 남기며 앞으로 나아가 확률이 가장 큰 경로를 길이에 비례하는 계산으로 찾는 방법. 예: Unigram tokenization에서 확률이 가장 큰 segmentation 찾기 | [7.1](../part07-language-models/07-01-tokenization.md) |
 | VLM | vision-language model | 비전-언어 모델 | 분야 | 이미지와 글을 함께 다루는 모델. 범위가 문헌마다 다르다 | [1.2](../part01-big-picture/01-02-naming-axes.md), 11.2 |

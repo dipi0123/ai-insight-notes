@@ -71,3 +71,8 @@
 | OQ-064 | SmolLM2-135M의 pre-training 문맥 길이와 rope_theta 100000을 정한 근거(논문 §4.6은 1.7B를 2k→8k로 늘린 일만 적는다) | 7.5 | SmolLM2 학습 설정 공개 자료(학습 config·repository)에서 135M의 sequence length와 RoPE 밑을 확인한다 |
 | OQ-065 | Mixtral 8x7B의 47B·13B parameter를 셀 때 embedding·LM head·attention을 어떻게 넣었는지 | 7.5 | Mixtral 공식 checkpoint의 parameter 수 또는 저자 측 설명에서 셈 방식을 확인한다 |
 | OQ-066 | transformers dynamic RoPE 식(factor·seq_len/max_pos − (factor − 1))의 원출처와 YaRN 논문 Dynamic NTK 식(s = max(1, l'/L))과의 관계 | 7.5 | 허용 목록 안의 1차 출처(논문·공식 문서)에서 이 식을 설명하는 곳을 찾는다. docstring이 가리키는 Reddit 게시물은 허용 목록 밖이다 |
+| OQ-067 | JFT-300M의 label이 사람이 붙인 supervised label인지 weak supervision인지(Dosovitskiy2021은 JFT pre-training을 large-scale supervised pretraining이라 부르고, Mahajan2018 §4는 JFT-300M을 weakly supervised 이미지라 쓴다) | 8.1 | JFT-300M을 소개한 Sun 등(2017) 「Revisiting Unreasonable Effectiveness of Data in Deep Learning Era」 원문에서 label을 만든 방식을 확인한다 |
+| OQ-068 | TinyStories의 TinyStoriesV2-GPT4-valid.txt가 GPT-4 생성만으로 되었는지, V2 train 파일과 같은 생성에서 뗀 것인지 | 8.6 | 데이터 카드 다음 revision이나 저자 저장소의 생성 스크립트·설명 확인 |
+| OQ-069 | CDLA-Sharing-1.0에서 Data로 학습한 모델 weight가 Results(§1.11)에 드는지 | 8.6, 9.8, 14.3 | Linux Foundation CDLA FAQ나 해설 문서 확인 |
+| OQ-070 | Robins 1995 「Catastrophic forgetting, rehearsal and pseudorehearsal」(Connection Science 7(2))의 pseudo-rehearsal 원 정의 | 8.5 | 원 논문. 원 게재처(tandfonline)가 내려받기 허용 목록 밖이고 doi.org가 403을 돌려줘 받지 못했다. 지금은 DeLange2021 §3.1의 서술로만 쓴다 |
+| OQ-071 | SmolLM2-135M pre-training의 decay 끝 learning rate와 학습 sequence 길이 | 8.5 | Allal2025 §6과 model card에는 「20% decay의 WSD, lr 3.0e-3」만 있다. 저자가 공개한 학습 설정 파일을 허용 목록 안에서 찾는다 |

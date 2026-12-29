@@ -61,7 +61,7 @@ BERT라는 이름의 뜻은 [1.2장 §3.2](01-02-naming-axes.md#32-한-이름이
 
 BERT는 pre-training과 fine-tuning의 두 단계로 학습한다 [@Devlin2019]. pre-training에는 label이 없는 글을 쓴다 [@Devlin2019]. 입력 token의 일부를 무작위로 가리고, 문맥만으로 가린 token을 맞히게 한다 [@Devlin2019]. 이 학습 목표를 masked language modeling(마스크 언어 모델링)이라 한다. 정답을 데이터 안에서 만들어 배우니 [1.4장 §2.1](01-04-training-methods-map.md#21-학습-신호-정답이-어떤-형태로-오나)의 self-supervised learning이다.
 
-fine-tuning에서는 출력 layer 하나를 더하고, 풀려는 task(과제)의 label 데이터로 모든 parameter를 고친다 [@Devlin2019]. task마다 따로 fine-tuning한 모델을 둔다 [@Devlin2019]. 1.4장에서 정한 좁은 뜻의 fine-tuning이다. BERT-BASE는 parameter 1억 1,000만 개, BERT-LARGE는 3억 4,000만 개다 [@Devlin2019]. 학습 목표는 8.2장에서 본다.
+fine-tuning에서는 출력 layer 하나를 더하고, 풀려는 task(과제)의 label 데이터로 모든 parameter를 고친다 [@Devlin2019]. task마다 따로 fine-tuning한 모델을 둔다 [@Devlin2019]. 1.4장에서 정한 좁은 뜻의 fine-tuning이다. BERT-BASE는 parameter 1억 1,000만 개, BERT-LARGE는 3억 4,000만 개다 [@Devlin2019]. 학습 목표는 [8.2장](../part08-pretraining/08-02-language-pretraining.md#3-masked-language-modeling)에서 본다.
 
 ### 3.2 GPT: decoder로 다음 token을 맞힌다
 
@@ -144,7 +144,7 @@ flowchart TB
 3. **큰 모델이 다른 모델의 부품이나 출발점이 된다.** [1.2장 §2.6](01-02-naming-axes.md#26-규모와-활용-얼마나-크고-어떻게-쓰나)의 foundation model이 이런 모델이고, 그 이름을 붙인 보고서는 BERT와 GPT-3를 예로 든다 [@Bommasani2021]. 넓은 데이터로 한 번 크게 학습해 두면 여러 task에 맞춰 다시 쓸 수 있기 때문이다 [@Bommasani2021]. 이런 모델이 산업에서 이루는 층은 1.6장에서 본다.
 4. **사람이 학습용으로 데이터마다 정답을 따로 붙이지 않아도 되는 신호는 데이터를 훨씬 크게 모으기 쉽다.** 사람이 사진마다 class를 붙인 ResNet의 학습 이미지는 128만 장이다 [@He2016]. 인터넷에서 모은 이미지와 글의 쌍으로 배운 CLIP은 4억 쌍이니, 이미지 수로 약 300배다 [@Radford2021]. label이 없는 글에서 정답을 만드는 BERT는 33억 단어, GPT-3는 3,000억 token으로 배웠다 [@Devlin2019; @Brown2020]. Whisper는 덜 깨끗한 인터넷 자막을 받아들여 68만 시간을 모았고 [@Radford2023], SAM은 mask를 만드는 일을 모델에 맡겨 11억 개까지 늘렸다 [@Kirillov2023]. 단위가 달라 숫자끼리 바로 비교할 수는 없지만, §4.3에서 본 정답의 질과 양의 맞바꿈이 이 표의 여러 모델에서 나타난다.
 
-이 책이 직접 만드는 모델도 이 표의 세 행과 같은 칸에 놓인다. [6.2장](../part06-computer-vision/06-02-build-cnn-classifier.md)의 작은 image classifier(분류기)는 ResNet, 9.7장과 14.4장의 detection model(검출 모델)은 YOLO v1, 8.6장과 14.3장의 작은 language model은 GPT 행이다.
+이 책이 직접 만드는 모델도 이 표의 세 행과 같은 칸에 놓인다. [6.2장](../part06-computer-vision/06-02-build-cnn-classifier.md)의 작은 image classifier(분류기)는 ResNet, 9.7장과 14.4장의 detection model(검출 모델)은 YOLO v1, [8.6장](../part08-pretraining/08-06-build-small-gpt.md#만들-것)과 14.3장의 작은 language model은 GPT 행이다.
 
 ## 6. 이름이 모델 하나인가 계열인가
 

@@ -81,7 +81,7 @@ True
 
 logits는 위치마다 하나씩 나온다. 위치 $t$의 logits는 softmax를 거쳐 $x_1, \dots, x_t$를 본 뒤의 다음 token, 곧 $x_{t+1}$의 distribution이 된다. 코드의 index는 0부터이므로 `logits[:, i]`가 `ids[:, i + 1]`을 맞힌다. 이 정렬이 decoder-only language model의 출력을 읽는 법이다.
 
-- **학습은 모든 위치를 쓴다.** 정답 열 하나를 넣으면 위치 1~$T - 1$의 logits가 각각 다음 정답 token을 맞히는 문제가 된다. causal mask 덕분에 위치 $t$는 $x_{t+1}$을 보지 못한다([5.7장 §3.1](../part05-architectures/05-07-encoder-decoder.md#31-causal-self-attention만-쌓은-구조)). 이 정렬로 loss(손실)를 거는 학습 목표는 8.2장에서 본다.
+- **학습은 모든 위치를 쓴다.** 정답 열 하나를 넣으면 위치 1~$T - 1$의 logits가 각각 다음 정답 token을 맞히는 문제가 된다. causal mask 덕분에 위치 $t$는 $x_{t+1}$을 보지 못한다([5.7장 §3.1](../part05-architectures/05-07-encoder-decoder.md#31-causal-self-attention만-쌓은-구조)). 이 정렬로 loss(손실)를 거는 학습 목표는 [8.2장](../part08-pretraining/08-02-language-pretraining.md#22-글-하나에서-나오는-정답-수)에서 본다.
 - **생성은 마지막 위치만 쓴다.** 마지막 위치의 logits만이 아직 없는 token의 distribution을 정한다. 그 위치의 hidden state는 causal self-attention으로 앞 위치 전체를 본 vector(벡터)다. [5.7장 §3.2](../part05-architectures/05-07-encoder-decoder.md#32-실물-decoder-only-smollm2)에서 마지막 token만 바꾸면 마지막 위치의 logits만 달라졌던 것이 그 뜻이다.
 
 transformers의 `slice_logits_to_keep`은 정수 `logits_to_keep`이 주어지면 마지막 그만큼의 위치만 남기고, 0이면 모두 남긴다 [@HuggingFace2026m]. `generate`는 다음 token만 필요하므로 forward가 이 인자를 받으면 `logits_to_keep=1`을 넣는다 [@HuggingFace2026w]. LM head는 $D \to V$ linear(weight `(V, D)`)라 위치 하나에 곱셈이 $576 \times 49152 = 28{,}311{,}552$번 든다. 학습에는 모든 위치의 logits가 필요하고, 생성 한 step에는 하나면 된다.
@@ -446,7 +446,7 @@ KV cache가 아끼는 것은 앞 위치에 대한 같은 계산의 반복이다.
 
 [5.3장 §3](../part05-architectures/05-03-rnn.md#3-입력과-출력의-모양)의 teacher forcing은 maximum likelihood(최대 가능도) 기준에서 나오는 절차로, 학습 중 시각 $t$의 정답 출력을 시각 $t + 1$의 입력으로 넣는다 [@Goodfellow2016]. decoder-only Transformer에서는 정답 열 전체를 한 번에 넣는 것이 곧 teacher forcing이다. 위치 $t$의 입력은 언제나 정답 $x_t$이고, causal mask가 위치 $t$에 $x_{t+1}$ 이후를 가리므로 모든 위치를 한 번의 forward에서 함께 맞힌다([5.5장 §5.1](../part05-architectures/05-05-attention.md#51-causal-mask)).
 
-생성은 다르다. 위치 $t + 1$의 입력은 모델이 위치 $t$에서 고른 token이고, 그 token을 고르기 전에는 다음 위치를 계산할 수 없어 하나씩 돌아야 한다. Pope 등은 Transformer 생성이 학습보다 병렬화가 훨씬 덜 되는 것을 inference의 어려움으로 든다 [@Pope2022]. 순서만이 아니라 입력도 다르다. 학습에서는 앞 위치에 정답이, 생성에서는 모델 자신의 출력이 들어간다. Goodfellow 등은 엄격한 teacher forcing의 단점이 망을 나중에 출력(또는 출력 distribution에서 뽑은 값)을 입력으로 되먹이는 방식으로 쓸 때 생긴다고 쓴다 [@Goodfellow2016]. 그때 학습 중 본 입력과 test 때 볼 입력이 꽤 다를 수 있다 [@Goodfellow2016]. 학습 목표로서의 next-token prediction(다음 토큰 예측)은 8.2장에서 본다.
+생성은 다르다. 위치 $t + 1$의 입력은 모델이 위치 $t$에서 고른 token이고, 그 token을 고르기 전에는 다음 위치를 계산할 수 없어 하나씩 돌아야 한다. Pope 등은 Transformer 생성이 학습보다 병렬화가 훨씬 덜 되는 것을 inference의 어려움으로 든다 [@Pope2022]. 순서만이 아니라 입력도 다르다. 학습에서는 앞 위치에 정답이, 생성에서는 모델 자신의 출력이 들어간다. Goodfellow 등은 엄격한 teacher forcing의 단점이 망을 나중에 출력(또는 출력 distribution에서 뽑은 값)을 입력으로 되먹이는 방식으로 쓸 때 생긴다고 쓴다 [@Goodfellow2016]. 그때 학습 중 본 입력과 test 때 볼 입력이 꽤 다를 수 있다 [@Goodfellow2016]. 학습 목표로서의 next-token prediction(다음 토큰 예측)은 [8.2장](../part08-pretraining/08-02-language-pretraining.md#23-무엇을-배우나)에서 본다.
 
 ### 5.2 exposure bias
 

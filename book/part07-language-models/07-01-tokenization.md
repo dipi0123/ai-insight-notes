@@ -648,7 +648,7 @@ True True
 | pre-tokenization 규칙 | 숫자를 한 자리씩 뗄지, 띄어쓰기를 어떻게 붙일지가 token이 넘을 수 없는 경계를 정한다(§2·§6) |
 | special token | 문서 끝, 대화 역할, padding 등 필요한 token을 처음부터 vocabulary에 둔다. 나중에 덧붙이면 그 행을 따로 학습해야 한다(§7) |
 
-tokenizer를 직접 학습해 작은 모델에 붙이는 일은 8.6장에서, 경량 language model의 설계 결정으로서의 tokenizer는 14.3장에서 본다.
+tokenizer를 직접 학습해 작은 모델에 붙이는 일은 [8.6장](../part08-pretraining/08-06-build-small-gpt.md#12-byte-level-bpe-4096)에서, 경량 language model의 설계 결정으로서의 tokenizer는 14.3장에서 본다.
 
 > **핵심** tokenizer는 모델의 일부다. 모델은 id로 embedding 행을 찾으므로 merge·vocabulary 규칙을 바꾸면 모델을 다시 학습해야 한다. 기존 id를 두고 vocabulary 끝에 token을 덧붙이는 것은 embedding과 출력 layer의 행을 늘리고 그 행을 학습하는 일이다.
 

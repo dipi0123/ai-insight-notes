@@ -1,5 +1,7 @@
 @AGENTS.md
 
+프로젝트는 공부를 위한 개인책을 만드는 것이다.
+
 # Claude Code 전용 참고
 
 규칙은 위에서 불러온 [AGENTS.md](AGENTS.md)가 전부다. 이 파일에는 Claude Code 도구를 쓸 때의 주의만 적고, 규칙을 새로 만들지 않는다(ED-02).

@@ -228,11 +228,11 @@ flowchart TD
 
 masked language modeling은 BERT의 pre-training objective다. 입력 token 일부를 무작위로 가리고, 문맥만으로 가린 단어의 원래 vocabulary(어휘) id를 맞힌다 [@Devlin2019]. BERT의 입력 sequence(시퀀스)는 한 문장이거나 두 문장을 이어 붙인 token 열이고, BERT는 sequence마다 token의 15%를 무작위로 골라 예측할 자리로 삼았다 [@Devlin2019]. 고른 자리의 token은 80%를 `[MASK]` token으로, 10%를 무작위 token으로 바꾸고, 10%는 그대로 둔다 [@Devlin2019]. 그리고 가린 자리의 출력으로 원래 token을 cross-entropy loss로 예측한다 [@Devlin2019]. BERT의 구조는 [1.5장 §3.1](../part01-big-picture/01-05-landmark-models.md#31-bert-encoder로-앞뒤-문맥을-함께-읽는다)에서 보았다.
 
-CLIP은 어느 글이 어느 이미지에 붙는지 맞히는 task로 pre-training했다 [@Radford2021]. 학습 데이터는 인터넷의 여러 공개 출처에서 모은 (이미지, 글) 쌍 4억 개다 [@Radford2021]. 정답은 「이 글은 원래 이 이미지와 함께 있었다」는 사실이고, 사람이 따로 붙이지 않았다. 맞는 쌍과 틀린 쌍을 가리는 이 방식이 contrastive learning(대조 학습)이며 8.3장과 11.1장에서 본다. 다만 그 글 자체는 사람이 쓴 것이라, 같은 방식을 §6의 weak supervision으로 볼 수도 있다(「표준과 관례」).
+CLIP은 어느 글이 어느 이미지에 붙는지 맞히는 task로 pre-training했다 [@Radford2021]. 학습 데이터는 인터넷의 여러 공개 출처에서 모은 (이미지, 글) 쌍 4억 개다 [@Radford2021]. 정답은 「이 글은 원래 이 이미지와 함께 있었다」는 사실이고, 사람이 따로 붙이지 않았다. 맞는 쌍과 틀린 쌍을 가리는 이 방식이 contrastive learning(대조 학습)이며 [8.3장](../part08-pretraining/08-03-visual-self-supervised.md#3-contrastive-learning-simclr)과 11.1장에서 본다. 다만 그 글 자체는 사람이 쓴 것이라, 같은 방식을 §6의 weak supervision으로 볼 수도 있다(「표준과 관례」).
 
 ### 4.3 왜 pre-training의 신호가 되나
 
-self-supervised task는 label 없는 데이터에만 기대므로 규모를 키우기 쉽다 [@Bommasani2021]. 또 입력의 일부를 예측하게 만들 수 있어서, 제한된 label 공간으로 배운 모델보다 더 풍부한 것을 배울 수 있다 [@Bommasani2021]. 사진 한 장에 class 하나를 붙인 label은 1000개 가운데 하나를 고르는 정보지만, 다음 token을 맞히는 task는 글의 모든 위치가 정답이 된다. 그래서 인터넷 규모의 글과 이미지로 먼저 넓게 배우는 pre-training의 신호로 쓴다. pre-training은 8.1장에서 본다.
+self-supervised task는 label 없는 데이터에만 기대므로 규모를 키우기 쉽다 [@Bommasani2021]. 또 입력의 일부를 예측하게 만들 수 있어서, 제한된 label 공간으로 배운 모델보다 더 풍부한 것을 배울 수 있다 [@Bommasani2021]. 사진 한 장에 class 하나를 붙인 label은 1000개 가운데 하나를 고르는 정보지만, 다음 token을 맞히는 task는 글의 모든 위치가 정답이 된다. 그래서 인터넷 규모의 글과 이미지로 먼저 넓게 배우는 pre-training의 신호로 쓴다. pre-training은 [8.1장](../part08-pretraining/08-01-pretraining-representation.md#2-왜-큰-데이터로-넓게-배우나)에서 본다.
 
 ## 5. reinforcement learning: 정답 대신 reward
 

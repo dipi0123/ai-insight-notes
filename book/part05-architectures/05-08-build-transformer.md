@@ -51,7 +51,7 @@ flowchart TD
 | 실행 시간 | Apple M5 Pro CPU(PyTorch CPU thread 6개)에서 `checks.py` 약 0.5초, `train.py`(세 조건 × seed 다섯 × 1,500 step) 약 2분. 학습 한 번은 (가)·(나)가 약 10초, (다)가 약 3초다. 시간은 「실행 결과」에 있다 |
 | 코드 | [book/code/part05/05-08-build-transformer/](../code/part05/05-08-build-transformer/README.md)의 `model.py`(모델), `checks.py`(학습 전 확인), `train.py`(학습과 평가) |
 
-`model.py`는 모델 정의만 담고 학습 코드와 떨어져 있다. 8.6장은 이 파일을 가져가 실제 글로 작은 language model(언어 모델)을 학습한다. 본문의 python 코드 블록은 각각 혼자 돌아가고, 필요한 함수를 블록 안에 다시 적었다. 학습 결과와 확인 값은 스크립트의 출력에서만 옮겼고, 모두 위 환경에서 돌린 것이다.
+`model.py`는 모델 정의만 담고 학습 코드와 떨어져 있다. [8.6장](../part08-pretraining/08-06-build-small-gpt.md#2-모델-세-크기)은 이 파일을 가져가 실제 글로 작은 language model(언어 모델)을 학습한다. 본문의 python 코드 블록은 각각 혼자 돌아가고, 필요한 함수를 블록 안에 다시 적었다. 학습 결과와 확인 값은 스크립트의 출력에서만 옮겼고, 모두 위 환경에서 돌린 것이다.
 
 ## 1. 데이터: 숫자 열 뒤집기
 

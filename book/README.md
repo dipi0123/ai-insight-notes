@@ -137,12 +137,12 @@
 
 ### 8부. pre-training
 
-- 8.1 pre-training과 representation learning · L3
-- 8.2 언어 pre-training objective: next-token prediction과 masked prediction · L3
-- 8.3 시각 self-supervised pre-training: contrastive learning·MAE·DINO · L4
-- 8.4 pre-training 데이터: 수집·정제·혼합 · L4
-- 8.5 continual pre-training과 domain adaptation · L4
-- 8.6 직접 만들기: 작은 GPT pre-training · L4
+- [8.1 pre-training과 representation learning](part08-pretraining/08-01-pretraining-representation.md) · L3
+- [8.2 언어 pre-training objective: next-token prediction과 masked prediction](part08-pretraining/08-02-language-pretraining.md) · L3
+- [8.3 시각 self-supervised pre-training: contrastive learning·MAE·DINO](part08-pretraining/08-03-visual-self-supervised.md) · L4
+- [8.4 pre-training 데이터: 수집·정제·혼합](part08-pretraining/08-04-pretraining-data.md) · L4
+- [8.5 continual pre-training과 domain adaptation](part08-pretraining/08-05-continual-pretraining.md) · L4
+- [8.6 직접 만들기: 작은 GPT pre-training](part08-pretraining/08-06-build-small-gpt.md) · L4
 
 ### 9부. fine-tuning과 adaptation
 

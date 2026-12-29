@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 362" width="340" height="362">
+<rect width="340" height="362" fill="white"/>
+<circle cx="17" cy="11" r="5" fill="#2b6cb0"/>
+<text x="30.0" y="16.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black">(A) lr 1e-4</text>
+<circle cx="17" cy="31" r="5" fill="#dd6b20"/>
+<text x="30.0" y="36.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black">(B) lr 1e-3</text>
+<circle cx="17" cy="51" r="5" fill="#2f855a"/>
+<text x="30.0" y="56.0" font-family="sans-serif" font-size="14" text-anchor="start" fill="black">(C) lr 1e-3 + replay</text>
+<line x1="58.0" y1="76" x2="58.0" y2="306" stroke="#cbd5e0"/>
+<text x="58.0" y="326.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">-0.3</text>
+<line x1="146.7" y1="76" x2="146.7" y2="306" stroke="#cbd5e0"/>
+<text x="146.7" y="326.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">-0.2</text>
+<line x1="235.3" y1="76" x2="235.3" y2="306" stroke="#cbd5e0"/>
+<text x="235.3" y="326.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">-0.1</text>
+<line x1="324.0" y1="76" x2="324.0" y2="306" stroke="#4a5568"/>
+<text x="324.0" y="326.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#4a5568">0.0</text>
+<line x1="58" y1="306.0" x2="324" y2="306.0" stroke="#4a5568"/>
+<text x="52.0" y="311.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">0.0</text>
+<line x1="58" y1="248.5" x2="324" y2="248.5" stroke="#cbd5e0"/>
+<text x="52.0" y="253.5" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">0.2</text>
+<line x1="58" y1="191.0" x2="324" y2="191.0" stroke="#cbd5e0"/>
+<text x="52.0" y="196.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">0.4</text>
+<line x1="58" y1="133.5" x2="324" y2="133.5" stroke="#cbd5e0"/>
+<text x="52.0" y="138.5" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">0.6</text>
+<line x1="58" y1="76.0" x2="324" y2="76.0" stroke="#cbd5e0"/>
+<text x="52.0" y="81.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#4a5568">0.8</text>
+<circle cx="83.3" cy="292.8" r="5" fill="#2b6cb0" fill-opacity="0.8" stroke="black" stroke-width="0.8"/>
+<circle cx="167.7" cy="114.5" r="5" fill="#dd6b20" fill-opacity="0.8" stroke="black" stroke-width="0.8"/>
+<circle cx="186.7" cy="123.2" r="5" fill="#2f855a" fill-opacity="0.8" stroke="black" stroke-width="0.8"/>
+<circle cx="80.9" cy="291.3" r="5" fill="#2b6cb0" fill-opacity="0.8" stroke="black" stroke-width="0.8"/>
+<circle cx="143.9" cy="128.4" r="5" fill="#dd6b20" fill-opacity="0.8" stroke="black" stroke-width="0.8"/>
+<circle cx="158.9" cy="127.4" r="5" fill="#2f855a" fill-opacity="0.8" stroke="black" stroke-width="0.8"/>
+<circle cx="90.8" cy="292.4" r="5" fill="#2b6cb0" fill-opacity="0.8" stroke="black" stroke-width="0.8"/>
+<circle cx="170.0" cy="119.9" r="5" fill="#dd6b20" fill-opacity="0.8" stroke="black" stroke-width="0.8"/>
+<circle cx="176.4" cy="123.3" r="5" fill="#2f855a" fill-opacity="0.8" stroke="black" stroke-width="0.8"/>
+<text x="191.0" y="348.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="black">새 분야 NLL 변화(nat, 왼쪽일수록 더 내려감)</text>
+<text x="16" y="191.0" font-family="sans-serif" font-size="14" text-anchor="middle" transform="rotate(-90 16 191.0)">자기 sample NLL 변화(nat)</text>
+</svg>
